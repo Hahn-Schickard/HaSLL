@@ -1,0 +1,168 @@
+/**
+ * @file LoggerRepository.hpp
+ * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
+ * @version 0.1
+ * @date 2019-11-07
+ *
+ * @copyright Copyright (c) 2019
+ *
+ */
+#ifndef __LOGGER_REPOSITORY_HPP
+#define __LOGGER_REPOSITORY_HPP
+
+#include "Logger.hpp"
+#ifdef ASYNC_LOGGING
+#define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE
+#include "spdlog/async.h"
+#endif
+#include "spdlog/spdlog.h"
+
+#include <memory>
+#include <string>
+
+/**
+ * @defgroup HaSLL Logging Frontend
+ *
+ * @{
+ */
+
+#ifdef DOXYGEN
+/**
+ * @brief Enables asynchrounus logging.
+ *
+ * Defined at compile time with -DASYNC_LOGGING or
+ * add_compile_definitions(ASYNC_LOGGING) from CMakeLists.txt
+ *
+ */
+#define ASYNC_LOGGING
+#endif
+/**
+ * @brief Specifies the path to log file directory.
+ *
+ * If the path is non-existant, the
+ * required direcotries will be created. Both linux and windows path specifiers
+ * (slash characters, denouncing directories) are supported. Both realtive, and
+ * absolute paths are supported. Releative paths is calculated from the location
+ * of the caller binary file
+ * Defined at compile time with -DLOG_DIR_PATH="C:\\Some\\Path" or
+ * add_compile_definitions(LOG_DIR_PATH="../Some/path") from CMakeLists.txt
+ *
+ */
+#ifndef LOG_DIR_PATH
+#define LOG_DIR_PATH "log"
+#endif
+
+/**
+ * @brief Specifies the filename for the log sink.
+ *
+ * Defined at compile time with -DLOGFILE_NAME="Some-name.txt" or
+ * add_compile_definitions(LOGFILE_NAME="Some-name.log") from CMakeLists.txt
+ *
+ */
+#ifndef LOGFILE_NAME
+#define LOGFILE_NAME "logfile.log"
+#endif
+
+/**
+ * @brief Activates verbose logging, which incluses sourefile name, line number
+ * and function name, of the function calling the log method.
+ *
+ * Defined at compile time with -DUSE_SOURCE_FILE_NFO or
+ * add_compile_definitions(USE_SOURCE_FILE_NFO") from CMakeLists.txt
+ *
+ */
+#ifdef USE_SOURCE_FILE_NFO
+const std::string LOGGING_PATTERN =
+    "[%Y-%m-%d-%H:%M:%S:%F %z][%n][%^%l%$] %s:%#%!: %v";
+#else
+const std::string LOGGING_PATTERN = "[%Y-%m-%d-%H:%M:%S:%F %z][%n][%^%l%$]: %v";
+#endif
+/** @} */
+
+/**
+ * @addtogroup HaSLL
+ * @brief Hahn-Schickard Logging Library
+ *
+ */
+namespace HaSLL {
+/**
+ * @brief A singleton class that is used for logger creation, registration and
+ * global configuration of all register logger severity levels and output
+ * pattern.
+ * @attention This singleton implementation is based on c++11 handling of satic
+ * field instantiation and is thread safe.
+ *
+ */
+class LoggerRepository {
+public:
+  /**
+   * @brief Get the Instance of C++11 compliant singleton object. This calls the
+   * ctor for the LoggerRepository and will try to create a logfile, specified
+   * by @ref LOGFILE_NAME, which will be fou in a director,y specified by
+   * @ref LOG_DIR_PATH.
+   * @ref LoggerRepository()
+   * @ref LoggerRepository(const std::string&,size_t,size_t);
+   * @attention If for some reasone the logfile creation files, the default ctor
+   * will be called and a message will be logged to standard error stream.
+   *
+   * @return LoggerRepository&
+   */
+  static LoggerRepository &getInstance();
+  /**
+   * @brief Creates and registers a logger within the repository
+   * @ref Logger
+   *
+   * @param logger_name
+   * @return std::shared_ptr<Logger>
+   */
+  static std::shared_ptr<Logger> registerLoger(const std::string &logger_name);
+  /**
+   * @brief Configures global logging level and the logging message pattern
+   *
+   * @param logging_pattern
+   * @param level
+   */
+  static void configure(const std::string &logging_pattern = LOGGING_PATTERN,
+                        SeverityLevel level = SeverityLevel::TRACE);
+
+  ///@cond
+  LoggerRepository(LoggerRepository const &) = delete;
+  LoggerRepository(LoggerRepository &&) = delete;
+  LoggerRepository &operator=(LoggerRepository const &) = delete;
+  LoggerRepository &operator=(LoggerRepository &&) = delete;
+  ///@endcond
+
+  /**
+   * @brief Destroy the Logger Repository object and clean up the logger
+   * registery
+   *
+   */
+  ~LoggerRepository();
+
+private:
+  /**
+   * @brief Tries to construct an instance of LoggerRepository object with a
+   * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
+   * LOG_DIR_PATH.
+   *
+   * @throws std::runtime_error on failled filesink creation.
+   *
+   * @param logfile_name
+   * @param max_logfile_size
+   * @param max_logfile_count
+   */
+  LoggerRepository(const std::string &logfile_name, size_t max_logfile_size,
+                   size_t max_logfile_count);
+
+  /**
+   * @brief Constructs an instace of LoggerRepository object with a null sink.
+   * All logged messages will be descarded
+   *
+   */
+  LoggerRepository();
+
+  static std::shared_ptr<spdlog::sinks::sink> file_sink_;
+};
+} // namespace HaSLL
+
+#endif //__LOGGER_REPOSITORY_HPP
