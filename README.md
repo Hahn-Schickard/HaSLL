@@ -1,6 +1,6 @@
-# HaSLL - Hahn-Schickard Logging Library for Cpp
-
 ![logo](docs/code_documentation/hs_logo.png)
+
+# HaSLL - Hahn-Schickard Logging Library for Cpp
 
 ## Brief description
 
