@@ -9,13 +9,12 @@ using namespace HaSLL;
 
 Logger::Logger(shared_ptr<sinks::sink> file_sink, const string &logger_name) {
 #ifdef ASYNC_LOGGING
-  logger_ = make_shared<async_logger>(
-                          logger_name, file_sink, thread_pool(),
-                          async_overflow_policy::block))
+  logger_ = make_shared<async_logger>(logger_name, file_sink, thread_pool(),
+                                      async_overflow_policy::block);
 #else
   logger_ = make_shared<logger>(logger_name, file_sink);
 #endif
-try{
+  try {
     register_logger(logger_);
   } catch (spdlog_ex const &e) {
     cerr << e.what() << endl;
