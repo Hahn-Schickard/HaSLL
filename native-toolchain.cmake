@@ -1,3 +1,4 @@
+set(BUILD_SHARED_LIBS ON)
 if(WIN32) 
     if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
         message(WARNING "Using default GCC compiler path at: C:/mingw64/bin")
