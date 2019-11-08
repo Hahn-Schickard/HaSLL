@@ -15,7 +15,6 @@ stages:
 build_linux_debug: 
  stage: build
  variables: 
-  GIT_STRATEGY: none 
   CONFIG: "Debug"
  script: 
   - mkdir -p build
@@ -33,7 +32,6 @@ build_linux_debug:
 build_windows_debug: 
  stage: build
  variables: 
-  GIT_STRATEGY: none 
   CONFIG: "Debug"
  script: 
   - mkdir -p build
@@ -51,7 +49,6 @@ build_windows_debug:
 build_linux_release: 
  stage: build
  variables: 
-  GIT_STRATEGY: none 
   CONFIG: "Release"
  script: 
   - './.do_release.sh build no ${CMAKE_VARIABLES}'
@@ -67,7 +64,6 @@ build_linux_release:
 build_windows_release: 
  stage: build
  variables: 
-  GIT_STRATEGY: none 
   CONFIG: "Release"
  script: 
   - './.do_release.sh build yes ${CMAKE_VARIABLES}'
