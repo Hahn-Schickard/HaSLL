@@ -50,5 +50,11 @@ int main() {
   delete example;
 
   logger->log(SeverityLevel::INFO, "Logging outside classes again...");
+
+  LoggerRepository::getInstance().configure_pattern(
+      ">>>>>>>>> %H:%M:%S %z %^ %v %$ <<<<<<<<<");
+  logger->log(SeverityLevel::INFO,
+              "We can even change global logging pattern at runtime!");
+
   exit(0);
 }
