@@ -14,11 +14,13 @@
 #ifdef ASYNC_LOGGING
 #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE
 #include "spdlog/async.h"
+#include <mutex>
 #endif
 #include "spdlog/spdlog.h"
 
 #include <memory>
 #include <string>
+#include <vector>
 
 /**
  * @defgroup HaSLL Logging Frontend
@@ -78,6 +80,7 @@ const std::string LOGGING_PATTERN =
 const std::string LOGGING_PATTERN = "[%Y-%m-%d-%H:%M:%S:%F %z][%n][%^%l%$]: %v";
 #endif
 /** @} */
+/** @} */
 
 /**
  * @addtogroup HaSLL
@@ -117,14 +120,15 @@ public:
    */
   static std::shared_ptr<Logger> registerLoger(const std::string &logger_name);
   /**
-   * @brief Configures global logging level and the logging message pattern
+   * @brief Controls logging level and pattern for all of the registered loggers
    *
-   * @param logging_pattern
+   * This method is thread save, if @ref ASYNC_LOGGING is activated.
+   *
    * @param level
+   * @param logging_pattern
    */
-  static void configure(const std::string &logging_pattern = LOGGING_PATTERN,
-                        SeverityLevel level = SeverityLevel::TRACE);
-
+  static void configure(SeverityLevel level = SeverityLevel::DEBUG,
+                        const std::string &logging_pattern = LOGGING_PATTERN);
   ///@cond
   LoggerRepository(LoggerRepository const &) = delete;
   LoggerRepository(LoggerRepository &&) = delete;
@@ -161,7 +165,12 @@ private:
    */
   LoggerRepository();
 
-  static std::shared_ptr<spdlog::sinks::sink> file_sink_;
+  static void call_unguarded_configure(SeverityLevel level,
+                                       const std::string &logging_pattern);
+
+  static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
+  static std::vector<std::shared_ptr<Logger>> loggers_;
+  static SeverityLevel global_level_;
 };
 } // namespace HaSLL
 

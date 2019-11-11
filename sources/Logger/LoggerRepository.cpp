@@ -2,6 +2,9 @@
 #include "spdlog/async.h"
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"
+#ifdef USE_STD_OUT_SINK
+#include "spdlog/sinks/stdout_color_sinks.h"
+#endif
 
 #include <exception>
 #include <iostream>
@@ -15,6 +18,10 @@
 #include <cstdio>
 #include <windows.h>
 #define DIR_SPECIFIER "\\"
+#endif
+
+#ifdef ASYNC_LOGGING
+mutex logger_mx;
 #endif
 
 using namespace std;
@@ -85,8 +92,13 @@ LoggerRepository &LoggerRepository::getInstance() {
 }
 
 shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
-
-  return file_sink_ ? make_shared<Logger>(file_sink_, logger_name) : nullptr;
+  shared_ptr<Logger> logger;
+  if (!sinks_.empty()) {
+    logger = make_shared<Logger>(sinks_, logger_name);
+    logger->configure(global_level_);
+    loggers_.push_back(logger);
+  }
+  return logger;
 }
 
 LoggerRepository::LoggerRepository(const std::string &logfile_name,
@@ -98,24 +110,45 @@ LoggerRepository::LoggerRepository(const std::string &logfile_name,
     string filepath =
         formatPath(LOG_DIR_PATH) + string(DIR_SPECIFIER) + logfile_name;
 
-    file_sink_ = make_shared<sinks::rotating_file_sink_mt>(
-        filepath, max_logfile_size, max_logfile_count, true);
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
+        filepath, max_logfile_size, max_logfile_count, true));
+#ifdef USE_STD_OUT_SINK
+    sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
+#endif
     configure();
   } catch (exception const &e) {
     throw runtime_error(e.what());
   }
 }
 
+void LoggerRepository::configure(SeverityLevel level,
+                                 const std::string &logging_pattern) {
+#ifdef ASYNC_LOGGING
+  logger_mx.lock();
+  call_unguarded_configure(level, logging_pattern);
+  logger_mx.unlock();
+#else
+  call_unguarded_configure(level, logging_pattern);
+#endif
+}
+
+void LoggerRepository::call_unguarded_configure(
+    SeverityLevel level, const std::string &logging_pattern) {
+  global_level_ = level;
+  for (auto &logger : loggers_) {
+    logger->configure(global_level_);
+  }
+  for (auto &sink : sinks_) {
+    sink->set_pattern(logging_pattern);
+  }
+}
+
 LoggerRepository::LoggerRepository() {
-  file_sink_ = make_shared<sinks::null_sink_st>();
+  sinks_.push_back(make_shared<sinks::null_sink_st>());
 }
 
 LoggerRepository::~LoggerRepository() { shutdown(); }
 
-void LoggerRepository::configure(const std::string &logging_pattern,
-                                 SeverityLevel level) {
-  file_sink_->set_pattern(logging_pattern);
-  file_sink_->set_level(getSPDLogLevel(level));
-}
-
-shared_ptr<sinks::sink> LoggerRepository::file_sink_ = nullptr;
+vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;
+vector<shared_ptr<Logger>> LoggerRepository::loggers_;
+SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG;
