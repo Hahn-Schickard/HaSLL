@@ -129,6 +129,13 @@ public:
    */
   static void configure(SeverityLevel level = SeverityLevel::DEBUG,
                         const std::string &logging_pattern = LOGGING_PATTERN);
+  /**
+   * @brief changes the global logging pattern
+   *
+   * @param logging_pattern
+   */
+  static void configure_pattern(const std::string &logging_pattern);
+
   ///@cond
   LoggerRepository(LoggerRepository const &) = delete;
   LoggerRepository(LoggerRepository &&) = delete;
@@ -165,12 +172,13 @@ private:
    */
   LoggerRepository();
 
-  static void call_unguarded_configure(SeverityLevel level,
-                                       const std::string &logging_pattern);
+  static void configure_unguarded_pattern(const std::string &logging_pattern);
+  static void configure_unguarded(SeverityLevel level);
 
   static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
   static std::vector<std::shared_ptr<Logger>> loggers_;
   static SeverityLevel global_level_;
+  static std::string previous_pattern_;
 };
 } // namespace HaSLL
 

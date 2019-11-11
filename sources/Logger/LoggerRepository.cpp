@@ -125,21 +125,36 @@ void LoggerRepository::configure(SeverityLevel level,
                                  const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
   logger_mx.lock();
-  call_unguarded_configure(level, logging_pattern);
-  logger_mx.unlock();
+  configure_unguarded(level);
+  configure_unguarded_pattern(logging_pattern) logger_mx.unlock();
 #else
-  call_unguarded_configure(level, logging_pattern);
+  configure_unguarded(level);
+  configure_unguarded_pattern(logging_pattern);
 #endif
 }
 
-void LoggerRepository::call_unguarded_configure(
-    SeverityLevel level, const std::string &logging_pattern) {
+void LoggerRepository::configure_pattern(const std::string &logging_pattern) {
+#ifdef ASYNC_LOGGING
+  logger_mx.lock();
+  configure_unguarded_pattern(logging_pattern) logger_mx.unlock();
+#else
+  configure_unguarded_pattern(logging_pattern);
+#endif
+}
+
+void LoggerRepository::configure_unguarded_pattern(
+    const std::string &logging_pattern) {
+  if (previous_pattern_ != logging_pattern) {
+    for (auto &sink : sinks_) {
+      sink->set_pattern(logging_pattern);
+    }
+  }
+}
+
+void LoggerRepository::configure_unguarded(SeverityLevel level) {
   global_level_ = level;
   for (auto &logger : loggers_) {
     logger->configure(global_level_);
-  }
-  for (auto &sink : sinks_) {
-    sink->set_pattern(logging_pattern);
   }
 }
 
@@ -152,3 +167,4 @@ LoggerRepository::~LoggerRepository() { shutdown(); }
 vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;
 vector<shared_ptr<Logger>> LoggerRepository::loggers_;
 SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG;
+string LoggerRepository::previous_pattern_;
