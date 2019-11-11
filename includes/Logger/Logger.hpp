@@ -19,6 +19,7 @@
 
 #include <memory>
 #include <string>
+#include <vector>
 
 /**
  * @addtogroup HaSLL
@@ -76,11 +77,17 @@ public:
    * @attention This ctor should only be called by @ref
    * LoggerRepository
    *
-   * @param file_sink
+   * @param sinks
    * @param logger_name
    */
-  Logger(std::shared_ptr<spdlog::sinks::sink> file_sink,
+  Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
          const std::string &logger_name);
+  /**
+   * @brief Configures the logging level for this instance
+   *
+   * @param level
+   */
+  void configure(SeverityLevel level = SeverityLevel::DEBUG);
 
   /**
    * @brief Logs a message to SeverityLevel.
