@@ -221,7 +221,6 @@ generate_windows_documentation:
  stage: analyze
  dependencies:
   - build_windows_release
-  - generate_linux_documentation
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -239,6 +238,7 @@ package_tgz:
  stage: package
  dependencies:
   - build_linux_release
+  - generate_linux_documentation
  variables: 
   GIT_STRATEGY: none 
  script:
@@ -259,6 +259,7 @@ package_zip:
  stage: package
  dependencies:
   - build_windows_release
+  - generate_windows_documentation
  variables: 
   GIT_STRATEGY: none 
  script:
