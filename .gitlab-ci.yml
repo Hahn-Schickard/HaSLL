@@ -53,9 +53,8 @@ build_linux_release:
  variables: 
   CONFIG: "Release"
  script: 
-  - './.do_release.sh build no ${CMAKE_VARIABLES}'
-  - 'pwd'
-  - 'cmake --build . --config $CONFIG --target all --'
+  - './.do_release.sh build no "${CMAKE_VARIABLES}"'
+  - 'cmake --build ./build --config $CONFIG --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Release_Build_Binaries"
@@ -70,8 +69,8 @@ build_windows_release:
  variables: 
   CONFIG: "Release"
  script: 
-  - './.do_release.sh build yes ${CMAKE_VARIABLES}'
-  - 'cmake --build . --config $CONFIG --target all --'
+  - './.do_release.sh build yes "${CMAKE_VARIABLES}""'
+  - 'cmake --build ./build --config $CONFIG --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_WIN_Release_Build_Binaries"
