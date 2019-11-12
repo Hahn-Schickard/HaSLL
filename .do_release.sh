@@ -1,4 +1,4 @@
-#!/bin/bash -x
+#!/bin/bash
 BUILD_DIR=$1
 CROSSCOMPILE_FLAG=$2
 EXTRA_ARGS=$3
@@ -65,7 +65,6 @@ create_build_config() {
     else
         TOOLCHAIN="./native-toolchain.cmake"
     fi
-    echo ${EXTRA_ARGS}
     cmake -DCMAKE_TOOLCHAIN_FILE=${TOOLCHAIN} -DCMAKE_BUILD_TYPE="Release" -DPACKAGE_MAJOR_VER=$MAJOR_VER -DPACKAGE_MINOR_VER=$MINOR_VER -DPACKAGE_PATCH_VER=$PATCH_VER ${EXTRA_ARGS} ..
 }
 
