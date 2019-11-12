@@ -208,7 +208,6 @@ generate_linux_documentation:
   GIT_STRATEGY: none 
  script: 
   - doxygen Doxyfile 
-  - cp -v docs/code_documentation/hs_logo.png docs/code_documentation/hs_layout.css docs/code_documentation/html
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
   paths: 
@@ -226,7 +225,6 @@ generate_windows_documentation:
   GIT_STRATEGY: none 
  script: 
   - doxygen Doxyfile 
-  - cp -v docs/code_documentation/hs_logo.png docs/code_documentation/hs_layout.css docs/code_documentation/html
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
   paths: 
