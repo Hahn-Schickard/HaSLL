@@ -4,10 +4,10 @@
 # Project related configuration options
 #---------------------------------------------------------------------------
 DOXYFILE_ENCODING      = UTF-8
-PROJECT_NAME           = "SPD Log"
+PROJECT_NAME           = "HaSSL"
 PROJECT_NUMBER         =
-PROJECT_BRIEF          = "A logging frontend for spd-log C++ library"
-PROJECT_LOGO           =
+PROJECT_BRIEF          = "Hahn-Schickard Logging library for Cpp, a logging frontend for spd-log C++ library with filesystem managment capabilites."
+PROJECT_LOGO           = 
 OUTPUT_DIRECTORY       = docs/code_documentation
 CREATE_SUBDIRS         = YES
 ALLOW_UNICODE_NAMES    = NO
@@ -98,7 +98,7 @@ SHOW_USED_FILES        = YES
 SHOW_FILES             = NO
 SHOW_NAMESPACES        = YES
 FILE_VERSION_FILTER    =
-LAYOUT_FILE            =
+LAYOUT_FILE            = 
 CITE_BIB_FILES         =
 #---------------------------------------------------------------------------
 # Configuration options related to warning and progress messages
@@ -171,12 +171,12 @@ EXCLUDE_SYMBOLS        =
 EXAMPLE_PATH           =
 EXAMPLE_PATTERNS       = *
 EXAMPLE_RECURSIVE      = NO
-IMAGE_PATH             = doxygen_special_command_cheatsheet.md
+IMAGE_PATH             = 
 INPUT_FILTER           =
 FILTER_PATTERNS        =
 FILTER_SOURCE_FILES    = YES
 FILTER_SOURCE_PATTERNS =
-USE_MDFILE_AS_MAINPAGE = doc_main_page.md
+USE_MDFILE_AS_MAINPAGE = README.md
 #---------------------------------------------------------------------------
 # Configuration options related to source browsing
 #---------------------------------------------------------------------------
@@ -201,14 +201,14 @@ IGNORE_PREFIX          =
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html/
 HTML_FILE_EXTENSION    = .html
-HTML_HEADER            = 
-HTML_FOOTER            = 
+HTML_HEADER            = docs/code_documentation/header.html
+HTML_FOOTER            = docs/code_documentation/footer.html
 HTML_STYLESHEET        = 
-HTML_EXTRA_STYLESHEET  = docs/code_documentation/hs_layout.css
-HTML_EXTRA_FILES       =
-HTML_COLORSTYLE_HUE    = 220
-HTML_COLORSTYLE_SAT    = 100
-HTML_COLORSTYLE_GAMMA  = 80
+HTML_EXTRA_STYLESHEET  = 
+HTML_EXTRA_FILES       = docs/code_documentation/vendor-logo.png
+HTML_COLORSTYLE_HUE    = 
+HTML_COLORSTYLE_SAT    = 
+HTML_COLORSTYLE_GAMMA  = 
 HTML_TIMESTAMP         = NO
 HTML_DYNAMIC_MENUS     = YES
 HTML_DYNAMIC_SECTIONS  = YES
