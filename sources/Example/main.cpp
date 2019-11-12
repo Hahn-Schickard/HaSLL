@@ -5,16 +5,36 @@
 using namespace std;
 using namespace HaSLL;
 
-class Example {
+class ExampleLogableClass {
 public:
-  Example()
-      : logger_(LoggerRepository::getInstance().registerLoger("Example")) {
-    logger_->log(SeverityLevel::DEBUG, "The name of this class: {}",
+  ExampleLogableClass()
+      : logger_(LoggerRepository::getInstance().registerLoger(
+            "ExampleLogableClass")) {
+    logger_->log(SeverityLevel::DEBUG,
+                 "You can use typeid(), to get the class name: {} as the name "
+                 "of the logger",
                  typeid(this).name());
-    logger_->log(SeverityLevel::TRACE, "Ctor called!");
+    logger_->log(
+        SeverityLevel::WARNNING,
+        "Be careful though! typeid() dos not have a standard output! It "
+        "might give you a mangled result or even an empty string!");
+    logger_->log(SeverityLevel::INFO,
+                 "You could use __func__ macro to get the name: {} instead. "
+                 "However, not all compilers support this...",
+                 string(__func__));
+    logger_->log(SeverityLevel::DEBUG,
+                 "Dont forget to save the logger as a shared_ptr<>! Doing so "
+                 "will save the you the hassle of getting it from the logger "
+                 "repository in the long run!");
   }
 
-  ~Example() { logger_->log(SeverityLevel::TRACE, "Dtor called!"); }
+  ~ExampleLogableClass() {
+    logger_->log(SeverityLevel::TRACE,
+                 "You dont need to clean up the logger pointer in Dtor, since "
+                 "it is a smart pointer!");
+    logger_->log(SeverityLevel::INFO, "It will be automatically destroyed once "
+                                      "it runs out of the Dtor scope!");
+  }
 
 private:
   shared_ptr<Logger> logger_;
@@ -24,7 +44,9 @@ int main() {
 
   auto logger = LoggerRepository::getInstance().registerLoger("Main");
 
-  logger->log(SeverityLevel::WARNNING, "Welcome to a frontend for spdlog!");
+  logger->log(SeverityLevel::WARNNING,
+              "Welcome to a frontend library for the spdlog! Logging library "
+              "for most of your needs (^-°)");
   logger->log(SeverityLevel::TRACE, "This message will not be logged!");
 
   logger->log(SeverityLevel::DEBUG,
@@ -46,10 +68,29 @@ int main() {
   logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
 
   logger->log(SeverityLevel::INFO, "Logging inside classes: ");
-  Example *example = new Example();
+  ExampleLogableClass *example = new ExampleLogableClass();
+
+  logger->log(SeverityLevel::WARNNING,
+              "Logging something outside of the object...");
+
+  auto object_logger =
+      LoggerRepository::getInstance().getLogger("ExampleLogableClass");
+
+  object_logger->log(
+      SeverityLevel::DEBUG,
+      "We can log the object logs outside of the object as well!");
+
   delete example;
 
-  logger->log(SeverityLevel::INFO, "Logging outside classes again...");
+  logger->log(SeverityLevel::INFO, "Logging after the logable object cleanup.");
+
+  object_logger->log(
+      SeverityLevel::CRITICAL,
+      "BE CARFEUL THOUGH! If you get a shared_ptr from an object and it is "
+      "destroyed, you will still be able to log messages to it untill you "
+      "released it! This is due to the nature of shared_ptr itself, which "
+      "states that no single instance of shared_ptr should destroy the target "
+      "object (*_*)");
 
   LoggerRepository::getInstance().configure_pattern(
       ">>>>>>>>> %H:%M:%S %z %^ %v %$ <<<<<<<<<");
