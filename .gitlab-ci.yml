@@ -245,8 +245,7 @@ package_tgz:
   - cd build
   - pwd 
   - ls --all
-  - cpack --verbose 2>/dev/null
-  - cat _CPack_Packages/Linux/TGZ/PreinstallOutput.log
+  - ../packer.sh
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Package"
   paths: 
