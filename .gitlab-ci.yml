@@ -95,7 +95,7 @@ run_release_unit_tests_linux:
 run_debug_unit_tests_linux: 
  stage: test
  dependencies:
-  - build_linux_
+  - build_linux_debug
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -170,7 +170,7 @@ check_linux_code_coverage:
  stage: analyze
  dependencies:
   - build_linux_debug 
-  - run_unit_tests_linux
+  - run_debug_unit_tests_linux
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -187,7 +187,7 @@ check_windows_code_coverage:
  stage: analyze
  dependencies:
   - build_windows_debug
-  - run_unit_tests_windows
+  - run_debug_unit_tests_windows
  variables: 
   GIT_STRATEGY: none 
  script: 
