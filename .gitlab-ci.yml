@@ -54,6 +54,7 @@ build_linux_release:
   CONFIG: "Release"
  script: 
   - './.do_release.sh build no ${CMAKE_VARIABLES}'
+  - 'pwd'
   - 'cmake --build . --config $CONFIG --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
