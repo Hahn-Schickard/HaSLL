@@ -80,17 +80,43 @@ build_windows_release:
   - /Release.*/
  allow_failure: true
 
-run_unit_tests_linux: 
+run_release_unit_tests_linux: 
  stage: test
  dependencies:
-  - build_linux_debug
+  - build_linux_release
  variables: 
   GIT_STRATEGY: none 
  script: 
   - cd build
   - ctest --verbose
+ only: 
+  - /Release.*/
 
-run_unit_tests_windows: 
+run_debug_unit_tests_linux: 
+ stage: test
+ dependencies:
+  - build_linux_
+ variables: 
+  GIT_STRATEGY: none 
+ script: 
+  - cd build
+  - ctest --verbose
+ except: 
+  - /Release.*/
+
+run_release_unit_tests_windows: 
+ stage: test
+ dependencies:
+  - build_windows_release
+ variables: 
+  GIT_STRATEGY: none 
+ script: 
+  - cd build
+  - ctest --verbose
+ only: 
+  - /Release.*/
+
+run_debug_unit_tests_windows: 
  stage: test
  dependencies:
   - build_windows_debug
@@ -99,6 +125,8 @@ run_unit_tests_windows:
  script: 
   - cd build
   - ctest --verbose
+ except: 
+  - /Release.*/
 
 test_for_memory_leaks_for_debug: 
  stage: analyze
