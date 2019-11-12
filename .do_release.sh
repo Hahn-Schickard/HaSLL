@@ -59,7 +59,7 @@ check_build_dir() {
 
 create_build_config() {
     cd $BUILD_DIR 
-    if [[ "${CROSSCOMPILE_FLAG,,}" ~= "y" ]];
+    if [[ "${CROSSCOMPILE_FLAG,,}" =~ "y" ]];
     then
         TOOLCHAIN="./crosscompiler-toolchain.cmake"
     else
