@@ -20,6 +20,7 @@
 
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 /**
@@ -103,9 +104,11 @@ public:
    * ctor for the LoggerRepository and will try to create a logfile, specified
    * by @ref LOGFILE_NAME, which will be fou in a director,y specified by
    * @ref LOG_DIR_PATH.
+   *
    * @ref LoggerRepository()
    * @ref LoggerRepository(const std::string&,size_t,size_t);
-   * @attention If for some reasone the logfile creation files, the default ctor
+   *
+   * @attention If for some reasone the logfile creation fails, the default ctor
    * will be called and a message will be logged to standard error stream.
    *
    * @return LoggerRepository&
@@ -113,12 +116,24 @@ public:
   static LoggerRepository &getInstance();
   /**
    * @brief Creates and registers a logger within the repository
+   *
+   * This method is thread save, if @ref ASYNC_LOGGING is activated.
+   *
    * @ref Logger
    *
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
   static std::shared_ptr<Logger> registerLoger(const std::string &logger_name);
+  /**
+   * @brief Get the Logger object from the repositroy
+   *
+   * This method is thread save, if @ref ASYNC_LOGGING is activated.
+   *
+   * @param logger_name
+   * @return std::shared_ptr<Logger>
+   */
+  static std::shared_ptr<Logger> getLogger(const std::string &logger_name);
   /**
    * @brief Controls logging level and pattern for all of the registered loggers
    *
@@ -130,7 +145,9 @@ public:
   static void configure(SeverityLevel level = SeverityLevel::DEBUG,
                         const std::string &logging_pattern = LOGGING_PATTERN);
   /**
-   * @brief changes the global logging pattern
+   * @brief Changes the global logging pattern
+   *
+   * This method is thread save, if @ref ASYNC_LOGGING is activated.
    *
    * @param logging_pattern
    */
@@ -172,11 +189,29 @@ private:
    */
   LoggerRepository();
 
-  static void configure_unguarded_pattern(const std::string &logging_pattern);
-  static void configure_unguarded(SeverityLevel level);
+  /**
+   * @brief Non threaded call to change the global logging pattern
+   *
+   * @param logging_pattern
+   */
+  static void configureUnguardedPattern(const std::string &logging_pattern);
+  /**
+   * @brief Non threaded call to change the global logging level
+   *
+   * @param level
+   */
+  static void configureUnguarded(SeverityLevel level);
+  /**
+   * @brief Non threaded call to get a specific logger from the repository
+   *
+   * @param logger_name
+   * @return std::shared_ptr<Logger>
+   */
+  static std::shared_ptr<Logger>
+  getUnguardedLogger(const std::string &logger_name);
 
   static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
-  static std::vector<std::shared_ptr<Logger>> loggers_;
+  static std::unordered_map<std::string, std::shared_ptr<Logger>> loggers_;
   static SeverityLevel global_level_;
   static std::string previous_pattern_;
 };

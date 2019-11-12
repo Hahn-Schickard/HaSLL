@@ -96,7 +96,26 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
   if (!sinks_.empty()) {
     logger = make_shared<Logger>(sinks_, logger_name);
     logger->configure(global_level_);
-    loggers_.push_back(logger);
+    loggers_.insert(make_pair(logger_name, logger));
+  }
+  return logger;
+}
+
+shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
+#ifdef ASYNC_LOGGING
+  logger_mx.lock();
+  return getUnguardedLogger(logger_name);
+  logger_mx.unlock();
+#else
+  return getUnguardedLogger(logger_name);
+#endif
+}
+
+shared_ptr<Logger>
+LoggerRepository::getUnguardedLogger(const string &logger_name) {
+  shared_ptr<Logger> logger;
+  if (loggers_.find(logger_name) != loggers_.end()) {
+    logger = loggers_.at(logger_name);
   }
   return logger;
 }
@@ -125,24 +144,26 @@ void LoggerRepository::configure(SeverityLevel level,
                                  const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
   logger_mx.lock();
-  configure_unguarded(level);
-  configure_unguarded_pattern(logging_pattern) logger_mx.unlock();
+  configureUnguarded(level);
+  configureUnguardedPattern(logging_pattern);
+  logger_mx.unlock();
 #else
-  configure_unguarded(level);
-  configure_unguarded_pattern(logging_pattern);
+  configureUnguarded(level);
+  configureUnguardedPattern(logging_pattern);
 #endif
 }
 
 void LoggerRepository::configure_pattern(const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
   logger_mx.lock();
-  configure_unguarded_pattern(logging_pattern) logger_mx.unlock();
+  configureUnguardedPattern(logging_pattern);
+  logger_mx.unlock();
 #else
-  configure_unguarded_pattern(logging_pattern);
+  configureUnguardedPattern(logging_pattern);
 #endif
 }
 
-void LoggerRepository::configure_unguarded_pattern(
+void LoggerRepository::configureUnguardedPattern(
     const std::string &logging_pattern) {
   if (previous_pattern_ != logging_pattern) {
     for (auto &sink : sinks_) {
@@ -151,10 +172,11 @@ void LoggerRepository::configure_unguarded_pattern(
   }
 }
 
-void LoggerRepository::configure_unguarded(SeverityLevel level) {
+void LoggerRepository::configureUnguarded(SeverityLevel level) {
   global_level_ = level;
-  for (auto &logger : loggers_) {
-    logger->configure(global_level_);
+
+  for (auto logger_pair : loggers_) {
+    logger_pair.second->configure(global_level_);
   }
 }
 
@@ -165,6 +187,6 @@ LoggerRepository::LoggerRepository() {
 LoggerRepository::~LoggerRepository() { shutdown(); }
 
 vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;
-vector<shared_ptr<Logger>> LoggerRepository::loggers_;
+unordered_map<string, shared_ptr<Logger>> LoggerRepository::loggers_;
 SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG;
 string LoggerRepository::previous_pattern_;
