@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/bin/bash -x
 BUILD_DIR=$1
 CROSSCOMPILE_FLAG=$2
 EXTRA_ARGS=$3
