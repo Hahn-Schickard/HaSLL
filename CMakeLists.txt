@@ -34,6 +34,8 @@ set(ENABLE_SOURCE_FILE_NFO_LOGGING OFF CACHE BOOL "Enable logging source file in
 set(USE_STD_CONSOLE_OUTPUT ON CACHE BOOL "Enables std console output in conjuction to the rotating file sink.")
 set(SET_LOG_DIR_PATH "" CACHE STRING "Sets the logging directory path.")
 set(SET_LOGFILE_NAME "" CACHE STRING "Sets the logfile name.")
+set(SET_MESSAGE_QUEUE_SIZE "" CACHE STRING "Sets the logfile name.")
+set(SET_THREAD_COUNT "" CACHE STRING "Sets the logfile name.")
 #@- ===================== END OF USER CONFIGURATION =========================
 
 set(CMAKE_CONFIGURATION_TYPES "DEBUG" CACHE STRING "Configs" FORCE)

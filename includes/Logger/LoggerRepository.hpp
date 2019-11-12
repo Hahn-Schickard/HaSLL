@@ -12,6 +12,7 @@
 
 #include "Logger.hpp"
 #ifdef ASYNC_LOGGING
+#undef SPDLOG_ACTIVE_LEVEL
 #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE
 #include "spdlog/async.h"
 #include <mutex>
@@ -33,6 +34,8 @@
 /**
  * @brief Enables asynchrounus logging.
  *
+ * Defaults to OFF
+ *
  * Defined at compile time with -DASYNC_LOGGING or
  * add_compile_definitions(ASYNC_LOGGING) from CMakeLists.txt
  *
@@ -47,6 +50,9 @@
  * (slash characters, denouncing directories) are supported. Both realtive, and
  * absolute paths are supported. Releative paths is calculated from the location
  * of the caller binary file
+ *
+ * Defaults to ./log
+ *
  * Defined at compile time with -DLOG_DIR_PATH="C:\\Some\\Path" or
  * add_compile_definitions(LOG_DIR_PATH="../Some/path") from CMakeLists.txt
  *
@@ -58,6 +64,8 @@
 /**
  * @brief Specifies the filename for the log sink.
  *
+ * Defaults to logfile.log
+ *
  * Defined at compile time with -DLOGFILE_NAME="Some-name.txt" or
  * add_compile_definitions(LOGFILE_NAME="Some-name.log") from CMakeLists.txt
  *
@@ -67,8 +75,38 @@
 #endif
 
 /**
+ * @brief Specifies the maximum amount of messages in the queue. Only used in
+ * conjuction to ASYNC_LOGGING.
+ *
+ * Defaults to 1024 when ASYNC_LOGGING is ON
+ *
+ * Defined at compile time with -DSET_MESSAGE_QUEUE_SIZE="5000" or
+ * add_compile_definitions(SET_MESSAGE_QUEUE_SIZE="2048") from CMakeLists.txt
+ *
+ */
+#ifndef MESSAGE_QUEUE_SIZE
+#define MESSAGE_QUEUE_SIZE 1024
+#endif
+
+/**
+ * @brief Specifies the thread count for the logging theread pool. Only used in
+ * conjuction to ASYNC_LOGGING.
+ *
+ * Defaults to 4 when ASYNC_LOGGING is ON
+ *
+ * Defined at compile time with -DSET_THREAD_COUNT="8" or
+ * add_compile_definitions(SET_THREAD_COUNT="1") from CMakeLists.txt
+ *
+ */
+#ifndef THREAD_COUNT
+#define THREAD_COUNT 4
+#endif
+
+/**
  * @brief Activates verbose logging, which incluses sourefile name, line number
  * and function name, of the function calling the log method.
+ *
+ * Defaults to OFF
  *
  * Defined at compile time with -DUSE_SOURCE_FILE_NFO or
  * add_compile_definitions(USE_SOURCE_FILE_NFO") from CMakeLists.txt

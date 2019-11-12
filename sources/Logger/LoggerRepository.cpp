@@ -20,13 +20,13 @@
 #define DIR_SPECIFIER "\\"
 #endif
 
-#ifdef ASYNC_LOGGING
-mutex logger_mx;
-#endif
-
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
+
+#ifdef ASYNC_LOGGING
+mutex LOGGER_MX;
+#endif
 
 string formatPath(const char *file_path) {
 #ifdef __unix__
@@ -103,9 +103,11 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
 
 shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
 #ifdef ASYNC_LOGGING
-  logger_mx.lock();
-  return getUnguardedLogger(logger_name);
-  logger_mx.unlock();
+  shared_ptr<Logger> logger;
+  LOGGER_MX.lock();
+  logger = getUnguardedLogger(logger_name);
+  LOGGER_MX.unlock();
+  return logger;
 #else
   return getUnguardedLogger(logger_name);
 #endif
@@ -129,6 +131,10 @@ LoggerRepository::LoggerRepository(const std::string &logfile_name,
     string filepath =
         formatPath(LOG_DIR_PATH) + string(DIR_SPECIFIER) + logfile_name;
 
+#ifdef ASYNC_LOGGING
+    spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
+#endif
+
     sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
         filepath, max_logfile_size, max_logfile_count, true));
 #ifdef USE_STD_OUT_SINK
@@ -143,10 +149,10 @@ LoggerRepository::LoggerRepository(const std::string &logfile_name,
 void LoggerRepository::configure(SeverityLevel level,
                                  const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  logger_mx.lock();
+  LOGGER_MX.lock();
   configureUnguarded(level);
   configureUnguardedPattern(logging_pattern);
-  logger_mx.unlock();
+  LOGGER_MX.unlock();
 #else
   configureUnguarded(level);
   configureUnguardedPattern(logging_pattern);
@@ -155,9 +161,9 @@ void LoggerRepository::configure(SeverityLevel level,
 
 void LoggerRepository::configure_pattern(const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  logger_mx.lock();
+  LOGGER_MX.lock();
   configureUnguardedPattern(logging_pattern);
-  logger_mx.unlock();
+  LOGGER_MX.unlock();
 #else
   configureUnguardedPattern(logging_pattern);
 #endif
@@ -178,6 +184,10 @@ void LoggerRepository::configureUnguarded(SeverityLevel level) {
   for (auto logger_pair : loggers_) {
     logger_pair.second->configure(global_level_);
   }
+#ifdef ASYNC_LOGGING
+#undef SPDLOG_ACTIVE_LEVEL
+#define SPDLOG_ACTIVE_LEVEL getSPDLogLevel(level);
+#endif
 }
 
 LoggerRepository::LoggerRepository() {

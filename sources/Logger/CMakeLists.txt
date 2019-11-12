@@ -26,6 +26,12 @@ endif()
 
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
+    if(NOT SET_MESSAGE_QUEUE_SIZE STREQUAL "")
+        add_compile_definitions(MESSAGE_QUEUE_SIZE=${SET_MESSAGE_QUEUE_SIZE})
+    endif()
+    if(NOT SET_THREAD_COUNT STREQUAL "")
+        add_compile_definitions(THREAD_COUNT=${SET_THREAD_COUNT})
+    endif()
 endif()
 
 if(ENABLE_SOURCE_FILE_NFO_LOGGING)
