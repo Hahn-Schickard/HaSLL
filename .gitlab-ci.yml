@@ -110,9 +110,6 @@ analyze_memory_usage:release_build:
 
 check_code_coverage:debug_build: 
  stage: analyze
- dependencies:
-  - build:debug 
-  - test:debug_build
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -122,6 +119,20 @@ check_code_coverage:debug_build:
   paths:
   - code_coverage_report/
  except: 
+  - /Release.*/
+ allow_failure: true
+
+check_code_coverage:release_build: 
+ stage: analyze
+ variables: 
+  GIT_STRATEGY: none 
+ script: 
+  - ./.check_code_coverage.sh
+ artifacts:                                                           
+  name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
+  paths:
+  - code_coverage_report/
+ only: 
   - /Release.*/
  allow_failure: true
 
@@ -145,16 +156,11 @@ generate_autodoc:
  
 package_tar: 
  stage: package
- dependencies:
-  - build:release 
-  - generate_autodoc
  variables: 
   GIT_STRATEGY: none 
  script:
   - cd build
-  - pwd 
-  - ls --all
-  - ../packer.sh
+  - cpack --verbose
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Package"
   paths: 
@@ -167,7 +173,7 @@ package_tar:
 pages:
  stage: deploy
  dependencies:
-    - check_code_coverage:debug_build
+    - check_code_coverage:release_build
     - generate_autodoc 
     - package_tar
  script:
