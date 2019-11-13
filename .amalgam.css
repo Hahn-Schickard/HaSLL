@@ -21,6 +21,7 @@
 
 .header img{
   float: right;
+  max-height: 100%;
 }
 
 .home-container a:hover {
@@ -48,6 +49,7 @@
 
 .header-right {
   float: right;
+  height: 80px;
 }
 
 @media screen and (max-width: 500px) {
