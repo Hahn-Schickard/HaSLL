@@ -12,7 +12,7 @@ stages:
  - deploy
  - trigger
  
-build_linux_debug: 
+build:debug: 
  stage: build
  variables: 
   CONFIG: "Debug"
@@ -30,25 +30,7 @@ build_linux_debug:
   - /Release.*/
  allow_failure: true
 
-build_windows_debug: 
- stage: build
- variables: 
-  CONFIG: "Debug"
- script: 
-  - mkdir -p build
-  - cd build
-  - 'cmake -DCMAKE_TOOLCHAIN_FILE=./crosscompiler-toolchain.cmake -DCMAKE_BUILD_TYPE="Debug" ${CMAKE_VARIABLES} ..'
-  - 'cmake --build . --config $CONFIG --target all --'
- coverage: '/Total:\|(\d+\.?\d+\%)/'
- artifacts: 
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_WIN_Debug_Build_Binaries"
-  paths: 
-   - build/
- except: 
-  - /Release.*/
- allow_failure: true
-
-build_linux_release: 
+build:release: 
  stage: build
  variables: 
   CONFIG: "Release"
@@ -64,26 +46,10 @@ build_linux_release:
   - /Release.*/
  allow_failure: true
 
-build_windows_release: 
- stage: build
- variables: 
-  CONFIG: "Release"
- script: 
-  - './.do_release.sh build yes "${CMAKE_VARIABLES}""'
-  - 'cmake --build ./build --config $CONFIG --target all --'
- coverage: '/Total:\|(\d+\.?\d+\%)/'
- artifacts: 
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_WIN_Release_Build_Binaries"
-  paths: 
-   - build/
- only: 
-  - /Release.*/
- allow_failure: true
-
-run_release_unit_tests_linux: 
+test:release_build: 
  stage: test
  dependencies:
-  - build_linux_release
+  - build:release
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -92,10 +58,10 @@ run_release_unit_tests_linux:
  only: 
   - /Release.*/
 
-run_debug_unit_tests_linux: 
+test:debug_build: 
  stage: test
  dependencies:
-  - build_linux_debug
+  - build:debug
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -104,34 +70,10 @@ run_debug_unit_tests_linux:
  except: 
   - /Release.*/
 
-run_release_unit_tests_windows: 
- stage: test
- dependencies:
-  - build_windows_release
- variables: 
-  GIT_STRATEGY: none 
- script: 
-  - cd build
-  - ctest --verbose
- only: 
-  - /Release.*/
-
-run_debug_unit_tests_windows: 
- stage: test
- dependencies:
-  - build_windows_debug
- variables: 
-  GIT_STRATEGY: none 
- script: 
-  - cd build
-  - ctest --verbose
- except: 
-  - /Release.*/
-
-test_for_memory_leaks_for_debug: 
+analyze_memory_usage:debug_build: 
  stage: analyze
  dependencies:
-  - build_linux_debug
+  - build:debug
  variables: 
   GIT_STRATEGY: none
  script: 
@@ -147,10 +89,10 @@ test_for_memory_leaks_for_debug:
   - /Release.*/
  allow_failure: true
 
-test_for_memory_leaks_for_release: 
+analyze_memory_usage:release_build: 
  stage: analyze
  dependencies:
-  - build_linux_release
+  - build:release
  variables: 
   GIT_STRATEGY: none
  script: 
@@ -166,11 +108,11 @@ test_for_memory_leaks_for_release:
    - /Release.*/  
  allow_failure: true
 
-check_linux_code_coverage: 
+check_code_coverage:debug_build: 
  stage: analyze
  dependencies:
-  - build_linux_debug 
-  - run_debug_unit_tests_linux
+  - build:debug 
+  - test:debug_build
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -183,44 +125,11 @@ check_linux_code_coverage:
   - /Release.*/
  allow_failure: true
 
-check_windows_code_coverage: 
+generate_autodoc: 
  stage: analyze
  dependencies:
-  - build_windows_debug
-  - run_debug_unit_tests_windows
- variables: 
-  GIT_STRATEGY: none 
- script: 
-  - ./.check_code_coverage.sh
- artifacts:                                                           
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
-  paths:
-  - code_coverage_report/
- except: 
-  - /Release.*/
- allow_failure: true
-
-generate_linux_documentation: 
- stage: analyze
- dependencies:
-  - build_linux_release
- variables: 
-  GIT_STRATEGY: none 
- script: 
-  - doxygen Doxyfile 
- artifacts: 
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
-  paths: 
-  - docs/code_documentation/
-  expire_in: 30 days
- only: 
-  - /Release.*/
- allow_failure: true
-
-generate_windows_documentation: 
- stage: analyze
- dependencies:
-  - build_windows_release
+  - build:release 
+  - test:release_build
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -234,11 +143,11 @@ generate_windows_documentation:
   - /Release.*/
  allow_failure: true
  
-package_tgz: 
+package_tar: 
  stage: package
  dependencies:
-  - build_linux_release
-  - generate_linux_documentation
+  - build:release 
+  - generate_autodoc
  variables: 
   GIT_STRATEGY: none 
  script:
@@ -254,34 +163,13 @@ package_tgz:
  only: 
   - /Release.*/
  allow_failure: true
-
-package_zip: 
- stage: package
- dependencies:
-  - build_windows_release
-  - generate_windows_documentation
- variables: 
-  GIT_STRATEGY: none 
- script:
-  - cd build
-  - pwd
-   -ls --all
-  - cpack --verbose 2>/dev/null
- artifacts: 
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Package"
-  paths: 
-  - build/cpack_packages/*
-  expire_in: 99 yrs
- only: 
-  - /Release.*/
- allow_failure: true
  
 pages:
  stage: deploy
  dependencies:
-    - check_linux_code_coverage
-    - generate_linux_documentation 
-    - package_tgz
+    - check_code_coverage:debug_build
+    - generate_autodoc 
+    - package_tar
  script:
     - ./.make_public.sh -n $CI_PROJECT_NAME -l $CI_PROJECT_URL
  artifacts:
