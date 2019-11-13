@@ -1,7 +1,7 @@
 [![pipeline status](https://git.hahn-schickard.de/software-sollutions/hasll/badges/master/pipeline.svg)](https://git.hahn-schickard.de/software-sollutions/hasll/commits/master)
 [![coverage report](https://git.hahn-schickard.de/software-sollutions/hasll/badges/master/coverage.svg)](https://git.hahn-schickard.de/software-sollutions/hasll/commits/master)
 
-![logo](docs/code_documentation/hs_logo.png)
+![logo](docs/code_documentation/vendor-logo.png)
 
 # HaSLL - Hahn-Schickard Logging Library for Cpp
 
