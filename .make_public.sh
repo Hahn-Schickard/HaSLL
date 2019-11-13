@@ -25,7 +25,7 @@ setup_env(){
 setup_amalgam_index(){
     cp -v .amalgam_index.html public/index.html
     cp -v .amalgam.css public/amalgam.css
-    cp -v docs/images/vendor-logo.png public/
+    cp -v docs/vendor-logo.png public/
 }
 
 
