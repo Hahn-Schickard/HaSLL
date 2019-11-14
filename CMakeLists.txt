@@ -16,6 +16,11 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -Wall")
 
 project(${THIS} ${PROJECT_FLAGS})
 
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    message(WARNING "No toolchain specified, defaulting to native one!")
+    set(CMAKE_TOOLCHAIN_FILE ./native-toolchain.cmake)
+endif()
+
 enable_testing()
 
 set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR}/cmake")
@@ -29,10 +34,10 @@ set(CLANG_OUTPUT "${PROJECT_SOURCE_DIR}/clang-tidy-suggested-fixes.yml")
 set(INCLUDES_DIR "${PROJECT_SOURCE_DIR}/includes")
 
 #@+ ========================== User configuration ===========================
-set(ENABLE_ASYNC_LOGGING OFF CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
+set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(ENABLE_SOURCE_FILE_NFO_LOGGING OFF CACHE BOOL "Enable logging source file information (source file name and line number)")
-set(USE_STD_CONSOLE_OUTPUT ON CACHE BOOL "Enables std console output in conjuction to the rotating file sink.")
-set(SET_LOG_DIR_PATH "" CACHE STRING "Sets the logging directory path.")
+set(USE_STD_CONSOLE_OUTPUT OFF CACHE BOOL "Enables std console output in conjuction to the rotating file sink.")
+set(SET_LOG_DIR_PATH "../log" CACHE STRING "Sets the logging directory path.")
 set(SET_LOGFILE_NAME "" CACHE STRING "Sets the logfile name.")
 set(SET_MESSAGE_QUEUE_SIZE "" CACHE STRING "Sets the logfile name.")
 set(SET_THREAD_COUNT "" CACHE STRING "Sets the logfile name.")
