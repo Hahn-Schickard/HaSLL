@@ -39,11 +39,11 @@ if(ENABLE_SOURCE_FILE_NFO_LOGGING)
 endif()
 
 if(NOT SET_LOG_DIR_PATH STREQUAL "")
-    add_compile_definitions(LOG_DIR_PATH=${SET_LOG_DIR_PATH})
+    add_compile_definitions(LOG_DIR_PATH="${SET_LOG_DIR_PATH}")
 endif()
 
 if(NOT SET_LOGFILE_NAME STREQUAL "")
-    add_compile_definitions(LOGFILE_NAME=${SET_LOGFILE_NAME})
+    add_compile_definitions(LOGFILE_NAME="${SET_LOGFILE_NAME}")
 endif()
 
 target_include_directories(${THIS} INTERFACE
