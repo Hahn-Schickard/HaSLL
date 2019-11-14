@@ -1,7 +1,7 @@
 if(NOT IS_SUBMODULE_PROJECT)
 #====================================== LOGGING LIBRARY DEPENDENCY ==========================================
     configure_file(SPDLogDependency.txt spdlog-download/CMakeLists.txt)
-    execute_process(COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" .
+    execute_process(COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" -DSPDLOG_BUILD_SHARED=ON .
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/spdlog-download" )
     execute_process(COMMAND "${CMAKE_COMMAND}" --build .
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/spdlog-download" )
@@ -13,9 +13,10 @@ if(NOT IS_SUBMODULE_PROJECT)
         EXPORT ${PROJECT_NAME}Targets
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     )
     install(
-        DIRECTORY ${PUBLIC_INCLUDES_DIRS}
+        DIRECTORY ${PROJECT_SOURCE_DIR}/libs/spdlog-src/include/
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     )
 #======================================== GOOGLE TEST DEPENDENCY ============================================
