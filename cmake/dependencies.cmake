@@ -1,7 +1,7 @@
 if(NOT IS_SUBMODULE_PROJECT)
 #====================================== LOGGING LIBRARY DEPENDENCY ==========================================
     configure_file(SPDLogDependency.txt spdlog-download/CMakeLists.txt)
-    execute_process(COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" -DSPDLOG_BUILD_SHARED=ON .
+    execute_process(COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" .
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/spdlog-download" )
     execute_process(COMMAND "${CMAKE_COMMAND}" --build .
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/spdlog-download" )
