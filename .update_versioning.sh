@@ -18,6 +18,53 @@ MAJOR_VER="0"
 MINOR_VER="0"
 PATCH_VER="0"
 
+do_incrament(){
+    if [ "${MANUAL_TRIGER,,}" == "yes" ];
+    then 
+        manual_trigger_incrament
+    else 
+        automatic_trigger_incrament
+    fi
+    add_new_git_tag
+}
+
+automatic_trigger_incrament() {
+    check_commit_message
+    update_version_info
+}
+
+manual_trigger_incrament(){
+    if [ "${RELEASE_TYPE^^}" == "MAJOR" ];
+    then 
+        incrament_major_version
+    elif [ "${RELEASE_TYPE^^}" == "MINOR" ];
+    then
+        incrament_minor_version
+    elif [ "${RELEASE_TYPE^^}" == "PATCH" ];
+    then 
+        incrament_patch_version
+    else 
+        echo "Realease type is unknown. Please specify what is the release type MAJOR|MINOR|PATCH"
+        exit 1
+    fi
+}
+
+check_if_first_tag() {
+    git describe --abbrev=0
+    if [ $git_cmd_status -eq 128 ]; 
+    then 
+        echo "This commit is the first tag!"
+        LAST_MAJOR_VER="0"
+        LAST_MINOR_VER="0"
+        LAST_PATCH_VER="0"
+        do_incrament
+    else 
+        check_if_taged
+        get_previous_version_info
+        do_incrament
+    fi   
+}
+
 check_if_taged() {
     echo "running git describe get the tag and commit information"
     git describe --exact-match --abbrev=0
@@ -26,31 +73,6 @@ check_if_taged() {
     if [ $git_cmd_status -eq 0 ]; 
     then
         echo "This commit is already tagged"
-        exit 0
-    elif [ $git_cmd_status -eq 128 ]; 
-    then 
-        echo "This commit is the first tag!"
-        if [ "${RELEASE_TYPE^^}" == "MAJOR" ];
-        then 
-            MAJOR_VER="1"
-            MINOR_VER="0"
-            PATCH_VER="0"
-        elif [ "${RELEASE_TYPE^^}" == "MINOR" ];
-        then
-            MAJOR_VER="0"
-            MINOR_VER="1"
-            PATCH_VER="0"
-        elif [ "${RELEASE_TYPE^^}" == "PATCH" ];
-        then 
-            MAJOR_VER="0"
-            MINOR_VER="0"
-            PATCH_VER="1"
-        else 
-            echo "Realease type is unknown. Please specify what is the release type MAJOR|MINOR|PATCH"
-            exit 1
-        fi
-        update_version_info
-        add_new_git_tag
         exit 0
     else 
         echo "This commit is not tagged, trying to add versioning number"
@@ -136,29 +158,4 @@ add_new_git_tag() {
     exit 0
 }
 
-if [ "${MANUAL_TRIGER,,}" == "yes" ];
-then
-    check_if_taged
-    get_previous_version_info
-    if [ "${RELEASE_TYPE^^}" == "MAJOR" ];
-    then 
-        incrament_major_version
-    elif [ "${RELEASE_TYPE^^}" == "MINOR" ];
-    then
-        incrament_minor_version
-    elif [ "${RELEASE_TYPE^^}" == "PATCH" ];
-    then 
-        incrament_patch_version
-    else 
-        echo "Realease type is unknown. Please specify what is the release type MAJOR|MINOR|PATCH"
-        exit 1
-    fi
-    update_version_info
-    add_new_git_tag
-else
-    check_if_taged
-    get_previous_version_info
-    check_commit_message
-    update_version_info
-    add_new_git_tag
-fi
+check_if_first_tag
