@@ -100,7 +100,9 @@ link_file(){
     lineNum="$(grep -n ${link_name} index.html | head -n 1 | cut -d: -f1)"
     lineNum=$((lineNum+1))
     pattern="<a id=\"${link_name}\" href=\"${filename}\">${filename}</a>"
-    sed "${lineNum}i${pattern}" index.html > index.html
+    sed "${lineNum}i${pattern}" index.html > new_index.html
+    rm index.html
+    mv new_index.html index.html
 }
 
 write_files_to_index(){
