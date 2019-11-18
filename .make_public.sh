@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -x
 
 PROJECT_NAME=""
 PROJECT_URL=""
@@ -92,21 +92,14 @@ copy_packages(){
     fi
 }
 
-# Arg1 - page name 
+# Arg1 - link name 
 # Arg2 - filename
-make_auto_triggering_page(){
-    page_name=$1
+link_file(){
+    link_name=$1
     filename=$2
-    echo "<!DOCTYPE html>" > $page_name 
-    echo "<html>" >> $page_name 
-    echo "<body onload=\"triggerDownload()\">"> $page_name 
-    echo "<script>" >> $page_name 
-    echo "function triggerDownload() {" >> $page_name 
-    echo "var filename = \"${filename}\"" >> $page_name 
-    echo "location.replace(filename) }" >> $page_name 
-    echo "</script>" >> $page_name 
-    echo "<a href=\"${filename}\">${filename}</a>" >> $page_name 
-    echo "</body></html>" >> $page_name 
+    lineNum="$(grep -n "#${link_name}" .amalgam_index.html | head -n 1 | cut -d: -f1)"
+    pattern="<a id=\"${link_name}\" href=\"${filename}\" hidden>${filename}</a>"
+    sed "${lineNum}i${pattern}" index.html 
 }
 
 write_files_to_index(){
@@ -117,10 +110,10 @@ write_files_to_index(){
     do
         if [[ "${f,,}" =~ "linux" ]];
         then
-            make_auto_triggering_page linux-release.html "${f}"
+            link_file linux-release "${f}"
         elif [[ "${f,,}" =~ "window" ]];
         then
-            make_auto_triggering_page windows-release.html "${f}"
+            link_file windows-release "${f}"
         else
             echo "$f is not a release file!"
         fi
