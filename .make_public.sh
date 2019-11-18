@@ -118,6 +118,7 @@ write_files_to_index(){
         then
             make_auto_triggering_page linux-release.html "${f}"
         elif [[ "${f,,}" =~ "window" ]];
+        then
             make_auto_triggering_page windows-release.html "${f}"
         else
             echo "$f is not a release file!"
