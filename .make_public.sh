@@ -102,7 +102,7 @@ make_auto_triggering_page(){
     echo "<body onload=\"triggerDownload()\">"> $page_name 
     echo "<script>" >> $page_name 
     echo "function triggerDownload() {" >> $page_name 
-    echo "var filename = ${filename}" >> $page_name 
+    echo "var filename = \"${filename}\"" >> $page_name 
     echo "location.replace(filename) }" >> $page_name 
     echo "</script>" >> $page_name 
     echo "</body></html>" >> $page_name 
