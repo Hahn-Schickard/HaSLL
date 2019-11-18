@@ -187,6 +187,9 @@ pages:
 
 update_versioning: 
  stage: trigger
+ before_script:
+  - git config --global user.email ${GITLAB_USER_EMAIL}
+  - git config --global user.name ${GITLAB_USER_ID}
  script: 
   - ./.update_versioning.sh $CI_REPOSITORY_URL $TRIGGER_RELEASE $RELEASE_TYPE
  only: 
