@@ -92,13 +92,36 @@ copy_packages(){
     fi
 }
 
+# Arg1 - page name 
+# Arg2 - filename
+make_auto_triggering_page(){
+    page_name=$1
+    filename=$2
+    echo "<!DOCTYPE html>" > $page_name 
+    echo "<html>" >> $page_name 
+    echo "<body onload=\"triggerDownload()\">"> $page_name 
+    echo "<script>" >> $page_name 
+    echo "function triggerDownload() {" >> $page_name 
+    echo "var filename = ${filename}" >> $page_name 
+    echo "location.replace(filename) }" >> $page_name 
+    echo "</script>" >> $page_name 
+    echo "</body></html>" >> $page_name 
+}
+
 write_files_to_index(){
     cwd=$(pwd)
     cd public
     echo $(pwd)
     for f in "${FILE_LIST[@]}"
     do
-        sed -i "29a\<li><a href=\"${f}\">Latest Release</a></li>" index.html
+        if [[ "${f,,}" =~ "linux" ]];
+        then
+            make_auto_triggering_page linux-release.html "${f}"
+        elif [[ "${f,,}" =~ "window" ]];
+            make_auto_triggering_page windows-release.html "${f}"
+        else
+            echo "$f is not a release file!"
+        fi
     done
     cd "$cwd"
 }
