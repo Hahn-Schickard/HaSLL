@@ -51,6 +51,8 @@ manual_trigger_incrament(){
 
 check_if_first_tag() {
     git describe --abbrev=0
+    git_cmd_status=$?
+    
     if [ $git_cmd_status -eq 128 ]; 
     then 
         echo "This commit is the first tag!"
