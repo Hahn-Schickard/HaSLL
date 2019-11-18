@@ -97,8 +97,8 @@ copy_packages(){
 link_file(){
     link_name=$1
     filename=$2
-    lineNum="$(grep -n "#${link_name}" .amalgam_index.html | head -n 1 | cut -d: -f1)"
-    pattern="<a id=\"${link_name}\" href=\"${filename}\" hidden>${filename}</a>"
+    lineNum=$(grep -n "#${link_name}" index.html | head -n 1 | cut -d: -f1)
+    pattern="<a id=\"${link_name}\" href=\"${filename}\">${filename}</a>"
     sed "${lineNum}i${pattern}" index.html 
 }
 
