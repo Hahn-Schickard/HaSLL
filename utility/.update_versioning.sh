@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -x
 
 CI_REPOSITORY_URL=$1
 MANUAL_TRIGER=$2
@@ -115,6 +115,8 @@ incrament_patch_version() {
 }
 
 check_commit_message() {
+    echo "Commit message: "
+    echo "${COMMIT_MESSAGE}"
     if [[ ${COMMIT_MESSAGE,,} == *${MAJOR_RELEASE_TYPE,,}* ]];
     then 
         echo "Incramenting Major version number"
