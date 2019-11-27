@@ -1,8 +1,4 @@
-variables: 
- GIT_SUBMODULE_STRATEGY: recursive
-
-include: 
- - local: "ci-variables.yml"
+include: "ci-variables.yml"
  
 stages:
  - build 
@@ -14,13 +10,11 @@ stages:
  
 build:debug: 
  stage: build
- variables: 
-  CONFIG: "Debug"
  script: 
   - mkdir -p build
   - cd build
-  - 'cmake -DCMAKE_TOOLCHAIN_FILE=./native-toolchain.cmake -DCMAKE_BUILD_TYPE="Debug" ${CMAKE_VARIABLES} ..'
-  - 'cmake --build . --config $CONFIG --target all --'
+  - 'cmake -DCMAKE_TOOLCHAIN_FILE=cmake/native-toolchain.cmake -DCMAKE_BUILD_TYPE="Debug" ${CMAKE_VARIABLES} ..'
+  - 'cmake --build . --config Debug --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Debug_Build_Binaries"
@@ -32,11 +26,9 @@ build:debug:
 
 build:release: 
  stage: build
- variables: 
-  CONFIG: "Release"
  script: 
-  - './.do_release.sh build no "${CMAKE_VARIABLES}"'
-  - 'cmake --build ./build --config $CONFIG --target all --'
+  - 'utility/.do_release.sh build no "${CMAKE_VARIABLES}"'
+  - 'cmake --build ./build --config Release --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Release_Build_Binaries"
@@ -48,8 +40,6 @@ build:release:
 
 test:release_build: 
  stage: test
- dependencies:
-  - build:release
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -60,8 +50,6 @@ test:release_build:
 
 test:debug_build: 
  stage: test
- dependencies:
-  - build:debug
  variables: 
   GIT_STRATEGY: none 
  script: 
@@ -72,16 +60,15 @@ test:debug_build:
 
 analyze_memory_usage:debug_build: 
  stage: analyze
- dependencies:
-  - build:debug
  variables: 
-  GIT_STRATEGY: none
+  GIT_STRATEGY: none 
  script: 
-  - "./.run_valgrind.sh -e $VALGRIND_EXECUTABLE -a $VALGRIND_EXECUTABLE_ARGS"
+  - echo "Sending ${VALGRIND_EXECUTABLE} as exec and ${VALGRIND_EXECUTABLE_ARGS} as args" 
+  - utility/.run_valgrind.sh -e ${VALGRIND_EXECUTABLE} -a ${VALGRIND_EXECUTABLE_ARGS}
  artifacts:                                                           
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Valgrind_Results"
+  name: "Commit:${CI_COMMIT_SHORT_SHA}_Debug_Valgrind_Results"
   paths:
-  - valgrind-results.log
+  - valgrind_results/valgrind-results.log
  only: 
   variables: 
    - $RUN_VALGRIND == "true" 
@@ -91,16 +78,14 @@ analyze_memory_usage:debug_build:
 
 analyze_memory_usage:release_build: 
  stage: analyze
- dependencies:
-  - build:release
  variables: 
-  GIT_STRATEGY: none
+  GIT_STRATEGY: none 
  script: 
-  - "./.run_valgrind.sh -e $VALGRIND_EXECUTABLE -a $VALGRIND_EXECUTABLE_ARGS"
+  - utility/.run_valgrind.sh -e ${VALGRIND_EXECUTABLE} -a ${VALGRIND_EXECUTABLE_ARGS}
  artifacts:                                                           
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Valgrind_Results"
+  name: "Commit:${CI_COMMIT_SHORT_SHA}_Release_Valgrind_Results"
   paths:
-  - valgrind-results.log
+  - valgrind_results/valgrind-results.log
  only: 
   variables: 
    - $RUN_VALGRIND == "true"
@@ -113,7 +98,7 @@ check_code_coverage:debug_build:
  variables: 
   GIT_STRATEGY: none 
  script: 
-  - ./.check_code_coverage.sh
+  - utility/.check_code_coverage.sh
  artifacts:                                                           
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
   paths:
@@ -127,7 +112,7 @@ check_code_coverage:release_build:
  variables: 
   GIT_STRATEGY: none 
  script: 
-  - ./.check_code_coverage.sh
+  - utility/.check_code_coverage.sh
  artifacts:                                                           
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
   paths:
@@ -136,15 +121,45 @@ check_code_coverage:release_build:
   - /Release.*/
  allow_failure: true
 
+run_linter:release_build:
+ stage: analyze
+ variables: 
+  GIT_STRATEGY: none
+ script: 
+  - utility/.run_linter.sh build ${CI_PROJECT_URL} ${CI_PROJECT_ID} ${CI_API_V4_URL} ${GITLAB_USER_ID} ${CI_COMMIT_REF_NAME}
+ artifacts: 
+  name: "Commit:${CI_COMMIT_SHORT_SHA}_Release_Linting_Results"
+  paths: 
+  - linting_results
+  expire_in: 30 days
+ except:
+  - code_formating
+ only: 
+  - /Release.*/
+ allow_failure: true
+
+run_linter:debug_build:
+ stage: analyze
+ variables: 
+  GIT_STRATEGY: none
+ script: 
+  - utility/.run_linter.sh build ${CI_PROJECT_URL} ${CI_PROJECT_ID} ${CI_API_V4_URL} ${GITLAB_USER_ID} ${CI_COMMIT_REF_NAME}
+ artifacts: 
+  name: "Commit:${CI_COMMIT_SHORT_SHA}_Debug_Linting_Results"
+  paths: 
+  - linting_results
+  expire_in: 30 days
+ except: 
+  - /Release.*/
+  - code_formating 
+ allow_failure: true
+
 generate_autodoc: 
  stage: analyze
- dependencies:
-  - build:release 
-  - test:release_build
  variables: 
   GIT_STRATEGY: none 
  script: 
-  - doxygen Doxyfile 
+  - doxygen utility/Doxyfile 
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
   paths: 
@@ -153,7 +168,7 @@ generate_autodoc:
  only: 
   - /Release.*/
  allow_failure: true
- 
+
 package_tar: 
  stage: package
  variables: 
@@ -172,12 +187,14 @@ package_tar:
  
 pages:
  stage: deploy
+ variables: 
+  GIT_STRATEGY: none 
  dependencies:
     - check_code_coverage:release_build
     - generate_autodoc 
     - package_tar
  script:
-    - ./.make_public.sh -n $CI_PROJECT_NAME -l $CI_PROJECT_URL
+    - utility/.make_public.sh -n $CI_PROJECT_NAME -l $CI_PROJECT_URL
  artifacts:
    paths:
      - public
@@ -187,11 +204,13 @@ pages:
 
 update_versioning: 
  stage: trigger
+ variables: 
+  GIT_STRATEGY: none 
  before_script:
   - git config --global user.email ${GITLAB_USER_EMAIL}
   - git config --global user.name ${GITLAB_USER_ID}
  script: 
-  - ./.update_versioning.sh $CI_REPOSITORY_URL $TRIGGER_RELEASE $RELEASE_TYPE
+  - utility/.update_versioning.sh $CI_REPOSITORY_URL $TRIGGER_RELEASE $RELEASE_TYPE
  only: 
   - master
  except: 
