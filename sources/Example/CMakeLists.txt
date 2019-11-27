@@ -19,6 +19,20 @@ target_link_libraries(${THIS} PRIVATE
                               Logger
 )
 
+if(UNIX)
+    target_link_libraries(${THIS} PUBLIC 
+                                  gcov
+    )
+endif()
+
+if(CLANG_TIDY_EXE)               
+    set_target_properties(
+        ${THIS} PROPERTIES
+        CMAKE_CXX_CLANG_TIDY "${CMAKE_CXX_CLANG_TIDY}"
+    )
+    target_clangformat_setup(${THIS})
+endif() 
+
 PRINT_TARGET_PROPERTIES(${THIS})
 
 add_custom_command(TARGET ${THIS} POST_BUILD 

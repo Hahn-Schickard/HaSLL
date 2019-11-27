@@ -27,7 +27,7 @@
  *
  */
 namespace HaSLL {
-/**
+  /**
  * @enum SeverityLevelEnum
  * @brief Seretiy logging levels in hierarchical order.
  *
@@ -36,43 +36,43 @@ namespace HaSLL {
  * ERROR and CRITICAL will be.
  *
  */
-typedef enum SeverityLevelEnum {
-  TRACE,    /*!< Severity level 0 */
-  DEBUG,    /*!< Severity level 1 */
-  INFO,     /*!< Severity level 2 */
-  WARNNING, /*!< Severity level 3 */
-  ERROR,    /*!< Severity level 4 */
-  CRITICAL, /*!< Severity level 5 */
-} SeverityLevel;
+  typedef enum SeverityLevelEnum {
+    TRACE,    /*!< Severity level 0 */
+    DEBUG,    /*!< Severity level 1 */
+    INFO,     /*!< Severity level 2 */
+    WARNNING, /*!< Severity level 3 */
+    ERROR,    /*!< Severity level 4 */
+    CRITICAL, /*!< Severity level 5 */
+  } SeverityLevel;
 
-///@cond
-inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
-  switch (level) {
-  case SeverityLevel::CRITICAL:
-    return spdlog::level::critical;
-  case SeverityLevel::DEBUG:
-    return spdlog::level::debug;
-  case SeverityLevel::ERROR:
-    return spdlog::level::err;
-  case SeverityLevel::INFO:
-    return spdlog::level::info;
-  case SeverityLevel::TRACE:
-    return spdlog::level::trace;
-  case SeverityLevel::WARNNING:
-    return spdlog::level::warn;
-  default:
-    return spdlog::level::off;
+  ///@cond
+  inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
+    switch(level) {
+      case SeverityLevel::CRITICAL:
+	return spdlog::level::critical;
+      case SeverityLevel::DEBUG:
+	return spdlog::level::debug;
+      case SeverityLevel::ERROR:
+	return spdlog::level::err;
+      case SeverityLevel::INFO:
+	return spdlog::level::info;
+      case SeverityLevel::TRACE:
+	return spdlog::level::trace;
+      case SeverityLevel::WARNNING:
+	return spdlog::level::warn;
+      default:
+	return spdlog::level::off;
+    }
   }
-}
-///@endcond
+  ///@endcond
 
-/**
+  /**
  * @brief Logging wrapper
  *
  */
-class Logger {
-public:
-  /**
+  class Logger {
+   public:
+    /**
    * @brief Construct a new Logger object
    * @attention This ctor should only be called by @ref
    * LoggerRepository
@@ -80,16 +80,16 @@ public:
    * @param sinks
    * @param logger_name
    */
-  Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
-         const std::string &logger_name);
-  /**
+    Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
+        const std::string& logger_name);
+    /**
    * @brief Configures the logging level for this instance
    *
    * @param level
    */
-  void configure(SeverityLevel level = SeverityLevel::DEBUG);
+    void configure(SeverityLevel level = SeverityLevel::DEBUG);
 
-  /**
+    /**
    * @brief Logs a message to SeverityLevel.
    * Example use:
    * @code
@@ -98,9 +98,9 @@ public:
    * @param level
    * @param message
    */
-  void log(SeverityLevel level, spdlog::string_view_t message);
+    void log(SeverityLevel level, spdlog::string_view_t message);
 
-  /**
+    /**
    * @brief Logs a message to SeverityLevel with variadic arguments.
    * Example use:
    * @code
@@ -121,19 +121,20 @@ public:
    * @param message
    * @param args
    */
-  template <typename... Args>
-  void log(SeverityLevel level, spdlog::string_view_t message,
-           const Args &... args) {
+    template<typename... Args>
+    void log(SeverityLevel level,
+        spdlog::string_view_t message,
+        const Args&... args) {
 #ifdef USE_SOURCE_FILE_NFO
-    SPDLOG_LOGGER_CALL(logger_, getSPDLogLevel(level), args...);
+      SPDLOG_LOGGER_CALL(logger_, getSPDLogLevel(level), args...);
 #else
-    logger_->log(getSPDLogLevel(level), message, args...);
+      logger_->log(getSPDLogLevel(level), message, args...);
 #endif
-  }
+    }
 
-private:
-  std::shared_ptr<spdlog::logger> logger_;
-};
-} // namespace HaSLL
+   private:
+    std::shared_ptr<spdlog::logger> logger_;
+  };
+}   // namespace HaSLL
 /** @} */
-#endif //__LOGGER_HPP
+#endif   //__LOGGER_HPP

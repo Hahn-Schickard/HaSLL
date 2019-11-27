@@ -34,10 +34,6 @@ if(ENABLE_ASYNC_LOGGING)
     endif()
 endif()
 
-if(ENABLE_SOURCE_FILE_NFO_LOGGING)
-    add_compile_definitions(USE_SOURCE_FILE_NFO)
-endif()
-
 if(NOT SET_LOG_DIR_PATH STREQUAL "")
     add_compile_definitions(LOG_DIR_PATH="${SET_LOG_DIR_PATH}")
 endif()
@@ -53,17 +49,18 @@ target_include_directories(${THIS} INTERFACE
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/>
 )
 
-if (UNIX)
+if(UNIX)
     target_link_libraries(${THIS} PUBLIC 
                                   gcov
     )
-endif ()
+endif()
 
 if(CLANG_TIDY_EXE)               
     set_target_properties(
         ${THIS} PROPERTIES
         CMAKE_CXX_CLANG_TIDY "${CMAKE_CXX_CLANG_TIDY}"
-)
+    )
+    target_clangformat_setup(${THIS})
 endif() 
 
 PRINT_TARGET_PROPERTIES(${THIS})

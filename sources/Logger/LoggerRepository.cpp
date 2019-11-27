@@ -1,4 +1,5 @@
 #include "LoggerRepository.hpp"
+
 #include "spdlog/async.h"
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"
@@ -25,10 +26,10 @@ using namespace spdlog;
 using namespace HaSLL;
 
 #ifdef ASYNC_LOGGING
-mutex LOGGER_MX;
+mutex logger_Mx;
 #endif
 
-string formatPath(const char *file_path) {
+string formatPath(const char* file_path) {
 #ifdef __unix__
   return string(file_path);
 #elif defined(_WIN32) || defined(WIN32)
@@ -38,12 +39,12 @@ string formatPath(const char *file_path) {
 #endif
 }
 
-bool isFile(const string &name) {
+bool isFile(const string& name) {
 #ifdef __unix__
   struct stat buffer;
   return (stat(name.c_str(), &buffer) == 0);
 #elif defined(_WIN32) || defined(WIN32)
-  if (FILE *file = fopen(name.c_str(), "r")) {
+  if(FILE* file = fopen(name.c_str(), "r")) {
     fclose(file);
     return true;
   } else {
@@ -52,34 +53,34 @@ bool isFile(const string &name) {
 #endif
 }
 
-void createDirectory(const string &dir_path) {
-  if (!isFile(dir_path) && dir_path != "." && dir_path.length() != 0) {
+void createDirectory(const string& dir_path) {
+  if(!isFile(dir_path) && dir_path != "." && dir_path.length() != 0) {
 #ifdef __unix__
-    if (mkdir(dir_path.c_str(), 0755) == -1) {
+    if(mkdir(dir_path.c_str(), 0755) == -1) {
       throw runtime_error("Failed creating directory: " + string(dir_path));
     }
 #elif defined(_WIN32) || defined(WIN32)
-    if (!CreateDirectory(dir_path.c_str(), NULL)) {
+    if(!CreateDirectory(dir_path.c_str(), NULL)) {
       throw runtime_error("Failed crating directory: " + string(dir_path));
     }
 #endif
   }
 }
 
-void createDirectoryTree(const string &full_path) {
+void createDirectoryTree(const string& full_path) {
   size_t current_position = 0;
 
-  while (current_position != std::string::npos) {
+  while(current_position != std::string::npos) {
     current_position = full_path.find('/', current_position + 1);
     createDirectory(full_path.substr(0, current_position));
   }
 }
 
-LoggerRepository &LoggerRepository::getInstance() {
+LoggerRepository& LoggerRepository::getInstance() {
   try {
     static LoggerRepository instance(LOGFILE_NAME, 1024 * 1024 * 100, 25);
     return instance;
-  } catch (exception const &e) {
+  } catch(exception const& e) {
     cerr << "Could not instantiate logger repository due to runtime exception: "
          << endl
          << e.what() << endl;
@@ -91,9 +92,9 @@ LoggerRepository &LoggerRepository::getInstance() {
   }
 }
 
-shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::registerLoger(const string& logger_name) {
   shared_ptr<Logger> logger;
-  if (!sinks_.empty()) {
+  if(!sinks_.empty()) {
     logger = make_shared<Logger>(sinks_, logger_name);
     logger->configure(global_level_);
     loggers_.insert(make_pair(logger_name, logger));
@@ -101,78 +102,79 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
   return logger;
 }
 
-shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::getLogger(const string& logger_name) {
 #ifdef ASYNC_LOGGING
   shared_ptr<Logger> logger;
-  LOGGER_MX.lock();
+  lock_guard<mutex> lock(logger_Mx);
   logger = getUnguardedLogger(logger_name);
-  LOGGER_MX.unlock();
   return logger;
 #else
   return getUnguardedLogger(logger_name);
 #endif
 }
 
-shared_ptr<Logger>
-LoggerRepository::getUnguardedLogger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::getUnguardedLogger(
+    const string& logger_name) {
   shared_ptr<Logger> logger;
-  if (loggers_.find(logger_name) != loggers_.end()) {
+  if(loggers_.find(logger_name) != loggers_.end()) {
     logger = loggers_.at(logger_name);
   }
   return logger;
 }
 
-LoggerRepository::LoggerRepository(const std::string &logfile_name,
-                                   size_t max_logfile_size,
-                                   size_t max_logfile_count) {
-
+LoggerRepository::LoggerRepository(const std::string& logfile_name,
+    size_t max_logfile_size,
+    size_t max_logfile_count) {
   try {
     createDirectoryTree(formatPath(LOG_DIR_PATH));
-    string filepath =
-        formatPath(LOG_DIR_PATH) + string(DIR_SPECIFIER) + logfile_name;
+    string filepath
+        = formatPath(LOG_DIR_PATH) + string(DIR_SPECIFIER) + logfile_name;
 
 #ifdef ASYNC_LOGGING
     spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
-#endif
-
     sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
         filepath, max_logfile_size, max_logfile_count, true));
 #ifdef USE_STD_OUT_SINK
     sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
 #endif
+#else
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
+        filepath, max_logfile_size, max_logfile_count, true));
+#ifdef USE_STD_OUT_SINK
+    sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
+#endif
+#endif
     configure();
-  } catch (exception const &e) {
+  } catch(exception const& e) {
     throw runtime_error(e.what());
   }
 }
 
 void LoggerRepository::configure(SeverityLevel level,
-                                 const std::string &logging_pattern) {
+    const std::string& logging_pattern) {
 #ifdef ASYNC_LOGGING
-  LOGGER_MX.lock();
+  lock_guard<mutex> lock(logger_Mx);
   configureUnguarded(level);
   configureUnguardedPattern(logging_pattern);
-  LOGGER_MX.unlock();
 #else
   configureUnguarded(level);
   configureUnguardedPattern(logging_pattern);
 #endif
 }
 
-void LoggerRepository::configure_pattern(const std::string &logging_pattern) {
+void LoggerRepository::configurePattern(const std::string& logging_pattern) {
 #ifdef ASYNC_LOGGING
-  LOGGER_MX.lock();
+  lock_guard<mutex> lock(logger_Mx);
   configureUnguardedPattern(logging_pattern);
-  LOGGER_MX.unlock();
 #else
   configureUnguardedPattern(logging_pattern);
 #endif
 }
 
 void LoggerRepository::configureUnguardedPattern(
-    const std::string &logging_pattern) {
-  if (previous_pattern_ != logging_pattern) {
-    for (auto &sink : sinks_) {
+    const std::string& logging_pattern) {
+  if(previous_pattern_ != logging_pattern) {
+    for(auto& sink : sinks_) {
       sink->set_pattern(logging_pattern);
     }
   }
@@ -181,7 +183,7 @@ void LoggerRepository::configureUnguardedPattern(
 void LoggerRepository::configureUnguarded(SeverityLevel level) {
   global_level_ = level;
 
-  for (auto logger_pair : loggers_) {
+  for(auto logger_pair : loggers_) {
     logger_pair.second->configure(global_level_);
   }
 #ifdef ASYNC_LOGGING
@@ -194,9 +196,11 @@ LoggerRepository::LoggerRepository() {
   sinks_.push_back(make_shared<sinks::null_sink_st>());
 }
 
-LoggerRepository::~LoggerRepository() { shutdown(); }
+LoggerRepository::~LoggerRepository() {
+  shutdown();
+}
 
-vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;
-unordered_map<string, shared_ptr<Logger>> LoggerRepository::loggers_;
-SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG;
-string LoggerRepository::previous_pattern_;
+vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;               //NOLINT
+unordered_map<string, shared_ptr<Logger>> LoggerRepository::loggers_;   //NOLINT
+SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG;   //NOLINT
+string LoggerRepository::previous_pattern_;                             //NOLINT
