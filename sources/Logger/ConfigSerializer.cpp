@@ -21,16 +21,6 @@ namespace nlohmann {
           {ERROR, "error"},
           {CRITICAL, "critical"}})
 
-  void to_json(json& j, const LoggerConfig& config) {
-    j = json {{"logfile_path", config.getLogfilePath()},
-        {"logfile_name", config.getLogfileName()},
-        {"message_pattern", config.getLoggignPattern()},
-        {"logging_level", config.getLoggingLevel()},
-        {"log_to_standard_output", config.logToSTD()},
-        {"maximum_file_count", config.getFileCount()},
-        {"maximum_file_size_MB", config.getFileSize()}};
-  }
-
   void from_json(const json& j, LoggerConfig& config) {
     string logfile_path    = j.at("logfile_path").get<string>();
     string logfile_name    = j.at("logfile_name").get<string>();
