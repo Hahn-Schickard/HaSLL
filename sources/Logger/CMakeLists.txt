@@ -22,10 +22,6 @@ target_link_libraries(${THIS} PUBLIC
                               nlohmann_json::nlohmann_json
 )
 
-if(USE_STD_CONSOLE_OUTPUT)
-    add_compile_definitions(USE_STD_OUT_SINK)
-endif()
-
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
     if(NOT SET_MESSAGE_QUEUE_SIZE STREQUAL "")
@@ -36,12 +32,8 @@ if(ENABLE_ASYNC_LOGGING)
     endif()
 endif()
 
-if(NOT SET_LOG_DIR_PATH STREQUAL "")
-    add_compile_definitions(LOG_DIR_PATH="${SET_LOG_DIR_PATH}")
-endif()
-
-if(NOT SET_LOGFILE_NAME STREQUAL "")
-    add_compile_definitions(LOGFILE_NAME="${SET_LOGFILE_NAME}")
+if(NOT SET_CONFIG_FILEPATH STREQUAL "")
+        add_compile_definitions(CONFIG_PATH=${SET_CONFIG_FILEPATH})
 endif()
 
 target_include_directories(${THIS} INTERFACE

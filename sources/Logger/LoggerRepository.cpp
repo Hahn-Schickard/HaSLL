@@ -3,9 +3,7 @@
 #include "spdlog/async.h"
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"
-#ifdef USE_STD_OUT_SINK
 #include "spdlog/sinks/stdout_color_sinks.h"
-#endif
 
 #include <exception>
 #include <iostream>
@@ -78,7 +76,8 @@ void createDirectoryTree(const string& full_path) {
 
 LoggerRepository& LoggerRepository::getInstance() {
   try {
-    static LoggerRepository instance(LOGFILE_NAME, 1024 * 1024 * 100, 25);
+    LoggerConfig config = deserializeConfig(CONFIG_PATH);
+    static LoggerRepository instance(config);
     return instance;
   } catch(exception const& e) {
     cerr << "Could not instantiate logger repository due to runtime exception: "
@@ -122,27 +121,50 @@ shared_ptr<Logger> LoggerRepository::getUnguardedLogger(
   return logger;
 }
 
-LoggerRepository::LoggerRepository(const std::string& logfile_name,
+LoggerRepository::LoggerRepository(const LoggerConfig& config) {
+  try {
+    string directory_path = config.getLogfilePath();
+    createDirectoryTree(formatPath(directory_path.c_str()));
+
+#ifdef ASYNC_LOGGING
+    spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
+        directory_path + DIR_SPECIFIER + config.getLogfileName(),
+        config.getFileSize(),
+        config.getFileCount(),
+        true));
+    if(config.logToSTD()) {
+      sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
+    }
+#else
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
+        filename, config.getFileSize(), config.getFileCount(), true));
+    if(config.logToSTD()) {
+      sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
+    }
+#endif
+    configure(config.getLoggingLevel(), config.getLoggignPattern());
+  } catch(exception const& e) {
+    throw runtime_error(e.what());
+  }
+}
+
+LoggerRepository::LoggerRepository(const std::string& logfile_path,
+    const std::string& logfile_name,
     size_t max_logfile_size,
     size_t max_logfile_count) {
   try {
-    createDirectoryTree(formatPath(LOG_DIR_PATH));
+    createDirectoryTree(formatPath(logfile_path.c_str()));
     string filepath
-        = formatPath(LOG_DIR_PATH) + string(DIR_SPECIFIER) + logfile_name;
+        = formatPath(logfile_path.c_str()) + DIR_SPECIFIER + logfile_name;
 
 #ifdef ASYNC_LOGGING
     spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
     sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
         filepath, max_logfile_size, max_logfile_count, true));
-#ifdef USE_STD_OUT_SINK
-    sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
-#endif
 #else
     sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
         filepath, max_logfile_size, max_logfile_count, true));
-#ifdef USE_STD_OUT_SINK
-    sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
-#endif
 #endif
     configure();
   } catch(exception const& e) {
@@ -182,7 +204,7 @@ void LoggerRepository::configureUnguardedPattern(
 
 void LoggerRepository::configureUnguarded(SeverityLevel level) {
   global_level_ = level;
-
+  //NOLINTNEXTLINE
   for(auto logger_pair : loggers_) {
     logger_pair.second->configure(global_level_);
   }
