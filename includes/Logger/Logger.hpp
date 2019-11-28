@@ -83,11 +83,7 @@ namespace HaSLL {
     void log(SeverityLevel level,
         spdlog::string_view_t message,
         const Args&... args) {
-#ifdef USE_SOURCE_FILE_NFO
-      SPDLOG_LOGGER_CALL(logger_, getSPDLogLevel(level), args...);
-#else
       logger_->log(getSPDLogLevel(level), message, args...);
-#endif
     }
 
    private:
