@@ -19,6 +19,16 @@ if(NOT IS_SUBMODULE_PROJECT)
         DIRECTORY ${PROJECT_SOURCE_DIR}/libs/spdlog-src/include/
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     )
+#====================================== JSON SERIALIZER DEPENDENCY ==========================================
+    message(STATUS "Configuring external dependencies")
+    configure_file(JsonDependency.txt json-download/CMakeLists.txt)
+    execute_process(COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" .
+       WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/json-download" )
+    execute_process(COMMAND "${CMAKE_COMMAND}" --build .
+       WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/json-download" )
+    set(JSON_INCLUDES "${PROJECT_SOURCE_DIR}/libs/json-src/single_include/")
+    set(JSON_BuildTests OFF CACHE INTERNAL "")
+    add_subdirectory(${PROJECT_SOURCE_DIR}/libs/json-src)
 #======================================== GOOGLE TEST DEPENDENCY ============================================
     option(INSTALL_GMOCK "Install Googletest's GMock?" OFF)
     option(INSTALL_GTEST "Install Googletest's GTest?" OFF)

@@ -10,10 +10,11 @@
 #ifndef __LOGGER_REPOSITORY_HPP
 #define __LOGGER_REPOSITORY_HPP
 
+#include "ConfigSerializer.hpp"
 #include "Logger.hpp"
+#include "Utility.hpp"
+
 #ifdef ASYNC_LOGGING
-// #undef SPDLOG_ACTIVE_LEVEL
-// #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE
 #include "spdlog/async.h"
 
 #include <mutex>
@@ -47,35 +48,19 @@
 #define ASYNC_LOGGING
 #endif
 /**
- * @brief Specifies the path to log file directory.
+ * @brief Specifies the path to json configuration file
  *
- * If the path is non-existant, the
- * required direcotries will be created. Both linux and windows path specifiers
- * (slash characters, denouncing directories) are supported. Both realtive, and
- * absolute paths are supported. Releative paths is calculated from the location
- * of the caller binary file
- *
- * Defaults to ./log
- *
- * Defined at compile time with -DLOG_DIR_PATH="C:\\Some\\Path" or
- * add_compile_definitions(LOG_DIR_PATH="../Some/path") from CMakeLists.txt
+ * This file is read on singelton creation. It set the following options: 
+ * 1. Logfile name 
+ * 2. Global logging pattern
+ * 3. Global logging level
+ * 4. Duplicate logging to STD stream
+ * 5. Maximum logfile count
+ * 6. Maximum logfile size
  *
  */
-#ifndef LOG_DIR_PATH
-#define LOG_DIR_PATH "log"
-#endif
-
-/**
- * @brief Specifies the filename for the log sink.
- *
- * Defaults to logfile.log
- *
- * Defined at compile time with -DLOGFILE_NAME="Some-name.txt" or
- * add_compile_definitions(LOGFILE_NAME="Some-name.log") from CMakeLists.txt
- *
- */
-#ifndef LOGFILE_NAME
-#define LOGFILE_NAME "logfile.log"
+#ifndef CONFIG_PATH
+#define CONFIG_PATH "exampleConfig.json"
 #endif
 
 /**
@@ -219,26 +204,22 @@ namespace HaSLL {
 
    private:
     /**
+   * @brief Constructs an instace of LoggerRepository object with a null sink.
+   * All logged messages will be descarded
+   *
+   */
+    LoggerRepository();
+
+    /**
    * @brief Tries to construct an instance of LoggerRepository object with a
    * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
    * LOG_DIR_PATH.
    *
    * @throws std::runtime_error on failled filesink creation.
    *
-   * @param logfile_name
-   * @param max_logfile_size
-   * @param max_logfile_count
+   * @param config
    */
-    LoggerRepository(const std::string& logfile_name,
-        size_t max_logfile_size,
-        size_t max_logfile_count);
-
-    /**
-   * @brief Constructs an instace of LoggerRepository object with a null sink.
-   * All logged messages will be descarded
-   *
-   */
-    LoggerRepository();
+    LoggerRepository(const LoggerConfig& config);
 
     /**
    * @brief Non threaded call to change the global logging pattern
