@@ -1,3 +1,12 @@
+/**
+ * @file Utility.hpp
+ * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
+ * @version 0.1
+ * @date 2019-11-28
+ *
+ * @copyright Copyright (c) 2019
+ *
+ */
 #ifndef __LOGGER_UTILITY_FUNCTIONS_
 #define __LOGGER_UTILITY_FUNCTIONS_
 
@@ -27,6 +36,12 @@ namespace HaSLL {
     CRITICAL, /*!< Severity level 5 */
   } SeverityLevel;
 
+  /**
+   * @brief converts the generic SeverityLevel into spdlog specific enum value
+   * 
+   * @param level 
+   * @return spdlog::level::level_enum 
+   */
   inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
     switch(level) {
       case SeverityLevel::CRITICAL:
