@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -x
 
 CI_REPOSITORY_URL=$1
 MANUAL_TRIGER=$2
