@@ -9,7 +9,7 @@ class ExampleLogableClass {
  public:
   ExampleLogableClass()
       : logger_(LoggerRepository::getInstance().registerLoger(
-          "ExampleLogbableClass")) {
+            "ExampleLogbableClass")) {
     logger_->log(SeverityLevel::DEBUG,
         "You can use typeid(), to get the class name: {} as the name "
         "of the logger",
@@ -81,5 +81,5 @@ int main() {
   logger->log(SeverityLevel::INFO,
       "We can even change global logging pattern at runtime!");
 
-  return 0;
+  exit(EXIT_SUCCESS);
 }

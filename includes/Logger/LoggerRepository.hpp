@@ -91,7 +91,6 @@
 #define THREAD_COUNT 4
 #endif
 
-std::string LOGGING_PATTERN = "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$";
 /** @} */
 /** @} */
 
@@ -156,7 +155,8 @@ namespace HaSLL {
    * @param logging_pattern
    */
     static void configure(SeverityLevel level = SeverityLevel::DEBUG,
-        const std::string& logging_pattern    = LOGGING_PATTERN);
+        const std::string& logging_pattern
+        = "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$");
     /**
    * @brief Changes the global logging pattern
    *
