@@ -18,6 +18,8 @@ target_sources(${THIS} PRIVATE
 
 target_link_libraries(${THIS} PUBLIC 
                               spdlog::spdlog
+                              PRIVATE
+                              nlohmann_json::nlohmann_json
 )
 
 if(USE_STD_CONSOLE_OUTPUT)
