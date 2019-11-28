@@ -204,29 +204,21 @@ namespace HaSLL {
 
    private:
     /**
-   * @brief Tries to construct an instance of LoggerRepository object with a
-   * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
-   * LOG_DIR_PATH.
-   *
-   * @throws std::runtime_error on failled filesink creation.
-   *
-   * @param logfile_path
-   * @param logfile_name
-   * @param max_logfile_size
-   * @param max_logfile_count
-   */
-    LoggerRepository(const std::string& logfile_path,
-        const std::string& logfile_name,
-        size_t max_logfile_size,
-        size_t max_logfile_count);
-
-    /**
    * @brief Constructs an instace of LoggerRepository object with a null sink.
    * All logged messages will be descarded
    *
    */
     LoggerRepository();
 
+    /**
+   * @brief Tries to construct an instance of LoggerRepository object with a
+   * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
+   * LOG_DIR_PATH.
+   *
+   * @throws std::runtime_error on failled filesink creation.
+   *
+   * @param config
+   */
     LoggerRepository(const LoggerConfig& config);
 
     /**

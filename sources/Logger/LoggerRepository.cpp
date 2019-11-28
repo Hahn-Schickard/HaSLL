@@ -59,7 +59,7 @@ void createDirectory(const string& dir_path) {
     }
 #elif defined(_WIN32) || defined(WIN32)
     if(!CreateDirectory(dir_path.c_str(), NULL)) {
-      throw runtime_error("Failed crating directory: " + string(dir_path));
+      throw runtime_error("Failed creating directory: " + string(dir_path));
     }
 #endif
   }
@@ -72,6 +72,42 @@ void createDirectoryTree(const string& full_path) {
     current_position = full_path.find('/', current_position + 1);
     createDirectory(full_path.substr(0, current_position));
   }
+}
+
+LoggerRepository::LoggerRepository(const LoggerConfig& config) {
+  try {
+    string directory_path = config.getLogfilePath();
+    createDirectoryTree(formatPath(directory_path.c_str()));
+
+#ifdef ASYNC_LOGGING
+    spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
+        directory_path + DIR_SPECIFIER + config.getLogfileName(),
+        config.getFileSize(),
+        config.getFileCount(),
+        true));
+    if(config.logToSTD()) {
+      sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
+    }
+#else
+    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
+        filename, config.getFileSize(), config.getFileCount(), true));
+    if(config.logToSTD()) {
+      sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
+    }
+#endif
+    configure(config.getLoggingLevel(), config.getLoggingPattern());
+  } catch(exception const& e) {
+    throw runtime_error(e.what());
+  }
+}
+
+LoggerRepository::LoggerRepository() {
+  sinks_.push_back(make_shared<sinks::null_sink_st>());
+}
+
+LoggerRepository::~LoggerRepository() {
+  shutdown();
 }
 
 LoggerRepository& LoggerRepository::getInstance() {
@@ -121,57 +157,6 @@ shared_ptr<Logger> LoggerRepository::getUnguardedLogger(
   return logger;
 }
 
-LoggerRepository::LoggerRepository(const LoggerConfig& config) {
-  try {
-    string directory_path = config.getLogfilePath();
-    createDirectoryTree(formatPath(directory_path.c_str()));
-
-#ifdef ASYNC_LOGGING
-    spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
-        directory_path + DIR_SPECIFIER + config.getLogfileName(),
-        config.getFileSize(),
-        config.getFileCount(),
-        true));
-    if(config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
-    }
-#else
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
-        filename, config.getFileSize(), config.getFileCount(), true));
-    if(config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
-    }
-#endif
-    configure(config.getLoggingLevel(), config.getLoggignPattern());
-  } catch(exception const& e) {
-    throw runtime_error(e.what());
-  }
-}
-
-LoggerRepository::LoggerRepository(const std::string& logfile_path,
-    const std::string& logfile_name,
-    size_t max_logfile_size,
-    size_t max_logfile_count) {
-  try {
-    createDirectoryTree(formatPath(logfile_path.c_str()));
-    string filepath
-        = formatPath(logfile_path.c_str()) + DIR_SPECIFIER + logfile_name;
-
-#ifdef ASYNC_LOGGING
-    spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
-        filepath, max_logfile_size, max_logfile_count, true));
-#else
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
-        filepath, max_logfile_size, max_logfile_count, true));
-#endif
-    configure();
-  } catch(exception const& e) {
-    throw runtime_error(e.what());
-  }
-}
-
 void LoggerRepository::configure(SeverityLevel level,
     const std::string& logging_pattern) {
 #ifdef ASYNC_LOGGING
@@ -212,14 +197,6 @@ void LoggerRepository::configureUnguarded(SeverityLevel level) {
 #undef SPDLOG_ACTIVE_LEVEL
 #define SPDLOG_ACTIVE_LEVEL getSPDLogLevel(level);
 #endif
-}
-
-LoggerRepository::LoggerRepository() {
-  sinks_.push_back(make_shared<sinks::null_sink_st>());
-}
-
-LoggerRepository::~LoggerRepository() {
-  shutdown();
 }
 
 vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;               //NOLINT
