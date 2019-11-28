@@ -37,7 +37,7 @@ set(INCLUDES_DIR "${PROJECT_SOURCE_DIR}/includes")
 set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_MESSAGE_QUEUE_SIZE "" CACHE STRING "Sets the logfile name.")
 set(SET_THREAD_COUNT "" CACHE STRING "Sets the logfile name.")
-set(SET_CONFIG_FILEPATH "" CACHE STRING "Sets the path to the logger configuration file.")
+set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
 #@- ===================== END OF USER CONFIGURATION =========================
 
 set(CMAKE_CONFIGURATION_TYPES "DEBUG" CACHE STRING "Configs" FORCE)
