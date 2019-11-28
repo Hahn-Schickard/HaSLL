@@ -35,11 +35,9 @@ set(INCLUDES_DIR "${PROJECT_SOURCE_DIR}/includes")
 
 #@+ ========================== User configuration ===========================
 set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
-set(USE_STD_CONSOLE_OUTPUT ON CACHE BOOL "Enables std console output in conjuction to the rotating file sink.")
-set(SET_LOG_DIR_PATH "./log" CACHE STRING "Sets the logging directory path.")
-set(SET_LOGFILE_NAME "" CACHE STRING "Sets the logfile name.")
 set(SET_MESSAGE_QUEUE_SIZE "" CACHE STRING "Sets the logfile name.")
 set(SET_THREAD_COUNT "" CACHE STRING "Sets the logfile name.")
+set(SET_CONFIG_FILEPATH "" CACHE STRING "Sets the path to the logger configuration file.")
 #@- ===================== END OF USER CONFIGURATION =========================
 
 set(CMAKE_CONFIGURATION_TYPES "DEBUG" CACHE STRING "Configs" FORCE)
@@ -105,6 +103,18 @@ install(FILES
 )
 
 install(DIRECTORY "${PROJECT_SOURCE_DIR}/docs/code_documentation/" DESTINATION "docs")
+
+install(FILES 
+        README.md	
+        DESTINATION ${CONFIGS_DEST}
+)
+
+#@+ ========================== User configuration ===========================
+install(FILES 
+        exampleConfig.json	
+        DESTINATION ${CONFIGS_DEST}
+)
+#@- ===================== END OF USER CONFIGURATION =========================
 
 if(WIN32 AND NOT UNIX)
     message(STATUS "Using ZIP archiving format for packages!")
