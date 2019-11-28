@@ -61,16 +61,3 @@ LoggerConfig HaSLL::deserializeConfig(const string& file_path) {
     return LoggerConfig();
   }
 }
-
-bool HaSLL::serializeConfig(const string& file_path,
-    const LoggerConfig& config) {
-  ofstream output_file_stream(file_path);
-  if(output_file_stream) {
-    nlohmann::json j = config;
-
-    output_file_stream << j << endl;
-    return true;
-  } else {
-    return false;
-  }
-}

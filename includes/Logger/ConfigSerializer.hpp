@@ -72,8 +72,6 @@ namespace HaSLL {
   };
 
   LoggerConfig deserializeConfig(const std::string& file_path);
-  bool serializeConfig(const std::string& file_path,
-      const LoggerConfig& config);
 }   // namespace HaSLL
 
 #endif   //__LOGGER_CONFIG_JSON_SERIALIZER_
