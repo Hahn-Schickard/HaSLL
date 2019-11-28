@@ -61,9 +61,9 @@ create_build_config() {
     cd $BUILD_DIR 
     if [[ "${CROSSCOMPILE_FLAG,,}" =~ "y" ]];
     then
-        TOOLCHAIN="./crosscompiler-toolchain.cmake"
+        TOOLCHAIN="cmake/crosscompiler-toolchain.cmake"
     else
-        TOOLCHAIN="./native-toolchain.cmake"
+        TOOLCHAIN="cmake/native-toolchain.cmake"
     fi
     cmake -DCMAKE_TOOLCHAIN_FILE=${TOOLCHAIN} -DCMAKE_BUILD_TYPE="Release" -DPACKAGE_MAJOR_VER=$MAJOR_VER -DPACKAGE_MINOR_VER=$MINOR_VER -DPACKAGE_PATCH_VER=$PATCH_VER ${EXTRA_ARGS} ..
 }
