@@ -1,4 +1,4 @@
-#!/bin/bash -x
+#!/bin/bash
 
 PROJECT_NAME=""
 PROJECT_URL=""
@@ -23,8 +23,8 @@ setup_env(){
 }
 
 setup_amalgam_index(){
-    cp -v .amalgam_index.html public/index.html
-    cp -v .amalgam.css public/amalgam.css
+    cp -v utility/.amalgam_index.html public/index.html
+    cp -v utility/.amalgam.css public/amalgam.css
     cp -v docs/code_documentation/vendor-logo.png public/
 }
 
