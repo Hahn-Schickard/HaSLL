@@ -204,8 +204,6 @@ pages:
 
 update_versioning: 
  stage: trigger
- variables: 
-  GIT_STRATEGY: none 
  before_script:
   - git config --global user.email ${GITLAB_USER_EMAIL}
   - git config --global user.name ${GITLAB_USER_ID}
