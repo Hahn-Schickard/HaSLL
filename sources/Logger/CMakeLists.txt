@@ -33,7 +33,7 @@ if(ENABLE_ASYNC_LOGGING)
 endif()
 
 if(NOT SET_CONFIG_FILEPATH STREQUAL "")
-        add_compile_definitions(CONFIG_PATH=${SET_CONFIG_FILEPATH})
+        add_compile_definitions(CONFIG_PATH="${SET_CONFIG_FILEPATH}")
 endif()
 
 target_include_directories(${THIS} INTERFACE
