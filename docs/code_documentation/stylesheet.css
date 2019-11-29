@@ -1046,6 +1046,7 @@ table.fieldtable {
 
 .sm-dox a,.sm-dox a:focus,.sm-dox a:active,.sm-dox a:hover,.sm-dox a.highlighted {
 	background-image: none;
+	text-shadow: 0px 1px 1px #000;
 }
 
 .sm-dox ul a:hover{
@@ -1053,6 +1054,19 @@ table.fieldtable {
 	background-color:#9f2914;
 }
 
+table.doxtable td{
+	background: #F5F5F5;
+}
+
+tr.heading h2 {
+	background: #374F7F;
+	color: white;
+	font-weight: bold;
+}
+
+.memberdecls td, .fieldtable tr {
+    background: #F5F5F5;
+}
 .sm
 {
 	background-color: #9f2914;
@@ -1067,6 +1081,41 @@ table.fieldtable {
 {
 	background-color: #5f180c;
 
+}
+
+.memproto, dl.reflist dt, .memtitle {
+    border-top: 1px solid #374F7F;;
+    border-left: 1px solid #374F7F;
+    border-right: 1px solid #374F7F;
+	background-color: #2D4068;;
+	background-image: none;
+}
+
+.memtitle{
+	background: linear-gradient(#374F7F, #2D4068, #374F7F);
+	color: white;
+	font-weight: bold;
+}
+
+td.mlabels-left, td.mlabels-right{
+	background: linear-gradient(#374F7F, #2D4068, #374F7F);
+}
+
+.memname, .memname td, .fieldtable td.fieldname, .fieldtable td.fielddoc{
+	background: #F5F5F5;
+}
+
+tr {
+	background: white;
+}
+
+table{
+	background: white;
+}
+
+.paramname{
+	background: white;
+	color: #3D578C;
 }
 
 .sm-dox li{
@@ -1239,15 +1288,6 @@ dl.section dd {
 	padding: 0px;
 }
 
-#titlearea
-{
-	padding: 0px;
-	margin: 0px;
-	width: 100%;
-	border-bottom: 1px solid #5373B4;
-	background: linear-gradient(to bottom,#ffffff 0%,#f2e8ce 99%);
-}
-
 .image
 {
         text-align: center;
@@ -1380,9 +1420,33 @@ tr.heading h2 {
         display: none;
 }
 
-#nav-tree, #doc-content, div.headertitle, td{
+#nav-tree, #doc-content, div.headertitle, #titleareatable td {
 	background-image: none;
 	background: linear-gradient(#f2e8ce 0%,#fff9ea 50%,#f2e8ce 100%);
+}
+
+td{
+	background-image: none;
+	background: white;
+}
+
+#nav-tree .selected {
+	background-image: none;
+	background: linear-gradient(#9f2914, darkred, #9f2914);
+}
+
+#nav-tree a{
+	color: darkblue;
+	font-weight: bold;
+}
+
+#titlearea
+{
+	padding: 0px;
+	margin: 0px;
+	width: 100%;
+	border-bottom: 1px solid #5373B4;
+	background: linear-gradient(to bottom,#ffffff 0%,#f2e8ce 99%);
 }
 
 .ui-resizable-e {
