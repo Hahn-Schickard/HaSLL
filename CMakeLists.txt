@@ -106,13 +106,13 @@ install(DIRECTORY "${PROJECT_SOURCE_DIR}/docs/code_documentation/" DESTINATION "
 
 install(FILES 
         README.md	
-        DESTINATION ${CONFIGS_DEST}
+        DESTINATION ${CONFIGS_DEST}/..
 )
 
 #@+ ========================== User configuration ===========================
 install(FILES 
         exampleConfig.json	
-        DESTINATION ${CONFIGS_DEST}
+        DESTINATION ${CONFIGS_DEST}/../cfg
 )
 #@- ===================== END OF USER CONFIGURATION =========================
 
