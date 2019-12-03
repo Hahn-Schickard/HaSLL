@@ -26,7 +26,6 @@ if (NOT WIN32)
         -ftest-coverage
         -fdiagnostics-color=auto
         -lgcov
-        --coverage
     )
 endif()
 
