@@ -46,7 +46,7 @@ target_include_directories(${THIS} INTERFACE
 )
 
 if(UNIX)
-    target_link_libraries(${THIS} PUBLIC 
+    target_link_libraries(${THIS} PRIVATE 
                                   gcov
     )
 endif()

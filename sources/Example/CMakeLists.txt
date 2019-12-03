@@ -20,7 +20,7 @@ target_link_libraries(${THIS} PRIVATE
 )
 
 if(UNIX)
-    target_link_libraries(${THIS} PUBLIC 
+    target_link_libraries(${THIS} PRIVATE 
                                   gcov
     )
 endif()
