@@ -176,7 +176,6 @@ pages:
  variables: 
   GIT_STRATEGY: none 
  dependencies:
-    - check_code_coverage:release_build
     - generate_autodoc 
     - package_tar
  script:
