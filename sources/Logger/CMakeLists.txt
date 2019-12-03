@@ -36,7 +36,7 @@ if(NOT SET_CONFIG_FILEPATH STREQUAL "")
         add_compile_definitions(CONFIG_PATH="${SET_CONFIG_FILEPATH}")
 endif()
 
-target_include_directories(${THIS} INTERFACE
+target_include_directories(${THIS} PUBLIC
                            $<BUILD_INTERFACE:${INCLUDES_DIR}/Logger>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/Logger>
