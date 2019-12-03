@@ -107,20 +107,6 @@ check_code_coverage:debug_build:
   - /Release.*/
  allow_failure: true
 
-check_code_coverage:release_build: 
- stage: analyze
- variables: 
-  GIT_STRATEGY: none 
- script: 
-  - utility/.check_code_coverage.sh
- artifacts:                                                           
-  name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
-  paths:
-  - code_coverage_report/
- only: 
-  - /Release.*/
- allow_failure: true
-
 run_linter:release_build:
  stage: analyze
  variables: 
