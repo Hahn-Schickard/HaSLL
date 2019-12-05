@@ -78,14 +78,13 @@ LoggerRepository::LoggerRepository(const LoggerConfig& config) {
   try {
     string directory_path = config.getLogfilePath();
     createDirectoryTree(formatPath(directory_path.c_str()));
+    string filename = formatPath(directory_path.c_str()) + DIR_SPECIFIER
+                      + config.getLogfileName();
 
 #ifdef ASYNC_LOGGING
     spdlog::init_thread_pool(MESSAGE_QUEUE_SIZE, THREAD_COUNT);
     sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
-        directory_path + DIR_SPECIFIER + config.getLogfileName(),
-        config.getFileSize(),
-        config.getFileCount(),
-        true));
+        filename, config.getFileSize(), config.getFileCount(), true));
     if(config.logToSTD()) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
     }
