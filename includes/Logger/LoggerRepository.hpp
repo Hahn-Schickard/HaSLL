@@ -138,6 +138,19 @@ namespace HaSLL {
     static std::shared_ptr<Logger> registerLoger(
         const std::string& logger_name);
     /**
+     * @brief Creates and registers a logger based on a given typename
+     * 
+     * This method is thread save, if @ref ASYNC_LOGGING is activated.
+     * 
+     * @tparam T 
+     * @param type 
+     * @return std::shared_ptr<Logger> 
+     */
+    template<typename T>
+    static std::shared_ptr<Logger> registerTypedLoger(T type) {
+      return registerLoger(getTypeName(type));
+    }
+    /**
    * @brief Get the Logger object from the repositroy
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
