@@ -8,14 +8,23 @@ using namespace HaSLL;
 class TestRAIIClass {
  public:
   TestRAIIClass(int variable)
-      : logger_(LoggerRepository::getInstance().registerTypedLoger(*this))
+      : logger_(LoggerRepository::getInstance().registerTypedLoger(this))
       , variable_(variable) {
     logger_->log(SeverityLevel::INFO,
         "You can also use templated "
-        "LoggerRepository::getInstance().registerTypedLoger(*this) call to get "
+        "LoggerRepository::getInstance().registerTypedLoger(this) call to get "
         "the "
         "name!");
   }
+
+  ~TestRAIIClass() {
+    logger_->log(
+        SeverityLevel::TRACE, "You can also expliciltly clean up your logger!");
+    LoggerRepository::getInstance().deregisterLoger(logger_->getName());
+  }
+
+  TestRAIIClass(const TestRAIIClass&) = delete;
+  TestRAIIClass& operator=(TestRAIIClass&) = delete;
 
   void doStuff() {
     logger_->log(
@@ -44,9 +53,9 @@ class ExampleLogableClass {
         "However, not all compilers support this...",
         string(__func__));
     logger_->log(SeverityLevel::INFO,
-        "You can also use LoggerRepository::getInstance().getTypeName(*this) "
+        "You can also use LoggerRepository::getInstance().getTypeName(this) "
         "as a more generic method to get the typename: {}",
-        LoggerRepository::getInstance().getTypeName(*this));
+        LoggerRepository::getInstance().getTypeName(this));
     logger_->log(SeverityLevel::DEBUG,
         "Dont forget to save the logger as a shared_ptr<>! Doing so "
         "will save the you the hassle of getting it from the logger "
