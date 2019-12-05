@@ -85,9 +85,16 @@ namespace HaSLL {
         const Args&... args) {
       logger_->log(getSPDLogLevel(level), message, args...);
     }
+    /**
+     * @brief Returns the name of this logger
+     * 
+     * @return std::string 
+     */
+    std::string getName();
 
    private:
     std::shared_ptr<spdlog::logger> logger_;
+    std::string name_;
   };
 }   // namespace HaSLL
 /** @} */

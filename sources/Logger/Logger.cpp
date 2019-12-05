@@ -7,8 +7,8 @@ using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
 
-Logger::Logger(vector<shared_ptr<sinks::sink>> sinks,
-    const string& logger_name) {
+Logger::Logger(vector<shared_ptr<sinks::sink>> sinks, const string& logger_name)
+    : name_(logger_name) {
 #ifdef ASYNC_LOGGING
   logger_ = make_shared<async_logger>(logger_name,
       begin(sinks),
@@ -31,4 +31,8 @@ void Logger::configure(SeverityLevel level) {
 
 void Logger::log(SeverityLevel level, string_view_t message) {
   logger_->log(getSPDLogLevel(level), message);
+}
+
+string Logger::getName() {
+  return name_;
 }
