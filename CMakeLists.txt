@@ -47,7 +47,6 @@ endif()
 
 include(GNUInstallDirs)
 include(ClangFormat)
-include(HunterGate)
 include(macros)
 include(compiler_settings)
 include(linter)
