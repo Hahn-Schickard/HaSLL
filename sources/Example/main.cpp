@@ -5,11 +5,33 @@
 using namespace std;
 using namespace HaSLL;
 
+class TestRAIIClass {
+ public:
+  TestRAIIClass(int variable)
+      : logger_(LoggerRepository::getInstance().registerTypedLoger(*this))
+      , variable_(variable) {
+    logger_->log(SeverityLevel::INFO,
+        "You can also use templated "
+        "LoggerRepository::getInstance().registerTypedLoger(*this) call to get "
+        "the "
+        "name!");
+  }
+
+  void doStuff() {
+    logger_->log(
+        SeverityLevel::INFO, "Some stuff was done {} times!", variable_);
+  }
+
+ private:
+  shared_ptr<Logger> logger_;
+  int variable_;
+};
+
 class ExampleLogableClass {
  public:
   ExampleLogableClass()
       : logger_(LoggerRepository::getInstance().registerLoger(
-          "ExampleLogbableClass")) {
+            "ExampleLogbableClass")) {
     logger_->log(SeverityLevel::DEBUG,
         "You can use typeid(), to get the class name: {} as the name "
         "of the logger",
@@ -73,6 +95,7 @@ int main() {
 
   logger->log(SeverityLevel::INFO, "Logging inside classes: ");
   ExampleLogableClass example = ExampleLogableClass();
+  TestRAIIClass test(10);
 
   logger->log(SeverityLevel::INFO, "Logging after the logable object cleanup.");
 
@@ -80,6 +103,7 @@ int main() {
       ">>>>>>>>> %H:%M:%S %z %^ %v %$ <<<<<<<<<");
   logger->log(SeverityLevel::INFO,
       "We can even change global logging pattern at runtime!");
+  test.doStuff();
 
   exit(EXIT_SUCCESS);
 }
