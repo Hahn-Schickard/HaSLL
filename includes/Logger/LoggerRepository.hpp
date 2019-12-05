@@ -22,6 +22,7 @@
 
 #include "spdlog/spdlog.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <cxxabi.h>
 #include <memory>
@@ -151,6 +152,12 @@ namespace HaSLL {
       return registerLoger(getTypeName(type));
     }
     /**
+     * @brief Removes a given logger from the registery
+     * 
+     * @param logger_name 
+     */
+    static void deregisterLoger(const std::string& logger_name);
+    /**
    * @brief Get the Logger object from the repositroy
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
@@ -196,6 +203,8 @@ namespace HaSLL {
           = abi::__cxa_demangle(type_name.c_str(), NULL, NULL, &status);
       if(status == 0) {
 	type_name = demangled_name;
+	type_name.erase(std::remove(type_name.begin(), type_name.end(), '*'),
+	    type_name.end());
 	std::free(demangled_name);
       }
       return type_name;

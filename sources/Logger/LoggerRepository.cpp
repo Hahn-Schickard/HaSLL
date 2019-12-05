@@ -136,6 +136,10 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string& logger_name) {
   return logger;
 }
 
+void LoggerRepository::deregisterLoger(const std::string& logger_name) {
+  loggers_.erase(logger_name);
+}
+
 shared_ptr<Logger> LoggerRepository::getLogger(const string& logger_name) {
 #ifdef ASYNC_LOGGING
   shared_ptr<Logger> logger;
