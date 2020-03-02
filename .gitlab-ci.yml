@@ -13,7 +13,7 @@ build:debug:
  script: 
   - mkdir -p build
   - cd build
-  - 'cmake -DCMAKE_TOOLCHAIN_FILE=cmake/native-toolchain.cmake -DCMAKE_BUILD_TYPE="Debug" ${CMAKE_VARIABLES} ..'
+  - 'cmake -DCMAKE_BUILD_TYPE="Debug" ${CMAKE_VARIABLES} ..'
   - 'cmake --build . --config Debug --target all --'
  coverage: '/Total:\|(\d+\.?\d+\%)/'
  artifacts: 
