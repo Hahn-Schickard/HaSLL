@@ -1,5 +1,5 @@
-[![pipeline status](https://git.hahn-schickard.de/software-sollutions/hasll/badges/master/pipeline.svg)](https://git.hahn-schickard.de/software-sollutions/hasll/commits/master)
-[![coverage report](https://git.hahn-schickard.de/software-sollutions/hasll/badges/master/coverage.svg)](https://git.hahn-schickard.de/software-sollutions/hasll/commits/master)
+[![pipeline status](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/badges/master/pipeline.svg)](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/commits/master)
+[![coverage report](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/badges/master/coverage.svg)](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/commits/master)
 
 <img src="docs/code_documentation/vendor-logo.png" alt="logo" width="200"/>
 
