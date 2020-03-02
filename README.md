@@ -5,11 +5,79 @@
 
 # HaSLL - Hahn-Schickard Logging Library for Cpp
 
+- [Brief description](#brief-description)
+- [Conan Packaging](#conan-packaging)
+  - [Pacakge structure](#pacakge-structure)
+  - [Package usage](#package-usage)
+  - [Package dependencies](#package-dependencies)
+- [Library Usage](#library-usage)
+  - [Standard calls](#standard-calls)
+  - [Logging pattern format](#logging-pattern-format)
+  - [Pattern flags](#pattern-flags)
+  - [Text Alignment](#text-alignment)
+- [Requirements](#requirements)
+
 ## Brief description
 
 HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation. 
 
-## Usage
+# Conan Packaging 
+
+This project is packaged with [Conan Package Manager](https://conan.io), the recepie can be found at [TBD](TBD) index. All depenencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributers/users to use the typical cmake workflow:
+
+```ssh
+mkdir build && cd build
+cmake ..
+```
+
+## Pacakge structure
+
+This package uses cmake **install** functionality with **GNUInstallDirs** module for the standard directory layout structure and follows the standard layout for [cmake_paths](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_paths_generator.html) and [cmake_find_package](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html?highlight=cmake_find_package) generators. Required [SPD-Log](https://github.com/gabime/spdlog) and [fmt](https://github.com/fmtlib/fmt) dependnecies are packaged into the final package via header-only inludes, to simplify the use of prebuilt packages. 
+
+```
+[PKG_ROOT]              -- cmake and conan meta information
+    |__ include         -- public header files
+    |__ lib             -- compiled binary files
+    |__ share           -- independant data from the package 
+        |__ info        -- Readme and Changelog
+        |__ locale      -- example configuration
+        |__ doc         -- code documentation
+```
+
+## Package usage
+
+>> ### **TAKE NOTE!** 
+>> `This section is a work in progres! It will not work just yet!`
+
+To use this package with standard configuration within your project add the following line to your `conanfile.txt` **[requires]** section: 
+
+```
+HaSLL/[VERSION_TAG]@hahn-schickard/stable
+```
+
+If you desire to change some of the configuration options, please add the desired line to your `conanfile.txt` **[options]** section: 
+
+```
+HaSLL:shared = [True||False]
+HaSLL:fPIC = [True||False]
+HaSLL:async_logging = [True||False]
+```
+
+These options have the following meaning: 
+
+* `shared` - creates a dynamically linked library (`.so` for Linux `.dll` for Windows systems)
+* `fPIC` - enables position-independant code generation
+* `async_logging` - enables multi-threaded logging
+
+## Package dependencies 
+
+* [SPD-Log](https://github.com/gabime/spdlog) - main logging framework
+* [Nlohmann JSON](https://github.com/nlohmann/json) - deserialization for configuration files
+* [GTest](https://github.com/google/googletest) - main testing framework
+
+# Library Usage
+
+## Standard calls
 
 ```cpp
 auto logger = LoggerRepository::getInstance().registerLoger("YOUR_NEW_LOGER_NAME");
@@ -82,7 +150,7 @@ Pattern flags are in the form of ```%flag``` and resembles the [strftime](http:/
 |`%u`|Elapsed time in nanoseconds since previous message|11456|
 |`%O`|Elapsed time in seconds since previous message|00004|
 
-## Aligning 
+## Text Alignment
 Each pattern flag can can be aligned by prepending a width number(upto 64).
 
 Use`-`(left align) or `=` (center align) to control the align side:
@@ -93,6 +161,7 @@ Use`-`(left align) or `=` (center align) to control the align side:
 |`%-<width><flag>`|Align to the left|`%-8l`|"info&nbsp;&nbsp;&nbsp;&nbsp;"|
 |`%=<width><flag>`|Align to the center|`%=8l`|"&nbsp;&nbsp;info&nbsp;&nbsp;"|
 
-
-## Dependencies
-This library is self containing and requires no extra dependencies
+# Requirements
+* [Python 3.7](https://www.python.org/downloads/release/python-370/)
+* [conan](https://docs.conan.io/en/latest/installation.html)
+* [cmake](https://cmake.org/)
