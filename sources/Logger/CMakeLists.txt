@@ -21,6 +21,8 @@ target_link_libraries(${THIS} PUBLIC
                               spdlog::spdlog
 )
 
+set_property(TARGET ${THIS} PROPERTY CXX_STANDARD 11)
+
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
 endif()
