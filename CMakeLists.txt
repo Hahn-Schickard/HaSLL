@@ -13,6 +13,7 @@ set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 set(DOCS_DIR "${PROJECT_SOURCE_DIR}/docs/code_documentation")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(VERBOSE_FILE_INCLUSION ON)
+option(BUILD_SHARED_LIBS ON)
 
 include(GNUInstallDirs)
 include(macros)
