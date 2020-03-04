@@ -20,4 +20,12 @@ target_link_libraries(${THIS} PRIVATE
                               Logger
 )
 
+if(ENABLE_ASYNC_LOGGING)
+    add_compile_definitions(ASYNC_LOGGING)
+endif()
+
+if(NOT SET_CONFIG_FILEPATH STREQUAL "")
+        add_compile_definitions(CONFIG_PATH="${SET_CONFIG_FILEPATH}")
+endif()
+
 PRINT_TARGET_PROPERTIES(${THIS})
