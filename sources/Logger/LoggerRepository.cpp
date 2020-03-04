@@ -172,7 +172,9 @@ void LoggerRepository::configure(SeverityLevel level,
   std::lock_guard<std::mutex> guard(logger_Mx);
 #endif
   configureUnguarded(level);
-  configureUnguardedPattern(logging_pattern);
+  if (!logging_pattern.empty()) {
+    configureUnguardedPattern(logging_pattern);
+  }
 }
 
 void LoggerRepository::configurePattern(const std::string &logging_pattern) {

@@ -181,8 +181,7 @@ public:
    * @param logging_pattern
    */
   static void configure(SeverityLevel level = SeverityLevel::DEBUG,
-                        const std::string &logging_pattern =
-                            "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$");
+                        const std::string &logging_pattern = std::string());
   /**
    * @brief Changes the global logging pattern
    *
