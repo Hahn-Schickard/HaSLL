@@ -144,12 +144,9 @@ void LoggerRepository::deregisterLoger(const std::string &logger_name) {
 shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
 #ifdef ASYNC_LOGGING
   shared_ptr<Logger> logger;
-  lock_guard<mutex> lock(logger_Mx);
-  logger = getUnguardedLogger(logger_name);
-  return logger;
-#else
-  return getUnguardedLogger(logger_name);
+  std::lock_guard<std::mutex> guard(logger_Mx);
 #endif
+  return getUnguardedLogger(logger_name);
 }
 
 shared_ptr<Logger>
@@ -172,22 +169,17 @@ void LoggerRepository::registerSink(std::shared_ptr<spdlog::sinks::sink> sink) {
 void LoggerRepository::configure(SeverityLevel level,
                                  const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> lock(logger_Mx);
-  configureUnguarded(level);
-  configureUnguardedPattern(logging_pattern);
-#else
-  configureUnguarded(level);
-  configureUnguardedPattern(logging_pattern);
+  std::lock_guard<std::mutex> guard(logger_Mx);
 #endif
+  configureUnguarded(level);
+  configureUnguardedPattern(logging_pattern);
 }
 
 void LoggerRepository::configurePattern(const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> lock(logger_Mx);
-  configureUnguardedPattern(logging_pattern);
-#else
-  configureUnguardedPattern(logging_pattern);
+  std::lock_guard<std::mutex> guard(logger_Mx);
 #endif
+  configureUnguardedPattern(logging_pattern);
 }
 
 void LoggerRepository::configureUnguardedPattern(
