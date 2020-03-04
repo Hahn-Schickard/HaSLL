@@ -1,5 +1,6 @@
 #include "LoggerRepository.hpp"
 
+#include "LogedInClass_Example.hpp"
 #include "Simple_Example.hpp"
 
 #include <iostream>
@@ -54,6 +55,7 @@ int main() {
   queue<shared_ptr<ExampleInterface>> examples_queue;
 
   examples_queue.push(make_shared<Simple_Example>());
+  examples_queue.push(make_shared<LogedInClass_Example>());
 
   logger->log(SeverityLevel::CRITICAL,
               "Welcome to a frontend library for the spdlog! Logging library "
