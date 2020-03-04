@@ -1,5 +1,6 @@
 #include "LoggerRepository.hpp"
 
+#include "CustomSink_Example.hpp"
 #include "GlobalPattern_Example.hpp"
 #include "LogedInClass_Example.hpp"
 #include "RAII_Example.hpp"
@@ -36,9 +37,8 @@ string levelToString(SeverityLevel level) {
   }
 }
 
-string configuration_filepath = "../config/loggerConfig.json";
 string getConfigAsString() {
-  LoggerConfig config = deserializeConfig(configuration_filepath);
+  LoggerConfig config = deserializeConfig(CONFIG_PATH);
   return fmt::format(
       "logfile name: {}\n logfile path: {}\n message pattern : {}\n logging "
       "level : {}\n Log to "
@@ -56,6 +56,7 @@ int main() {
   auto logger = LoggerRepository::getInstance().registerLoger("Main");
   queue<shared_ptr<ExampleInterface>> examples_queue;
 
+  examples_queue.push(make_shared<CustomSink_Example>("[%H:%M:%S:%e] %v"));
   examples_queue.push(make_shared<Simple_Example>());
   examples_queue.push(make_shared<LogedInClass_Example>());
   examples_queue.push(make_shared<RAII_Example>());
@@ -71,7 +72,7 @@ int main() {
   logger->log(SeverityLevel::DEBUG,
               "This showcase uses a configuration file at: {} with the "
               "following settings: \n {}",
-              configuration_filepath, getConfigAsString());
+              CONFIG_PATH, getConfigAsString());
 
   while (!examples_queue.empty()) {
     auto example = examples_queue.front();
