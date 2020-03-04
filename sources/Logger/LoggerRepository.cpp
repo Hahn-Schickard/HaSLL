@@ -88,6 +88,9 @@ LoggerRepository::LoggerRepository(const LoggerConfig &config) {
     if (config.logToSTD()) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
     }
+    if (config.getFlushPeriod() != -1) {
+      spdlog::flush_every(std::chrono::seconds(config.getFlushPeriod()));
+    }
 #else
     sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
         filename, config.getFileSize(), config.getFileCount(), true));
