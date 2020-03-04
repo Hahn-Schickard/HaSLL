@@ -13,7 +13,6 @@ set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 set(DOCS_DIR "${PROJECT_SOURCE_DIR}/docs/code_documentation")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(VERBOSE_FILE_INCLUSION ON)
-set(BUILD_SHARED_LIBS ON CACHE BOOL "Builds as a shared library.")
 
 include(GNUInstallDirs)
 include(macros)
