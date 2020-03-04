@@ -30,7 +30,7 @@ public:
   LoggerConfig()
       : LoggerConfig("./log", "logfile.log",
                      "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$",
-                     SeverityLevel::INFO, false, 1192, 1, 25, 100) {}
+                     SeverityLevel::DEBUG, false, 1192, 1, 25, 100, -1) {}
 
   /**
    * @brief Construct a new Logger Config object
@@ -46,12 +46,13 @@ public:
   LoggerConfig(const std::string &logfile_path, const std::string &logfile_name,
                const std::string &logging_pattern, SeverityLevel logging_level,
                bool log_to_std, size_t queue_size, size_t thread_count,
-               size_t file_count, size_t file_size_in_MB)
+               size_t file_count, size_t file_size_in_MB, int64_t flush_period)
       : logfile_path_(logfile_path), logfile_name_(logfile_name),
         message_pattern_(logging_pattern), logging_level_(logging_level),
         log_to_std_(log_to_std), queue_size_(queue_size),
         thread_count_(thread_count), file_count_(file_count),
-        file_size_(1024 * 1024 * file_size_in_MB) {}
+        file_size_(1024 * 1024 * file_size_in_MB), flush_period_(flush_period) {
+  }
 
   /**
    * @brief Get the path to the logging life
@@ -118,6 +119,8 @@ public:
    */
   size_t getFileSize() const { return file_size_; }
 
+  int64_t getFlushPeriod() const { return flush_period_; }
+
 private:
   std::string logfile_path_;
   std::string logfile_name_;
@@ -128,6 +131,7 @@ private:
   size_t thread_count_;
   size_t file_count_;
   size_t file_size_;
+  int64_t flush_period_;
 };
 
 /**
