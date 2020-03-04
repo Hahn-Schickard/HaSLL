@@ -99,6 +99,13 @@ public:
    */
   void flushMessages();
 
+  /**
+   * @brief Adds a new sink to this logger
+   *
+   * @param sink
+   */
+  void addSink(std::shared_ptr<spdlog::sinks::sink> sink);
+
 private:
   std::shared_ptr<spdlog::logger> logger_;
   std::string name_;

@@ -3,6 +3,11 @@
 #include <exception>
 #include <iostream>
 
+#ifdef ASYNC_LOGGING
+#include <mutex>
+std::mutex logger_mutex;
+#endif
+
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
@@ -34,3 +39,10 @@ void Logger::log(SeverityLevel level, string_view_t message) {
 string Logger::getName() { return name_; }
 
 void Logger::flushMessages() { logger_->flush(); }
+
+void Logger::addSink(std::shared_ptr<spdlog::sinks::sink> sink) {
+#ifdef ASYNC_LOGGING
+  std::lock_guard<std::mutex> guard(logger_mutex);
+#endif
+  logger_->sinks().push_back(sink);
+}

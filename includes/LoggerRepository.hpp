@@ -51,8 +51,8 @@
 /**
  * @brief Specifies the path to json configuration file
  *
- * This file is read on singelton creation. It set the following options: 
- * 1. Logfile name 
+ * This file is read on singelton creation. It set the following options:
+ * 1. Logfile name
  * 2. Global logging pattern
  * 3. Global logging level
  * 4. Duplicate logging to STD stream
@@ -101,7 +101,7 @@
  *
  */
 namespace HaSLL {
-  /**
+/**
  * @brief A singleton class that is used for logger creation, registration and
  * global configuration of all register logger severity levels and output
  * pattern.
@@ -109,9 +109,9 @@ namespace HaSLL {
  * field instantiation and is thread safe.
  *
  */
-  class LoggerRepository {
-   public:
-    /**
+class LoggerRepository {
+public:
+  /**
    * @brief Get the Instance of C++11 compliant singleton object. This calls the
    * ctor for the LoggerRepository and will try to create a logfile, specified
    * by @ref LOGFILE_NAME, which will be fou in a director,y specified by
@@ -125,8 +125,8 @@ namespace HaSLL {
    *
    * @return LoggerRepository&
    */
-    static LoggerRepository& getInstance();
-    /**
+  static LoggerRepository &getInstance();
+  /**
    * @brief Creates and registers a logger within the repository
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
@@ -136,28 +136,27 @@ namespace HaSLL {
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-    static std::shared_ptr<Logger> registerLoger(
-        const std::string& logger_name);
-    /**
-     * @brief Creates and registers a logger based on a given typename
-     * 
-     * This method is thread save, if @ref ASYNC_LOGGING is activated.
-     * 
-     * @tparam T 
-     * @param type 
-     * @return std::shared_ptr<Logger> 
-     */
-    template<typename T>
-    static std::shared_ptr<Logger> registerTypedLoger(T type) {
-      return registerLoger(getTypeName(type));
-    }
-    /**
-     * @brief Removes a given logger from the registery
-     * 
-     * @param logger_name 
-     */
-    static void deregisterLoger(const std::string& logger_name);
-    /**
+  static std::shared_ptr<Logger> registerLoger(const std::string &logger_name);
+  /**
+   * @brief Creates and registers a logger based on a given typename
+   *
+   * This method is thread save, if @ref ASYNC_LOGGING is activated.
+   *
+   * @tparam T
+   * @param type
+   * @return std::shared_ptr<Logger>
+   */
+  template <typename T>
+  static std::shared_ptr<Logger> registerTypedLoger(T type) {
+    return registerLoger(getTypeName(type));
+  }
+  /**
+   * @brief Removes a given logger from the registery
+   *
+   * @param logger_name
+   */
+  static void deregisterLoger(const std::string &logger_name);
+  /**
    * @brief Get the Logger object from the repositroy
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
@@ -165,8 +164,15 @@ namespace HaSLL {
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-    static std::shared_ptr<Logger> getLogger(const std::string& logger_name);
-    /**
+  static std::shared_ptr<Logger> getLogger(const std::string &logger_name);
+
+  /**
+   * @brief Adds a new sink to the repository for all loggers to use.
+   *
+   * @param sink
+   */
+  static void registerSink(std::shared_ptr<spdlog::sinks::sink> sink);
+  /**
    * @brief Controls logging level and pattern for all of the registered loggers
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
@@ -174,65 +180,66 @@ namespace HaSLL {
    * @param level
    * @param logging_pattern
    */
-    static void configure(SeverityLevel level = SeverityLevel::DEBUG,
-        const std::string& logging_pattern
-        = "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$");
-    /**
+  static void configure(SeverityLevel level = SeverityLevel::DEBUG,
+                        const std::string &logging_pattern =
+                            "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$");
+  /**
    * @brief Changes the global logging pattern
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.
    *
    * @param logging_pattern
    */
-    static void configurePattern(const std::string& logging_pattern);
+  static void configurePattern(const std::string &logging_pattern);
 
-    /**
-     * @brief returns a demangeled string from a given typename
-     * 
-     * @param T type - templated type 
-     *
-     * @acknowledgment 
-     * Kudos to Bunkar & M. Dudley from stackoverflow community for this implementation
-     * @link https://stackoverflow.com/questions/1055452/c-get-name-of-type-in-template
-    */
-    template<typename T>
-    static std::string getTypeName(T type) {
-      int status;
-      std::string type_name = typeid(type).name();
-      char* demangled_name
-          = abi::__cxa_demangle(type_name.c_str(), NULL, NULL, &status);
-      if(status == 0) {
-	type_name = demangled_name;
-	type_name.erase(std::remove(type_name.begin(), type_name.end(), '*'),
-	    type_name.end());
-	std::free(demangled_name);
-      }
-      return type_name;
+  /**
+   * @brief returns a demangeled string from a given typename
+   *
+   * @param T type - templated type
+   *
+   * @acknowledgment
+   * Kudos to Bunkar & M. Dudley from stackoverflow community for this
+   * implementation
+   * @link
+   * https://stackoverflow.com/questions/1055452/c-get-name-of-type-in-template
+   */
+  template <typename T> static std::string getTypeName(T type) {
+    int status;
+    std::string type_name = typeid(type).name();
+    char *demangled_name =
+        abi::__cxa_demangle(type_name.c_str(), NULL, NULL, &status);
+    if (status == 0) {
+      type_name = demangled_name;
+      type_name.erase(std::remove(type_name.begin(), type_name.end(), '*'),
+                      type_name.end());
+      std::free(demangled_name);
     }
+    return type_name;
+  }
 
-    ///@cond
-    LoggerRepository(LoggerRepository const&) = delete;
-    LoggerRepository(LoggerRepository&&)      = delete;
-    LoggerRepository& operator=(LoggerRepository const&) = delete;
-    LoggerRepository& operator=(LoggerRepository&&) = delete;
-    ///@endcond
+  ///@cond
+  LoggerRepository(LoggerRepository const &) = delete;
+  LoggerRepository(LoggerRepository &&) = delete;
+  LoggerRepository &operator=(LoggerRepository const &) = delete;
+  LoggerRepository &operator=(LoggerRepository &&) = delete;
+  ///@endcond
 
-    /**
+  /**
    * @brief Destroy the Logger Repository object and clean up the logger
    * registery
    *
    */
-    ~LoggerRepository();
+  ~LoggerRepository();
 
-   private:
-    /**
+private:
+  /**
    * @brief Constructs an instace of LoggerRepository object with a null sink.
    * All logged messages will be descarded
    *
    */
-    LoggerRepository();
+  LoggerRepository();
 
-    /**
+  /**
    * @brief Tries to construct an instance of LoggerRepository object with a
    * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
    * LOG_DIR_PATH.
@@ -241,34 +248,34 @@ namespace HaSLL {
    *
    * @param config
    */
-    LoggerRepository(const LoggerConfig& config);
+  LoggerRepository(const LoggerConfig &config);
 
-    /**
+  /**
    * @brief Non threaded call to change the global logging pattern
    *
    * @param logging_pattern
    */
-    static void configureUnguardedPattern(const std::string& logging_pattern);
-    /**
+  static void configureUnguardedPattern(const std::string &logging_pattern);
+  /**
    * @brief Non threaded call to change the global logging level
    *
    * @param level
    */
-    static void configureUnguarded(SeverityLevel level);
-    /**
+  static void configureUnguarded(SeverityLevel level);
+  /**
    * @brief Non threaded call to get a specific logger from the repository
    *
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-    static std::shared_ptr<Logger> getUnguardedLogger(
-        const std::string& logger_name);
+  static std::shared_ptr<Logger>
+  getUnguardedLogger(const std::string &logger_name);
 
-    static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
-    static std::unordered_map<std::string, std::shared_ptr<Logger>> loggers_;
-    static SeverityLevel global_level_;
-    static std::string previous_pattern_;
-  };
-}   // namespace HaSLL
+  static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
+  static std::unordered_map<std::string, std::shared_ptr<Logger>> loggers_;
+  static SeverityLevel global_level_;
+  static std::string previous_pattern_;
+};
+} // namespace HaSLL
 
-#endif   //__LOGGER_REPOSITORY_HPP
+#endif //__LOGGER_REPOSITORY_HPP

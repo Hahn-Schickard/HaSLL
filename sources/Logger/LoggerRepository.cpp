@@ -161,6 +161,14 @@ LoggerRepository::getUnguardedLogger(const string &logger_name) {
   return logger;
 }
 
+void LoggerRepository::registerSink(std::shared_ptr<spdlog::sinks::sink> sink) {
+  sinks_.push_back(sink);
+
+  for (auto logger : loggers_) {
+    logger.second->addSink(sink);
+  }
+}
+
 void LoggerRepository::configure(SeverityLevel level,
                                  const std::string &logging_pattern) {
 #ifdef ASYNC_LOGGING
