@@ -1,5 +1,6 @@
 #include "LoggerRepository.hpp"
 
+#include "GlobalPattern_Example.hpp"
 #include "LogedInClass_Example.hpp"
 #include "RAII_Example.hpp"
 #include "Simple_Example.hpp"
@@ -58,6 +59,7 @@ int main() {
   examples_queue.push(make_shared<Simple_Example>());
   examples_queue.push(make_shared<LogedInClass_Example>());
   examples_queue.push(make_shared<RAII_Example>());
+  examples_queue.push(make_shared<GlobalPattern_Example>(logger));
 
   logger->log(SeverityLevel::CRITICAL,
               "Welcome to a frontend library for the spdlog! Logging library "
