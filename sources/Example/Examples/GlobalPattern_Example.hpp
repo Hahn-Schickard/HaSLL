@@ -4,7 +4,9 @@
 #include "ExampleInterface.hpp"
 #include "LoggerRepository.hpp"
 
+#include <chrono>
 #include <memory>
+#include <thread>
 
 namespace HaSLL {
 struct GlobalPattern_Example : ExampleInterface {
@@ -22,6 +24,11 @@ struct GlobalPattern_Example : ExampleInterface {
 
     logger->log(SeverityLevel::INFO, "Changing the pattern now!");
     logger->flushMessages();
+#ifdef ASYNC_LOGGING
+    // Sleep for some time to give enought time for other examples and flushing
+    // to do their stuff.
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+#endif
     LoggerRepository::getInstance().configurePattern(
         ">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
     logger->log(SeverityLevel::INFO, "This is how the new pattern looks like!");
