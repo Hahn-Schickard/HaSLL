@@ -33,7 +33,8 @@ string levelToString(SeverityLevel level) {
   case SeverityLevel::CRITICAL: {
     return "critical";
   }
-  default: { return "unknown"; }
+  case SeverityLevel::OFF:
+  default: { return "off"; }
   }
 }
 
