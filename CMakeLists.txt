@@ -17,6 +17,7 @@ set(VERBOSE_FILE_INCLUSION ON)
 include(GNUInstallDirs)
 include(macros)
 include(conan_install)
+include(compiler_settings)
 execute_conan_install()
 
 #@+ ========================== User PACKAGES configuration ===========================

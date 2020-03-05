@@ -21,6 +21,12 @@ target_link_libraries(${THIS} PUBLIC
                               spdlog::spdlog
 )
 
+if(UNIX AND CMAKE_BUILD_TYPE STREQUAL "Debug") 
+    target_link_libraries(${THIS} PRIVATE 
+                                  gcov
+    )
+endif()
+
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
 endif()
