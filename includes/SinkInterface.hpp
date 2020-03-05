@@ -17,10 +17,28 @@
 
 namespace HaSLL {
 
+/**
+ * @brief A custom sink interface for spdlog messages
+ *
+ * Allows adding new type of message sinks to all ot the loggers within the
+ * registery
+ *
+ * @tparam Mutex
+ */
 template <typename Mutex>
-
 class SinkInterface : public spdlog::sinks::base_sink<Mutex> {
 public:
+  /**
+   * @brief Constructs a new Sink Interface
+   *
+   * @param formatting_pattern - default formating pattern for the sink. Provide
+   * an empty string if no custom formating is required. (Global pattern will be
+   * used). This pattern is overriden by setting a new global pattern.
+   * @param output_callback - function pointer to message printing function (for
+   * example std::cout << msg;)
+   * @param flush_callback - function pointer to stream flushing function (for
+   * example std::cout << std::flush();)
+   */
   SinkInterface(const std::string &formatting_pattern,
                 std::function<void(std::string)> output_callback,
                 std::function<void()> flush_callback)

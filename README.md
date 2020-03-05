@@ -11,10 +11,12 @@
   - [Package usage](#package-usage)
   - [Package dependencies](#package-dependencies)
 - [Library Usage](#library-usage)
+  - [Examples](#examples)
   - [Standard calls](#standard-calls)
   - [Logging pattern format](#logging-pattern-format)
   - [Pattern flags](#pattern-flags)
   - [Text Alignment](#text-alignment)
+  - [Custom sinks](#custom-sinks)
 - [Requirements](#requirements)
 
 ## Brief description
@@ -76,6 +78,10 @@ These options have the following meaning:
 * [GTest](https://github.com/google/googletest) - main testing framework
 
 # Library Usage
+
+## Examples
+
+Various examples can be found under [Examples](sources/Example/Examples) directory. All of the Examples are built as a seperate unit and can be run on its own by calling the [run()](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/blob/conan_rework/sources/Example/Examples/ExampleInterface.hpp#L15) method. All of the examples can be seen in action by running the [Example](sources/Example/main.cpp) executable.
 
 ## Standard calls
 
@@ -160,6 +166,9 @@ Use`-`(left align) or `=` (center align) to control the align side:
 |`%<width><flag>`|Align to the right|`%8l`|"&nbsp;&nbsp;&nbsp;&nbsp;info"|
 |`%-<width><flag>`|Align to the left|`%-8l`|"info&nbsp;&nbsp;&nbsp;&nbsp;"|
 |`%=<width><flag>`|Align to the center|`%=8l`|"&nbsp;&nbsp;info&nbsp;&nbsp;"|
+
+## Custom sinks 
+This library allows to set a custom log message sink by implementing the `spdlog::base_sink` interface and exposing it as a fully implemented class which takes in two function pointers which implement the [sink_it_(const details::log_msg &msg)](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L36) and [flush_()](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L37) methods from SPDLog library. An Example of this implementation can be found in our examples list, within [CustomSink_Example.hpp](sources/Example/Examples) example or at [SPD Log Wiki](https://github.com/gabime/spdlog/wiki/4.-Sinks#implementing-your-own-sink). 
 
 # Requirements
 * [Python 3.7](https://www.python.org/downloads/release/python-370/)

@@ -8,6 +8,9 @@
  - LICENSE placeholder 
  - conanfile.txt
  - conan_install cmake module
+ - Preprocesor definitions to all of the cmake targets 
+ - Sink registration to loggers
+ - Flushing period setting
 
 ### Changed
  - CMakeLists.txt to fit with conan package handling
@@ -17,6 +20,9 @@
  - includes directory 
  - clang-format to use LLVM standard
  - Logger configuration, to use thread count and queue size from the json configuration
+ - Logger registery mutex implementations
+ - Example structure
+ - Example main call
 
 ### Removed
  - ExternalProjectAdd module
