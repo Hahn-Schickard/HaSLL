@@ -1,0 +1,6 @@
+/usr/*
+*/spdlog/*
+*/fmt/*
+*/json.hpp
+*/Example/*
+*/gtest/*
