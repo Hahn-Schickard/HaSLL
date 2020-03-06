@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.6)
 
-#@+ ========================== User PROJECT NAME configuration ===========================
+#@+ ======================== User PROJECT NAME configuration ============================
 set(THIS HaSLL)
-#@- ===================== END OF USER CONFIGURATION =========================
+#@- =========================== END OF USER CONFIGURATION ===============================
 
 project(${THIS} CXX)
 
@@ -20,19 +20,23 @@ include(conan_install)
 include(compiler_settings)
 execute_conan_install()
 
-#@+ ========================== User PACKAGES configuration ===========================
-find_package(spdlog REQUIRED)
-#@- ===================== END OF USER CONFIGURATION =========================
+#@+ ======================== User PACKAGES configuration ===========================
+list(APPEND DEPENDENCIES_LIST 
+            spdlog
+)
+#@- ========================= END OF USER CONFIGURATION ============================
 
-#@+ ========================== User DEFINITIONS configuration ===========================
+FIND_INSTALLED_DEPENDENCIES("${DEPENDENCIES_LIST}")
+
+#@+ ======================== User DEFINITIONS configuration =========================
 set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
-#@- ===================== END OF USER CONFIGURATION =========================
+#@- ========================= END OF USER CONFIGURATION =============================
 
 add_subdirectory(sources)
 add_subdirectory(unit_tests)
 
-WRITE_PKG_CONFIG_IN_FILE(${PROJECT_NAME})		
+WRITE_PKG_CONFIG_IN_FILE(${PROJECT_NAME} "${DEPENDENCIES_LIST}")		
         
 include(CMakePackageConfigHelpers)	
 
