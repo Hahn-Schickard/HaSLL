@@ -6,11 +6,7 @@ nlohmann_json/3.7.3
 [generators]
 cmake_paths
 cmake_find_package
-cmake_find_package_multi 
 
 [imports]
 ., Find*.cmake -> ./
 ./include/nlohmann, json.hpp -> ../includes/
-
-[options]
-spdlog:header_only = True
