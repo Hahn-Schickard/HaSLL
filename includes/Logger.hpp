@@ -106,6 +106,13 @@ public:
    */
   void addSink(std::shared_ptr<spdlog::sinks::sink> sink);
 
+  /**
+   * @brief Removes a sink from this logger
+   *
+   * @param sink
+   */
+  void removeSink(std::shared_ptr<spdlog::sinks::sink> sink);
+
 private:
   std::shared_ptr<spdlog::logger> logger_;
   std::string name_;

@@ -173,6 +173,12 @@ public:
    */
   static void registerSink(std::shared_ptr<spdlog::sinks::sink> sink);
   /**
+   * @brief Removes a sink from the repository
+   *
+   * @param sink
+   */
+  static void deregisterSink(std::shared_ptr<spdlog::sinks::sink> sink);
+  /**
    * @brief Controls logging level and pattern for all of the registered loggers
    *
    * This method is thread save, if @ref ASYNC_LOGGING is activated.

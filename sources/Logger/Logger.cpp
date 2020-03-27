@@ -1,5 +1,6 @@
 #include "Logger.hpp"
 
+#include <algorithm>
 #include <exception>
 #include <iostream>
 
@@ -45,4 +46,15 @@ void Logger::addSink(std::shared_ptr<spdlog::sinks::sink> sink) {
   std::lock_guard<std::mutex> guard(logger_mutex);
 #endif
   logger_->sinks().push_back(sink);
+}
+
+void Logger::removeSink(shared_ptr<spdlog::sinks::sink> sink) {
+#ifdef ASYNC_LOGGING
+  std::lock_guard<std::mutex> guard(logger_mutex);
+#endif
+  vector<spdlog::sink_ptr>::iterator index =
+      find(logger_->sinks().begin(), logger_->sinks().end(), sink);
+  if (index != logger_->sinks().end()) {
+    logger_->sinks().erase(index);
+  }
 }

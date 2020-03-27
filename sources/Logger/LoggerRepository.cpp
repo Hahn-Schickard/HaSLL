@@ -159,10 +159,28 @@ LoggerRepository::getUnguardedLogger(const string &logger_name) {
 }
 
 void LoggerRepository::registerSink(std::shared_ptr<spdlog::sinks::sink> sink) {
+#ifdef ASYNC_LOGGING
+  std::lock_guard<std::mutex> guard(logger_Mx);
+#endif
   sinks_.push_back(sink);
 
   for (auto logger : loggers_) {
     logger.second->addSink(sink);
+  }
+}
+
+void LoggerRepository::deregisterSink(shared_ptr<spdlog::sinks::sink> sink) {
+#ifdef ASYNC_LOGGING
+  std::lock_guard<std::mutex> guard(logger_Mx);
+#endif
+  vector<spdlog::sink_ptr>::iterator index =
+      find(sinks_.begin(), sinks_.end(), sink);
+  if (index != sinks_.end()) {
+    sinks_.erase(index);
+  }
+
+  for (auto logger : loggers_) {
+    logger.second->removeSink(sink);
   }
 }
 
