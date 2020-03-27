@@ -6,7 +6,7 @@
 
 #ifdef ASYNC_LOGGING
 #include <mutex>
-std::mutex logger_mutex;
+mutex logger_mutex;
 #endif
 
 using namespace std;
@@ -41,16 +41,16 @@ string Logger::getName() { return name_; }
 
 void Logger::flushMessages() { logger_->flush(); }
 
-void Logger::addSink(std::shared_ptr<spdlog::sinks::sink> sink) {
+void Logger::addSink(shared_ptr<spdlog::sinks::sink> sink) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_mutex);
+  lock_guard<mutex> guard(logger_mutex);
 #endif
   logger_->sinks().push_back(sink);
 }
 
 void Logger::removeSink(shared_ptr<spdlog::sinks::sink> sink) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_mutex);
+  lock_guard<mutex> guard(logger_mutex);
 #endif
   vector<spdlog::sink_ptr>::iterator index =
       find(logger_->sinks().begin(), logger_->sinks().end(), sink);

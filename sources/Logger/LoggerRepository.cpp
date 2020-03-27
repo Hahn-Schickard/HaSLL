@@ -68,7 +68,7 @@ void createDirectory(const string &dir_path) {
 void createDirectoryTree(const string &full_path) {
   size_t current_position = 0;
 
-  while (current_position != std::string::npos) {
+  while (current_position != string::npos) {
     current_position = full_path.find('/', current_position + 1);
     createDirectory(full_path.substr(0, current_position));
   }
@@ -89,7 +89,7 @@ LoggerRepository::LoggerRepository(const LoggerConfig &config) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
     }
     if (config.getFlushPeriod() != -1) {
-      spdlog::flush_every(std::chrono::seconds(config.getFlushPeriod()));
+      spdlog::flush_every(chrono::seconds(config.getFlushPeriod()));
     }
 #else
     sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
@@ -137,14 +137,14 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
   return logger;
 }
 
-void LoggerRepository::deregisterLoger(const std::string &logger_name) {
+void LoggerRepository::deregisterLoger(const string &logger_name) {
   loggers_.erase(logger_name);
 }
 
 shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
 #ifdef ASYNC_LOGGING
   shared_ptr<Logger> logger;
-  std::lock_guard<std::mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_Mx);
 #endif
   return getUnguardedLogger(logger_name);
 }
@@ -158,9 +158,9 @@ LoggerRepository::getUnguardedLogger(const string &logger_name) {
   return logger;
 }
 
-void LoggerRepository::registerSink(std::shared_ptr<spdlog::sinks::sink> sink) {
+void LoggerRepository::registerSink(shared_ptr<spdlog::sinks::sink> sink) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_Mx);
 #endif
   sinks_.push_back(sink);
 
@@ -171,7 +171,7 @@ void LoggerRepository::registerSink(std::shared_ptr<spdlog::sinks::sink> sink) {
 
 void LoggerRepository::deregisterSink(shared_ptr<spdlog::sinks::sink> sink) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_Mx);
 #endif
   vector<spdlog::sink_ptr>::iterator index =
       find(sinks_.begin(), sinks_.end(), sink);
@@ -185,9 +185,9 @@ void LoggerRepository::deregisterSink(shared_ptr<spdlog::sinks::sink> sink) {
 }
 
 void LoggerRepository::configure(SeverityLevel level,
-                                 const std::string &logging_pattern) {
+                                 const string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_Mx);
 #endif
   configureUnguarded(level);
   if (!logging_pattern.empty()) {
@@ -195,15 +195,15 @@ void LoggerRepository::configure(SeverityLevel level,
   }
 }
 
-void LoggerRepository::configurePattern(const std::string &logging_pattern) {
+void LoggerRepository::configurePattern(const string &logging_pattern) {
 #ifdef ASYNC_LOGGING
-  std::lock_guard<std::mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_Mx);
 #endif
   configureUnguardedPattern(logging_pattern);
 }
 
 void LoggerRepository::configureUnguardedPattern(
-    const std::string &logging_pattern) {
+    const string &logging_pattern) {
   if (previous_pattern_ != logging_pattern) {
     for (auto &sink : sinks_) {
       sink->set_pattern(logging_pattern);
