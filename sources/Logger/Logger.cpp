@@ -6,7 +6,7 @@
 
 #ifdef ASYNC_LOGGING
 #include <mutex>
-mutex logger_mutex;
+std::mutex logger_mutex;
 #endif
 
 using namespace std;
