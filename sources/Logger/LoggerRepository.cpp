@@ -110,9 +110,9 @@ LoggerRepository::LoggerRepository() {
 
 LoggerRepository::~LoggerRepository() { shutdown(); }
 
-LoggerRepository &LoggerRepository::getInstance() {
+LoggerRepository &LoggerRepository::getInstance(const std::string &filepath) {
   try {
-    LoggerConfig config = deserializeConfig(CONFIG_PATH);
+    LoggerConfig config = deserializeConfig(filepath);
     static LoggerRepository instance(config);
     return instance;
   } catch (exception const &e) {

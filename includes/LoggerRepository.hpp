@@ -125,7 +125,8 @@ public:
    *
    * @return LoggerRepository&
    */
-  static LoggerRepository &getInstance();
+  static LoggerRepository &
+  getInstance(const std::string &filepath = CONFIG_PATH);
   /**
    * @brief Creates and registers a logger within the repository
    *
