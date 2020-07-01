@@ -37,14 +37,14 @@ macro(execute_conan_install)
     endif()
 
     if(SILENT)
-      execute_process(COMMAND ${conan_command} install ${CONANFILE}
+      execute_process(COMMAND ${conan_command} install ${CONANFILE} --build missing
                       RESULT_VARIABLE return_code
                       OUTPUT_VARIABLE conan_output
                       ERROR_VARIABLE conan_output
                       WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
       )
     else()
-      execute_process(COMMAND ${conan_command} install ${CONANFILE}
+      execute_process(COMMAND ${conan_command} install ${CONANFILE} --build missing
                       RESULT_VARIABLE return_code
                       WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
       )
