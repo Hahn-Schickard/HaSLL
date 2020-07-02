@@ -16,7 +16,7 @@ target_sources(${THIS} PRIVATE
                        ${examples_list}
 )
 
-target_link_libraries(${THIS} PRIVATE 
+target_link_libraries(${THIS} PUBLIC 
                               Logger
 )
 
