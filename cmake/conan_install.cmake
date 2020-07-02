@@ -36,25 +36,38 @@ macro(execute_conan_install)
       endif()
     endif()
 
-    if(SILENT)
-      execute_process(COMMAND ${conan_command} install ${CONANFILE} --build missing
-                      RESULT_VARIABLE return_code
-                      OUTPUT_VARIABLE conan_output
-                      ERROR_VARIABLE conan_output
-                      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-      )
-    else()
-      execute_process(COMMAND ${conan_command} install ${CONANFILE} --build missing
-                      RESULT_VARIABLE return_code
-                      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-      )
+    execute_process(COMMAND ${conan_command} install ${CONANFILE}
+                    RESULT_VARIABLE return_code
+                    OUTPUT_VARIABLE conan_output
+                    ERROR_VARIABLE conan_error
+                    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+    )
+
+    if(NOT SILENT)
+      message("${conan_output}")
     endif()
     
     if(NOT "${return_code}" STREQUAL "0")
-      message(FATAL_ERROR "Conan install failed='${return_code}'")
-    else()
-      message(STATUS "Using generated conan paths from: ${CMAKE_BINARY_DIR}/conan_paths.cmake")
-      include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
+      message(WARNING "Conan failt to install failed!")
+      message("${conan_error}")
+      message(WARNING "Trying to build sources locally!")
+      execute_process(COMMAND ${conan_command} install ${CONANFILE} --build
+                      RESULT_VARIABLE return_code
+                      OUTPUT_VARIABLE conan_output
+                      ERROR_VARIABLE conan_error
+                      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+      )
+
+      if(NOT SILENT)
+        message("${conan_output}")
+      endif()
+
+      if(NOT "${return_code}" STREQUAL "0")
+        message(FATAL_ERROR "${conan_error}")
+      endif()
     endif()
+    message(STATUS "Using generated conan paths from: ${CMAKE_BINARY_DIR}/conan_paths.cmake")
+    include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
+
     
 endmacro(execute_conan_install)
