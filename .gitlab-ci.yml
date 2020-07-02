@@ -15,7 +15,7 @@ build:
     - cmake --version
     - cmake ${CMAKE_VARIABLES} ..
   script:
-    - cmake --build .
+    - cmake --build . --target all --
   artifacts:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Release_Build_Binaries"
     paths:
