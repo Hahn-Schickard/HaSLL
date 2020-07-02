@@ -1,5 +1,5 @@
 include: "ci-variables.yml"
-image: conanio/gcc8:latest
+image: conanio/gcc8.3.0
 
 stages:
   - build
