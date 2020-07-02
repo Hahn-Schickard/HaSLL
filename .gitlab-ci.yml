@@ -12,6 +12,7 @@ build:
   before_script:
     - mkdir build
     - cd build
+    - cmake --version
     - cmake ${CMAKE_VARIABLES} ..
   script:
     - cmake --build .
