@@ -1,5 +1,4 @@
 include: "ci-variables.yml"
-image: conanio/gcc8:latest
 
 stages:
   - build
@@ -15,7 +14,6 @@ build:
     - cmake ${CMAKE_VARIABLES} ..
   script:
     - cmake --build .
-  coverage: '/Total:\|(\d+\.?\d+\%)/'
   artifacts:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Release_Build_Binaries"
     paths:
@@ -28,6 +26,7 @@ test:
   script:
     - cd build
     - ctest --verbose
+  coverage: '/Total:\|(\d+\.?\d+\%)/'
 
 analyze_memory_usage:
   stage: analyze
