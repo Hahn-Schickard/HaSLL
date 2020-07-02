@@ -22,24 +22,12 @@ class PackageConan(ConanFile):
     exports_sources = "../*", "!../conan/*", "!../build/*", "!../.vscode/*", "!../.gitlab/*", "!../log/*",
     _cmake = None
 
-    @property
-    def _source_directory(self):
-        return ".."
-
     def set_name(self):
-        content = load(os.path.join(self._source_directory, "CMakeLists.txt"))
+        current_file_loc = os.path.dirname(os.path.realpath(__file__))
+        root_dir = os.path.join(current_file_loc, "..")
+        content = load(os.path.join(root_dir, "CMakeLists.txt"))
         name = re.search("set\(THIS (.*)\)", content).group(1)
         self.name = name.strip()
-
-    def set_version(self):
-        git = tools.Git(folder=self._source_directory)
-        tag = git.get_tag()
-        if tag is not None and "Release_" in tag:
-            self.version = tag.removeprefix("Release_")
-            self.default_channel = "stable"
-        else:
-            self.version = git.get_revision()
-            self.default_channel = "development"
 
     def config_options(self):
         if self.settings.os == "Windows":
