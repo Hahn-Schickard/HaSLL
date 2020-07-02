@@ -9,6 +9,8 @@ stages:
 
 build:
   stage: build
+  before_script:
+    - mkdir build
   script:
     - cmake --build ./build
   coverage: '/Total:\|(\d+\.?\d+\%)/'
