@@ -11,6 +11,8 @@ build:
   stage: build
   before_script:
     - mkdir build
+    - cd build
+    - cmake ${CMAKE_VARIABLES} ..
   script:
     - cmake --build ./build
   coverage: '/Total:\|(\d+\.?\d+\%)/'
