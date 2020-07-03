@@ -1,5 +1,4 @@
 include: "ci-variables.yml"
-image: hs-conan/buster
 
 stages:
   - build
