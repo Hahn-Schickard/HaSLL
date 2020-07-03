@@ -8,6 +8,8 @@ stages:
 
 build:
   stage: build
+  tags:
+    - conan
   before_script:
     - mkdir build
     - cd build
@@ -22,6 +24,8 @@ build:
 
 test:
   stage: test
+  tags:
+    - conan
   variables:
     GIT_STRATEGY: none
   script:
@@ -31,6 +35,8 @@ test:
 
 analyze_memory_usage:
   stage: analyze
+  tags:
+    - conan
   variables:
     GIT_STRATEGY: none
   script:
@@ -47,6 +53,8 @@ analyze_memory_usage:
 
 check_code_coverage:
   stage: analyze
+  tags:
+    - conan
   variables:
     GIT_STRATEGY: none
   script:
@@ -59,6 +67,8 @@ check_code_coverage:
 
 .package:
   stage: package
+  tags:
+    - conan
   variables:
     GIT_STRATEGY: none
   before_script:
