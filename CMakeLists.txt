@@ -29,14 +29,14 @@ list(APPEND DEPENDENCIES_LIST
 FIND_INSTALLED_DEPENDENCIES("${DEPENDENCIES_LIST}")
 
 #@+ ======================== User DEFINITIONS configuration =========================
-set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
+set(ENABLE_ASYNC_LOGGING OFF CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
 #@- ========================= END OF USER CONFIGURATION =============================
 
 add_subdirectory(sources)
 add_subdirectory(unit_tests)
 
-WRITE_PKG_CONFIG_IN_FILE(${PROJECT_NAME} "${DEPENDENCIES_LIST}")		
+WRITE_PKG_CONFIG_IN_FILE(${PROJECT_NAME})		
         
 include(CMakePackageConfigHelpers)	
 
