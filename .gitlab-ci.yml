@@ -14,6 +14,7 @@ build:
     - cd build
     - cmake --version
     - conan --version
+    - conan profile update settings.compiler.libcxx=libstdc++11 default
   script:
     - cmake ${CMAKE_VARIABLES} ..
     - cmake --build . --target all --config Debug --
