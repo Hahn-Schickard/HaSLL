@@ -1,0 +1,5 @@
+Hahn-Schickard Logging Library for Cpp (HaSLL)
+Copyright 2020 Hahn-Schickard
+
+This software depends on the spdlog library which is 
+licensed under MIT license (https://github.com/gabime/spdlog/blob/master/LICENSE). 
