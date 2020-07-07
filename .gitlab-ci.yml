@@ -18,10 +18,6 @@ build:
   script:
     - cmake ${CMAKE_VARIABLES} ..
     - cmake --build . --target all --config Debug --
-  artifacts:
-    name: "Commit:${CI_COMMIT_SHORT_SHA}_LINUX_Release_Build_Binaries"
-    paths:
-      - build/
 
 test:
   stage: test
