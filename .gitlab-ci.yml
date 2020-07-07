@@ -26,6 +26,8 @@ test:
   variables:
     GIT_STRATEGY: none
   before_script:
+    - pwd
+    - ls --all
     - cd build
   script:
     - ctest --verbose
