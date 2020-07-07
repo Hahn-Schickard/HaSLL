@@ -26,12 +26,9 @@ test:
   variables:
     GIT_STRATEGY: none
   before_script:
-    - pwd
-    - ls --all
     - cd build
   script:
     - ctest --verbose
-  coverage: '/Total:\|(\d+\.?\d+\%)/'
 
 analyze_memory_usage:
   stage: analyze
