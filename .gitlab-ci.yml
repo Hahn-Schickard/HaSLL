@@ -58,6 +58,9 @@ check_code_coverage:
   variables:
     GIT_STRATEGY: none
   script:
+    - pwd
+    - ls --all
+    - ls utility
     - utility/.check_code_coverage.sh
   artifacts:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
