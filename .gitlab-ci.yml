@@ -11,7 +11,7 @@ build:
   tags:
     - conan
   before_script:
-    - sudo pip3 install --upgrade conan
+    - pip3 install --upgrade conan
     - conan remote add upload_repo ${CONAN_REMOTE}
     - mkdir build
     - cd build
