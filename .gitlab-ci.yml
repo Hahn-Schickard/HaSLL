@@ -11,6 +11,8 @@ build:
   tags:
     - conan
   before_script:
+    - sudo pip3 install --upgrade conan
+    - conan remote add upload_repo ${CONAN_REMOTE}
     - mkdir build
     - cd build
   script:
@@ -71,8 +73,6 @@ check_code_coverage:
   variables:
     GIT_STRATEGY: none
   before_script:
-    - sudo pip install --upgrade conan
-    - conan remote add upload_repo ${CONAN_REMOTE}
     - PROJECT_NAME=$(python ./utility/getProjectName.py)
   allow_failure: true
 
