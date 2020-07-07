@@ -41,6 +41,7 @@ analyze_memory_usage:
   variables:
     GIT_STRATEGY: none
   script:
+    - ls
     - ls utility
     - python3 utility/runValgrind.py ${VALGRIND_TARGET} ${VALGRIND_TARGET_ARGS}
   artifacts:
