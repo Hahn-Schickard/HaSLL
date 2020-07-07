@@ -29,3 +29,11 @@ if(NOT SET_CONFIG_FILEPATH STREQUAL "")
 endif()
 
 PRINT_TARGET_PROPERTIES(${THIS})
+
+add_custom_command(TARGET ${THIS} POST_BUILD 
+                    COMMAND ${CMAKE_COMMAND} -E copy
+                        "${PROJECT_SOURCE_DIR}/exampleConfig.json"
+                        $<TARGET_FILE_DIR:${THIS}> 
+                    COMMENT "Copying Logger Configuration."
+                        VERBATIM
+)
