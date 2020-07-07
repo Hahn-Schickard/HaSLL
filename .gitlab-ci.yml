@@ -67,6 +67,23 @@ check_code_coverage:
       - code_coverage_report/
   allow_failure: true
 
+generate_autodoc:
+  stage: analyze
+  tags:
+    - conan
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - doxygen utility/Doxyfile
+  artifacts:
+    name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
+    paths:
+      - docs/code_documentation/
+    expire_in: 30 days
+  only:
+    - /Release.*/
+  allow_failure: true
+
 .package:
   stage: package
   tags:
