@@ -25,8 +25,9 @@ test:
     - conan
   variables:
     GIT_STRATEGY: none
-  script:
+  before_script:
     - cd build
+  script:
     - ctest --verbose
   coverage: '/Total:\|(\d+\.?\d+\%)/'
 
