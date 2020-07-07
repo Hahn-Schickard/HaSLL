@@ -75,5 +75,7 @@ parser.add_argument("-arg", "--argument", action='append_const',
 target = parser.parse_args().target
 arguments = parser.parse_args().const_collection
 
+print("Runing memory analysis with valgrind for target: ",
+      target, " with argument list:", arguments)
 run_memory_analysis("valgrind", ["--leak-check=full", "--show-leak-kinds=all",
                                  "--track-origins=yes", "--verbose"], "ERROR SUMMARY:", target, arguments)
