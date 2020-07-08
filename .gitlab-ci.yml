@@ -19,6 +19,9 @@ build:
   script:
     - cmake ${CMAKE_VARIABLES} ..
     - cmake --build . --target all --config Debug --
+  artifacts:
+    paths:
+      - build/
 
 run_tests:
   stage: test
@@ -29,6 +32,9 @@ run_tests:
     - cd build
   script:
     - ctest --verbose
+  artifacts:
+    paths:
+      - build/
 
 analyze_memory_usage:
   stage: analyze
