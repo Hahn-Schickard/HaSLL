@@ -57,6 +57,9 @@ check_code_coverage:
   needs: ["run_tests"]
   tags:
     - conan
+  before_script:
+    - chmod +x ${VALGRIND_TARGET}
+    - ./${VALGRIND_TARGET}
   script:
     - python3 utility/checkCodeCoverage.py
   artifacts:
