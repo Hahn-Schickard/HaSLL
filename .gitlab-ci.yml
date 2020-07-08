@@ -91,7 +91,7 @@ generate_autodoc:
   variables:
     GIT_STRATEGY: none
   before_script:
-    - PROJECT_NAME=$(python ./utility/getProjectName.py)
+    - PROJECT_NAME=$(python3 ./utility/getProjectName.py)
   allow_failure: true
 
 package:development:
@@ -105,7 +105,7 @@ package:development:
 package:stable:
   extends: .package
   script:
-    - VERSION=$(python ./utility/getVersionFromTag.py)
+    - VERSION=$(python3 ./utility/getVersionFromTag.py)
     - conan create ./conan/ ${VERSION}@hahn-schickard/stable
     - conan upload ${PROJECT_NAME}/${VERSION}@hahn-schickard/stable -r upload_repo
   only:
