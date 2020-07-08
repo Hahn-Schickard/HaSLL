@@ -20,16 +20,16 @@ build:
     - cmake ${CMAKE_VARIABLES} ..
     - cmake --build . --target all --config Debug --
 
-test:
-  stage: test
-  tags:
-    - conan
-  variables:
-    GIT_STRATEGY: none
-  before_script:
-    - cd build
-  script:
-    - ctest --verbose
+# test:
+#   stage: test
+#   tags:
+#     - conan
+#   variables:
+#     GIT_STRATEGY: none
+#   before_script:
+#     - cd build
+#   script:
+#     - ctest --verbose
 
 analyze_memory_usage:
   stage: analyze
