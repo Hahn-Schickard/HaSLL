@@ -3,7 +3,6 @@ include: "ci-variables.yml"
 stages:
   - build
   - test
-  - analyze
   - document
   - package
 
@@ -20,19 +19,19 @@ build:
     - cmake ${CMAKE_VARIABLES} ..
     - cmake --build . --target all --config Debug --
 
-# test:
-#   stage: test
-#   tags:
-#     - conan
-#   variables:
-#     GIT_STRATEGY: none
-#   before_script:
-#     - cd build
-#   script:
-#     - ctest --verbose
+run_tests:
+  stage: test
+  tags:
+    - conan
+  variables:
+    GIT_STRATEGY: none
+  before_script:
+    - cd build
+  script:
+    - ctest --verbose
 
 analyze_memory_usage:
-  stage: analyze
+  stage: test
   tags:
     - conan
   variables:
@@ -52,7 +51,8 @@ analyze_memory_usage:
   allow_failure: true
 
 check_code_coverage:
-  stage: analyze
+  stage: test
+  needs: ["run_tests"]
   tags:
     - conan
   variables:
