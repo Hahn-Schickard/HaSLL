@@ -22,6 +22,7 @@ build:
 
 run_tests:
   stage: test
+  needs: ["build"]
   tags:
     - conan
   before_script:
@@ -31,6 +32,7 @@ run_tests:
 
 analyze_memory_usage:
   stage: analyze
+  needs: ["build"]
   tags:
     - conan
   script:
@@ -52,8 +54,6 @@ check_code_coverage:
   needs: ["run_tests"]
   tags:
     - conan
-  variables:
-    GIT_STRATEGY: none
   script:
     - pwd
     - ls --all
@@ -69,8 +69,6 @@ generate_autodoc:
   stage: document
   tags:
     - conan
-  variables:
-    GIT_STRATEGY: none
   script:
     - doxygen utility/Doxyfile
   artifacts:
@@ -84,8 +82,6 @@ generate_autodoc:
   stage: package
   tags:
     - conan
-  variables:
-    GIT_STRATEGY: none
   before_script:
     - PROJECT_NAME=$(python3 ./utility/getProjectName.py)
   allow_failure: true
