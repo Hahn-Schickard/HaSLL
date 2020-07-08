@@ -22,6 +22,7 @@ execute_conan_install()
 #@+ ======================== User PACKAGES configuration ===========================
 list(APPEND DEPENDENCIES_LIST 
             spdlog
+            nlohmann_json
 )
 #@- ========================= END OF USER CONFIGURATION ============================
 

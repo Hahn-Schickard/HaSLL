@@ -19,6 +19,7 @@ target_sources(${THIS} PRIVATE
 
 target_link_libraries(${THIS} PUBLIC 
                               spdlog::spdlog
+                              nlohmann_json::nlohmann_json
 )
 
 if(UNIX AND CMAKE_BUILD_TYPE STREQUAL "Debug") 

@@ -4,7 +4,7 @@
 
 #include <exception>
 #include <fstream>
-#include <json.hpp>
+#include <nlohmann/json.hpp>
 #include <string>
 
 using namespace std;

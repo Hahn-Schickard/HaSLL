@@ -9,4 +9,3 @@ cmake_find_package
 
 [imports]
 ., Find*.cmake -> ./
-./include/nlohmann, json.hpp -> ../includes/
