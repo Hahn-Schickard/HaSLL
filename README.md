@@ -49,7 +49,7 @@ This package uses cmake **install** functionality with **GNUInstallDirs** module
 ## Package usage
 
 >> ### **TAKE NOTE!** 
->> `This section is a work in progres! It will not work just yet!`
+>> You need to have access to Hahn-Schickard's Artifactory server to leverage this functionality!
 
 To use this package with standard configuration within your project add the following line to your `conanfile.txt` **[requires]** section: 
 
