@@ -1,6 +1,3 @@
 /usr/*
-*/spdlog/*
-*/fmt/*
-*/json.hpp
+*.conan/*
 */Example/*
-*/gtest/*
