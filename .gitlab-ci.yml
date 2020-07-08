@@ -24,8 +24,6 @@ run_tests:
   stage: test
   tags:
     - conan
-  variables:
-    GIT_STRATEGY: none
   before_script:
     - cd build
   script:
@@ -35,8 +33,6 @@ analyze_memory_usage:
   stage: analyze
   tags:
     - conan
-  variables:
-    GIT_STRATEGY: none
   script:
     - pwd
     - ls --all
