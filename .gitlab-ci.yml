@@ -3,6 +3,7 @@ include: "ci-variables.yml"
 stages:
   - build
   - test
+  - analyze
   - document
   - package
 
@@ -31,7 +32,7 @@ run_tests:
     - ctest --verbose
 
 analyze_memory_usage:
-  stage: test
+  stage: analyze
   tags:
     - conan
   variables:
@@ -51,7 +52,7 @@ analyze_memory_usage:
   allow_failure: true
 
 check_code_coverage:
-  stage: test
+  stage: analyze
   needs: ["run_tests"]
   tags:
     - conan
