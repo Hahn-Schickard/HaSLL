@@ -1,0 +1,56 @@
+## [0.2.0] - Unreleased
+### Added
+ - Conan package handling
+ - Custum sink interface
+ - Thread count to json config
+ - Max message queue size to json config
+ - AUTHORS
+ - LICENSE placeholder 
+ - conanfile.txt
+ - conan_install cmake module
+ - Preprocesor definitions to all of the cmake targets 
+ - Sink registration to loggers
+ - Flushing period setting
+
+### Changed
+ - CMakeLists.txt to fit with conan package handling
+ - REEADME to explain conan usage 
+ - Tests structure 
+ - utilities directory
+ - includes directory 
+ - clang-format to use LLVM standard
+ - Logger configuration, to use thread count and queue size from the json configuration
+ - Logger registery mutex implementations
+ - Example structure
+ - Example main call
+
+### Removed
+ - ExternalProjectAdd module
+ - Direct GoogleTests Depenedency throught ExternalProjectAdd module
+ - Direct Nlohman JSON Depenedency throught ExternalProjectAdd module
+ - Direct SPD Log Depenedency throught ExternalProjectAdd module
+
+## [0.1.47] - 2019-12-05 
+### Added
+ - RAII Example
+ - Templated registration Example
+
+## [Initial Commit] - 2020.02.06 
+### Added 
+ - Moved the Device builder part from the Information Model Manager
+ - Changelog
+ - Authos
+ - License placeholder
+ - Readme
+ - conan package support
+ - Device Test Suite
+ - Indexed search within DeviceImplementation 
+
+### Changed
+ - DeviceElementGroup getSubelement method
+ - DeviceBuilder
+ - Cmake target name to Device_Builder
+
+### Removed 
+ - Old test cases
+ - DeviceElementGroup findSubelement method

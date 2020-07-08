@@ -7,46 +7,33 @@ list(APPEND PUBLIC_INCLUDES_DIRS
 
 file(GLOB sources_list "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
 
-INCLUDE_DIRS_AND_FILES("${PUBLIC_INCLUDES_DIRS}" PUBLIC_INCLUDES)
+INCLUDE_DIRS_AND_FILES("${CMAKE_CURRENT_LIST_DIR}/Examples" examples_list)
 
 add_executable(${THIS})
 
 target_sources(${THIS} PRIVATE 
                        ${sources_list}
+                       ${examples_list}
 )
 
 target_link_libraries(${THIS} PRIVATE 
                               Logger
 )
 
-if(UNIX)
-    target_link_libraries(${THIS} PRIVATE 
-                                  gcov
-    )
+if(ENABLE_ASYNC_LOGGING)
+    add_compile_definitions(ASYNC_LOGGING)
 endif()
 
-if(CLANG_TIDY_EXE)               
-    set_target_properties(
-        ${THIS} PROPERTIES
-        CMAKE_CXX_CLANG_TIDY "${CMAKE_CXX_CLANG_TIDY}"
-    )
-    target_clangformat_setup(${THIS})
-endif() 
+if(NOT SET_CONFIG_FILEPATH STREQUAL "")
+        add_compile_definitions(CONFIG_PATH="${SET_CONFIG_FILEPATH}")
+endif()
 
 PRINT_TARGET_PROPERTIES(${THIS})
 
 add_custom_command(TARGET ${THIS} POST_BUILD 
-                    COMMAND ${CMAKE_COMMAND} -E make_directory 
-                        ${CMAKE_BINARY_DIR}/bin
-                    COMMAND ${CMAKE_COMMAND} -E copy 
-                        $<TARGET_FILE:${THIS}> 
-                        "${CMAKE_BINARY_DIR}/bin"
-                    COMMENT "Copying shared library files from ${CMAKE_CURRENT_BINARY_DIR} directory to ${CMAKE_BINARY_DIR}/bin directory."
+                    COMMAND ${CMAKE_COMMAND} -E copy
+                        "${PROJECT_SOURCE_DIR}/exampleConfig.json"
+                        $<TARGET_FILE_DIR:${THIS}> 
+                    COMMENT "Copying Logger Configuration."
                         VERBATIM
-)
-
-install(
-    TARGETS ${THIS}
-    EXPORT ${PROJECT_NAME}Targets
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )

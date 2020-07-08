@@ -24,13 +24,13 @@
 
 namespace HaSLL {
 
-  /**
+/**
  * @brief Logging wrapper
  *
  */
-  class Logger {
-   public:
-    /**
+class Logger {
+public:
+  /**
    * @brief Construct a new Logger object
    * @attention This ctor should only be called by @ref
    * LoggerRepository
@@ -38,16 +38,17 @@ namespace HaSLL {
    * @param sinks
    * @param logger_name
    */
-    Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
-        const std::string& logger_name);
-    /**
+  Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
+         const std::string &logger_name);
+
+  /**
    * @brief Configures the logging level for this instance
    *
    * @param level
    */
-    void configure(SeverityLevel level = SeverityLevel::DEBUG);
+  void configure(SeverityLevel level = SeverityLevel::DEBUG);
 
-    /**
+  /**
    * @brief Logs a message to SeverityLevel.
    * Example use:
    * @code
@@ -56,9 +57,9 @@ namespace HaSLL {
    * @param level
    * @param message
    */
-    void log(SeverityLevel level, spdlog::string_view_t message);
+  void log(SeverityLevel level, spdlog::string_view_t message);
 
-    /**
+  /**
    * @brief Logs a message to SeverityLevel with variadic arguments.
    * Example use:
    * @code
@@ -79,23 +80,43 @@ namespace HaSLL {
    * @param message
    * @param args
    */
-    template<typename... Args>
-    void log(SeverityLevel level,
-        spdlog::string_view_t message,
-        const Args&... args) {
-      logger_->log(getSPDLogLevel(level), message, args...);
-    }
-    /**
-     * @brief Returns the name of this logger
-     * 
-     * @return std::string 
-     */
-    std::string getName();
+  template <typename... Args>
+  void log(SeverityLevel level, spdlog::string_view_t message,
+           const Args &... args) {
+    logger_->log(getSPDLogLevel(level), message, args...);
+  }
+  /**
+   * @brief Returns the name of this logger
+   *
+   * @return std::string
+   */
+  std::string getName();
 
-   private:
-    std::shared_ptr<spdlog::logger> logger_;
-    std::string name_;
-  };
-}   // namespace HaSLL
+  /**
+   * @brief Immediatlly prints out all of the messages to a given sink, in async
+   * mode this will post a message requsting a flush
+   *
+   */
+  void flushMessages();
+
+  /**
+   * @brief Adds a new sink to this logger
+   *
+   * @param sink
+   */
+  void addSink(std::shared_ptr<spdlog::sinks::sink> sink);
+
+  /**
+   * @brief Removes a sink from this logger
+   *
+   * @param sink
+   */
+  void removeSink(std::shared_ptr<spdlog::sinks::sink> sink);
+
+private:
+  std::shared_ptr<spdlog::logger> logger_;
+  std::string name_;
+};
+} // namespace HaSLL
 /** @} */
-#endif   //__LOGGER_HPP
+#endif //__LOGGER_HPP
