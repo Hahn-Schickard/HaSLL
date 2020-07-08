@@ -80,8 +80,6 @@ generate_autodoc:
     paths:
       - docs/code_documentation/
     expire_in: 30 days
-  only:
-    - /Release.*/
   allow_failure: true
 
 .package:
