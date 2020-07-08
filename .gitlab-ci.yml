@@ -42,9 +42,6 @@ analyze_memory_usage:
   tags:
     - conan
   script:
-    - pwd
-    - ls --all
-    - ls utility
     - python3 utility/runValgrind.py ${VALGRIND_TARGET} ${VALGRIND_TARGET_ARGS}
   artifacts:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_Debug_Valgrind_Results"
@@ -61,9 +58,6 @@ check_code_coverage:
   tags:
     - conan
   script:
-    - pwd
-    - ls --all
-    - ls utility
     - utility/.check_code_coverage.sh
   artifacts:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
