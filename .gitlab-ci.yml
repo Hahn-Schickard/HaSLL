@@ -1,13 +1,14 @@
 include: "ci-variables.yml"
 
 stages:
-  - build
-  - test
-  - analyze
-  - package
+  - building
+  - testing
+  - analyzing
+  - documenting
+  - packaging
 
 build:
-  stage: build
+  stage: building
   tags:
     - conan
   before_script:
@@ -20,7 +21,7 @@ build:
     - cmake --build . --target all --config Debug --
 
 test:
-  stage: test
+  stage: testing
   tags:
     - conan
   variables:
@@ -31,7 +32,7 @@ test:
     - ctest --verbose
 
 analyze_memory_usage:
-  stage: analyze
+  stage: analyzing
   tags:
     - conan
   variables:
@@ -51,7 +52,7 @@ analyze_memory_usage:
   allow_failure: true
 
 check_code_coverage:
-  stage: analyze
+  stage: analyzing
   tags:
     - conan
   variables:
@@ -68,7 +69,7 @@ check_code_coverage:
   allow_failure: true
 
 generate_autodoc:
-  stage: analyze
+  stage: documenting
   tags:
     - conan
   variables:
@@ -83,7 +84,7 @@ generate_autodoc:
   allow_failure: true
 
 .package:
-  stage: package
+  stage: packaging
   tags:
     - conan
   variables:
