@@ -4,9 +4,9 @@
 # Project related configuration options
 #---------------------------------------------------------------------------
 DOXYFILE_ENCODING      = UTF-8
-PROJECT_NAME           = "HaSSL"
+PROJECT_NAME           = "Information Model Builder"
 PROJECT_NUMBER         =
-PROJECT_BRIEF          = "Hahn-Schickard Logging library for Cpp, a logging frontend for spd-log C++ library with filesystem managment capabilites."
+PROJECT_BRIEF          = "This module provides the Information Model Building API as well as implemntations of the classes defined within the Information Model."
 PROJECT_LOGO           = 
 OUTPUT_DIRECTORY       = docs/code_documentation
 CREATE_SUBDIRS         = YES
@@ -202,7 +202,7 @@ GENERATE_HTML          = YES
 HTML_OUTPUT            = html/
 HTML_FILE_EXTENSION    = .html
 HTML_HEADER            = docs/code_documentation/header.html
-HTML_FOOTER            = docs/code_documentation/footer.html
+HTML_FOOTER            =
 HTML_STYLESHEET        = 
 HTML_EXTRA_STYLESHEET  = docs/code_documentation/stylesheet.css
 HTML_EXTRA_FILES       = docs/code_documentation/vendor-logo.png
