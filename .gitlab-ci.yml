@@ -83,6 +83,8 @@ generate_autodoc:
   tags:
     - conan
   before_script:
+    - pip3 install --upgrade conan
+    - conan remote add upload_repo ${CONAN_REMOTE}
     - PROJECT_NAME=$(python3 ./utility/getProjectName.py)
   allow_failure: true
 
