@@ -6,6 +6,10 @@
 #include <gtest/gtest.h>
 #include <iostream>
 
+#ifdef ASYNC_LOGGING
+#include <thread>
+#endif
+
 using namespace std;
 using namespace HaSLL;
 
@@ -15,6 +19,7 @@ struct MockSink {
 };
 
 TEST(LoggerRepositoryTests, canRegisterLogger) {
+  LoggerRepository::getInstance("passing1.json");
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
@@ -29,7 +34,11 @@ TEST(LoggerRepositoryTests, canLogSimplePattern) {
   logger->flushMessages();
   ifstream logfile("log/logfile.log");
   EXPECT_TRUE(logfile.good());
-
+#ifdef ASYNC_LOGGING
+  // sleep for atleast twice the standard fulsh period to make sure msg is
+  // flushed
+  this_thread::sleep_for(2s);
+#endif
   string logged_msg;
   getline(logfile, logged_msg);
   logfile.close();
@@ -89,6 +98,12 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   EXPECT_CALL(mock_sink, sinkOutput(::testing::_)).Times(1);
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger");
   logger->log(SeverityLevel::CRITICAL, "Scary log info");
+#ifdef ASYNC_LOGGING
+  logger->flushMessages();
+  // sleep for atleast twice the standard fulsh period to make sure msg is
+  // flushed
+  this_thread::sleep_for(2s);
+#endif
   LoggerRepository::deregisterSink(custom_sink);
   logger->log(SeverityLevel::CRITICAL, "More scary log info");
 }
