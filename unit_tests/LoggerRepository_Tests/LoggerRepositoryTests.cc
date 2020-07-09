@@ -19,7 +19,7 @@ struct MockSink {
 };
 
 TEST(LoggerRepositoryTests, canRegisterLogger) {
-  LoggerRepository::getInstance("passing1.json");
+  LoggerRepository::getInstance("testConfig.json");
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
