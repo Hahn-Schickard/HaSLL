@@ -9,7 +9,14 @@
 using namespace std;
 using namespace HaSLL;
 
-struct MockSink {
+struct BoilerplateSinkInterface {
+  virtual void sinkOutput(string msg) = 0;
+  virtual void flushStream() = 0;
+
+  virtual ~BoilerplateSinkInterface() = default;
+};
+
+struct MockSink : BoilerplateSinkInterface {
   MOCK_METHOD1(sinkOutput, void(string msg));
   MOCK_METHOD0(flushStream, void());
 };
