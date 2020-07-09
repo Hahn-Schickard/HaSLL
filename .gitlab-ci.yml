@@ -30,8 +30,11 @@ run_tests:
     - conan
   before_script:
     - cd build
+    - ls --all
+    - ls unit_tests
   script:
     - ctest --verbose
+    - ls unit_tests/log
   artifacts:
     paths:
       - build/
