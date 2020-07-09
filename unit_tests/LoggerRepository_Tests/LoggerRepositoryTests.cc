@@ -15,20 +15,34 @@ struct MockSink {
 };
 
 TEST(LoggerRepositoryTests, canRegisterLogger) {
-  auto logger = LoggerRepository::getInstance().registerLoger("Test Logger");
+  auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
-  EXPECT_EQ(logger->getName(), "Test Logger");
+  EXPECT_EQ(logger->getName(), "Test Logger 1");
+}
+
+TEST(LoggerRepositoryTests, canLogSimplePattern) {
+  LoggerRepository::getInstance().configurePattern("%v");
+  auto logger =
+      LoggerRepository::getInstance().registerLoger("Logger That Can Log");
+  logger->log(SeverityLevel::CRITICAL, "Hello world!");
+  logger->flushMessages();
+  ifstream logfile("log/logfile.log");
+  string logged_msg;
+  getline(logfile, logged_msg);
+  logfile.close();
+
+  EXPECT_EQ(logged_msg, "Hello world!");
 }
 
 TEST(LoggerRepositoryTests, canDeregisterLogger) {
-  auto logger = LoggerRepository::getInstance().registerLoger("Test Logger");
+  auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 2");
 
   EXPECT_NE(logger, nullptr);
-  EXPECT_EQ(logger->getName(), "Test Logger");
+  EXPECT_EQ(logger->getName(), "Test Logger 2");
 
   LoggerRepository::getInstance().deregisterLoger(logger->getName());
-  logger = LoggerRepository::getInstance().getLogger("Test Logger");
+  logger = LoggerRepository::getInstance().getLogger("Test Logger 2");
   EXPECT_EQ(logger, nullptr);
 }
 
@@ -83,18 +97,4 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   logger->log(SeverityLevel::CRITICAL, "Scary log info");
   LoggerRepository::deregisterSink(custom_sink);
   logger->log(SeverityLevel::CRITICAL, "More scary log info");
-}
-
-TEST(LoggerRepositoryTests, canLogSimplePattern) {
-  LoggerRepository::getInstance().configurePattern("%v");
-  auto logger =
-      LoggerRepository::getInstance().registerLoger("Logger That Can Log");
-  logger->log(SeverityLevel::CRITICAL, "Hello world!");
-  logger->flushMessages();
-  ifstream logfile("log/logfile.log");
-  string logged_msg;
-  getline(logfile, logged_msg);
-  logfile.close();
-
-  EXPECT_EQ(logged_msg, "Hello world!");
 }
