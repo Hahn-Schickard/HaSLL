@@ -91,14 +91,6 @@ generate_autodoc:
     - PROJECT_NAME=$(python3 ./utility/getProjectName.py)
   allow_failure: true
 
-package:development:
-  extends: .package
-  script:
-    - conan create ./conan/ ${CI_PIPELINE_IID}@hahn-schickard/development
-    - conan upload ${PROJECT_NAME}/${CI_PIPELINE_IID}@hahn-schickard/development -r upload_repo
-  except:
-    - /Release_v*/
-
 package:stable:
   extends: .package
   script:
