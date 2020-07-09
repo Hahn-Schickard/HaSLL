@@ -27,7 +27,7 @@ namespace HaSLL {
  * ERROR and CRITICAL will be.
  *
  */
-typedef enum SeverityLevelEnum {
+enum class SeverityLevel {
   TRACE,    /*!< Severity level 0 */
   DEBUG,    /*!< Severity level 1 */
   INFO,     /*!< Severity level 2 */
@@ -35,7 +35,7 @@ typedef enum SeverityLevelEnum {
   ERROR,    /*!< Severity level 4 */
   CRITICAL, /*!< Severity level 5 */
   OFF       /*!< Disables logging */
-} SeverityLevel;
+};
 
 /**
  * @brief converts the generic SeverityLevel into spdlog specific enum value

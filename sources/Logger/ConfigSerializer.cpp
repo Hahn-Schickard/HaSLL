@@ -13,18 +13,19 @@ using json = nlohmann::json;
 
 namespace nlohmann {
 
-NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevelEnum, {{TRACE, "trace"},
-                                                 {DEBUG, "debug"},
-                                                 {INFO, "info"},
-                                                 {WARNNING, "warnning"},
-                                                 {ERROR, "error"},
-                                                 {CRITICAL, "critical"}})
+NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
+                             {{SeverityLevel::TRACE, "trace"},
+                              {SeverityLevel::DEBUG, "debug"},
+                              {SeverityLevel::INFO, "info"},
+                              {SeverityLevel::WARNNING, "warnning"},
+                              {SeverityLevel::ERROR, "error"},
+                              {SeverityLevel::CRITICAL, "critical"}})
 
 void from_json(const json &j, LoggerConfig &config) {
   string logfile_path = j.at("logfile_path").get<string>();
   string logfile_name = j.at("logfile_name").get<string>();
   string logging_pattern = j.at("message_pattern").get<string>();
-  SeverityLevel logging_level = j.at("logging_level").get<SeverityLevelEnum>();
+  SeverityLevel logging_level = j.at("logging_level").get<SeverityLevel>();
   bool log_to_std = j.at("log_to_standard_output").get<bool>();
   size_t queue_size = j.at("item_queue_size").get<size_t>();
   size_t thread_count = j.at("thread_count").get<size_t>();
