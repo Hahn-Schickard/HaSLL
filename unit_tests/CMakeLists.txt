@@ -30,6 +30,10 @@ set_target_properties(${THIS} PROPERTIES
                               CXX_STANDARD 17
 )
 
+if(ENABLE_ASYNC_LOGGING)
+    add_compile_definitions(ASYNC_LOGGING)
+endif()
+
 add_custom_command(TARGET ${THIS} PRE_BUILD
                    COMMAND ${CMAKE_COMMAND} -E copy_directory
                    ${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/configs/
