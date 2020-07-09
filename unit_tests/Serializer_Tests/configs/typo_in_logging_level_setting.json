@@ -1,0 +1,12 @@
+{
+    "log_to_standard_output": true,
+    "logfile_name": "passing1.log",
+    "logfile_path": "./passing",
+    "logging_level": "ERROR",
+    "item_queue_size": 8192,
+    "thread_count": 2,
+    "maximum_file_count": 30,
+    "maximum_file_size_MB": 200,
+    "flush_period": 1,
+    "message_pattern": "%v"
+}

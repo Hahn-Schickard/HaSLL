@@ -2,18 +2,19 @@ cmake_minimum_required(VERSION 3.6)
 
 set(THIS Unit_Tests_Runner)
 
-file(GLOB Device_Test_Suite "${CMAKE_CURRENT_LIST_DIR}/*")
+file(GLOB Serializer_Tests "${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/*")
 
 find_package(GTest REQUIRED)
 
 add_executable(${THIS})
 target_sources(${THIS} PRIVATE 
                        "testRunner.cpp"
-                       ${Device_Test_Suite}
+                       ${Serializer_Tests}
 )
 
 target_link_libraries(${THIS} PUBLIC
                               GTest::GTest
+                              Logger
 )
 
 add_test(
@@ -23,4 +24,10 @@ add_test(
 
 set_target_properties(${THIS} PROPERTIES
                               CXX_STANDARD 17
+)
+
+add_custom_command(TARGET ${THIS} PRE_BUILD
+                   COMMAND ${CMAKE_COMMAND} -E copy_directory
+                   ${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/configs/
+                   $<TARGET_FILE_DIR:${THIS}>
 )
