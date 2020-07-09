@@ -28,10 +28,11 @@ TEST(LoggerRepositoryTests, canLogSimplePattern) {
   logger->log(SeverityLevel::CRITICAL, "Hello world!");
   logger->flushMessages();
   ifstream logfile("log/logfile.log");
+  EXPECT_TRUE(logfile.good());
+
   string logged_msg;
   getline(logfile, logged_msg);
   logfile.close();
-
   EXPECT_EQ(logged_msg, "Hello world!");
 }
 
