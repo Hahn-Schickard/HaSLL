@@ -29,7 +29,7 @@ void from_json(const json &j, LoggerConfig &config) {
   bool log_to_std = j.at("log_to_standard_output").get<bool>();
   size_t queue_size = j.at("item_queue_size").get<size_t>();
   size_t thread_count = j.at("thread_count").get<size_t>();
-  size_t file_count = j.at("thread_count").get<size_t>();
+  size_t file_count = j.at("maximum_file_count").get<size_t>();
   size_t file_size = j.at("maximum_file_size_MB").get<size_t>();
   int64_t flush_period = j.at("flush_period").get<int64_t>();
   config = LoggerConfig(logfile_path, logfile_name, logging_pattern,
