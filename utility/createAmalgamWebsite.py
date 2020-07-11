@@ -7,19 +7,6 @@ import fileinput
 import re
 
 
-def return_last_occurence_in_file(file_name, string_to_search):
-    print("Searcing for", string_to_search, "in", file_name)
-    result = str()
-    if os.path.isfile(file_name):
-        print("File", file_name, "exists!")
-        with open(file_name, 'r') as file:
-            for line in file:
-                if string_to_search in line:
-                    print("Found", string_to_search)
-                    result = line.strip()
-    return result
-
-
 parser = argparse.ArgumentParser()
 parser.add_argument("name", help="project name",
                     type=str)
@@ -55,8 +42,12 @@ with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True
 with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True) as file:
     for line in file:
         print(line.replace("PROJECT_NAME", project_name), end='')
-coverage_percent = return_last_occurence_in_file(
-    os.path.join(workspace_loc, 'code_coverage', 'index.html'), "headerCovTableEntry")
+fp = open(
+    os.path.join(workspace_loc, 'code_coverage', 'index.html'))
+for i, line in enumerate(fp):
+    if i == 45:
+        coverage_percent = line
+fp.close()
 print(coverage_percent)
 coverage_percent = re.sub('<.*?>', '', coverage_percent)
 print(coverage_percent)
