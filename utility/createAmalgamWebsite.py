@@ -8,11 +8,14 @@ import re
 
 
 def return_first_occurence_in_file(file_name, string_to_search):
-    list_of_results = []
-    with open(file_name, 'r') as file:
-        for line in file:
-            if string_to_search in line:
-                return line.strip()
+    print("Searcing for", string_to_search, "in", file_name)
+    if os.path.isfile(file_name):
+        print("File", file_name, "exists!")
+        with open(file_name, 'r') as file:
+            for line in file:
+                if string_to_search in line:
+                    print("Found", string_to_search)
+                    return line.strip()
 
 
 parser = argparse.ArgumentParser()
