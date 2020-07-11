@@ -52,8 +52,11 @@ with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True
         print(line.replace("PROJECT_NAME", project_name), end='')
 coverage_percent = return_first_occurence_in_file(
     os.path.join(workspace_loc, 'code_coverage', 'index.html'), "headerCovTableEntryLo")
+print(coverage_percent)
 coverage_percent = re.sub('<.*?>', '', coverage_percent)
+print(coverage_percent)
 coverage_percent = re.sub('([.]+[\s\S]*)', '', coverage_percent)
+print(coverage_percent)
 with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True) as file:
     for line in file:
         print(line.replace("PERCENT", coverage_percent), end='')
