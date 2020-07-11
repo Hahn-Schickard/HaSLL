@@ -45,8 +45,8 @@ with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True
 fp = open(
     os.path.join(workspace_loc, 'code_coverage', 'index.html'))
 for i, line in enumerate(fp):
-    if i == 45:
-        coverage_percent = line
+    if i == 44:
+        coverage_percent = line.strip()
 fp.close()
 print(coverage_percent)
 coverage_percent = re.sub('<.*?>', '', coverage_percent)
