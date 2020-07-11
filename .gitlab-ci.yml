@@ -99,3 +99,12 @@ package:stable:
     - conan upload ${PROJECT_NAME}/${VERSION}@hahn-schickard/stable -r upload_repo
   only:
     - /Release_v*/
+
+pages:
+  script:
+    - python3 utility/createAmalgamWebsite.py ${CI_PROJECT_NAME} ${CI_PROJECT_URL}
+  artifacts:
+    paths:
+      - public
+  except:
+    - /Release_v*/
