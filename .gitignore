@@ -1,4 +1,5 @@
 build
+public
 log
 .vscode/
 valgrind_results/
