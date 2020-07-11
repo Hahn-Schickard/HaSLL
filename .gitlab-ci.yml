@@ -6,6 +6,7 @@ stages:
   - analyze
   - document
   - package
+  - deploy
 
 build:
   stage: build
@@ -101,6 +102,9 @@ package:stable:
     - /Release_v*/
 
 pages:
+  stage: deploy
+  tags:
+    - conan
   script:
     - python3 utility/createAmalgamWebsite.py ${CI_PROJECT_NAME} ${CI_PROJECT_URL}
   artifacts:
