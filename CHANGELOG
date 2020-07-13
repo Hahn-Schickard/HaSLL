@@ -1,16 +1,18 @@
-## [0.2.0] - Unreleased
+## [0.2.0] - 2020.07.13
 ### Added
  - Conan package handling
  - Custum sink interface
  - Thread count to json config
  - Max message queue size to json config
  - AUTHORS
- - LICENSE placeholder 
+ - LICENSE 
+ - NOTICE
  - conanfile.txt
  - conan_install cmake module
  - Preprocesor definitions to all of the cmake targets 
  - Sink registration to loggers
  - Flushing period setting
+ - Test coverage
 
 ### Changed
  - CMakeLists.txt to fit with conan package handling
@@ -23,13 +25,20 @@
  - Logger registery mutex implementations
  - Example structure
  - Example main call
-
+ - Reworked uility scripts into python 
+ - Updated amalgam website
+ - Updated doxygen documentation theme
+ - CONTRIBUTING.md
+ - .gitignore with __pycache and public dir
+ - .gitlab-ci.yml with new utilities
+  
 ### Removed
  - ExternalProjectAdd module
  - Direct GoogleTests Depenedency throught ExternalProjectAdd module
  - Direct Nlohman JSON Depenedency throught ExternalProjectAdd module
  - Direct SPD Log Depenedency throught ExternalProjectAdd module
-
+ - Bash scripts in utility dir
+ 
 ## [0.1.47] - 2019-12-05 
 ### Added
  - RAII Example
