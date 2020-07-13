@@ -5,19 +5,19 @@ import markdown
 import argparse
 import fileinput
 import re
-
+import getProjectName
+import getVersionFromTag
 
 parser = argparse.ArgumentParser()
-parser.add_argument("name", help="project name",
-                    type=str)
 parser.add_argument("homepage", help="project homepage",
                     type=str)
 
 homepage = parser.parse_args().homepage
-project_name = parser.parse_args().name
 
 root_dir_loc = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '..'))
+project_name = getProjectName.getProjectName(root_dir_loc)
+project_version = getVersionFromTag.getVersionFromTag()
 workspace_name = "public"
 workspace_loc = os.path.join(root_dir_loc, workspace_name)
 if os.path.exists(workspace_name):
@@ -42,17 +42,17 @@ with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True
 with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True) as file:
     for line in file:
         print(line.replace("PROJECT_NAME", project_name), end='')
+with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True) as file:
+    for line in file:
+        print(line.replace("PROJECT_VERSION", project_version), end='')
 fp = open(
     os.path.join(workspace_loc, 'code_coverage', 'index.html'))
 for i, line in enumerate(fp):
     if i == 44:
         coverage_percent = line.strip()
 fp.close()
-print(coverage_percent)
 coverage_percent = re.sub('<.*?>', '', coverage_percent)
-print(coverage_percent)
-coverage_percent = re.sub('([.]+[\s\S]*)', '', coverage_percent)
-print(coverage_percent)
+coverage_percent = re.sub(r'([.]+[\s\S]*)', '', coverage_percent)
 with fileinput.FileInput(os.path.join(workspace_loc, 'index.html'), inplace=True) as file:
     for line in file:
         print(line.replace("PERCENT", coverage_percent), end='')
