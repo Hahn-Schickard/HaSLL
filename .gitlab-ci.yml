@@ -103,12 +103,15 @@ package:stable:
 
 pages:
   stage: deploy
+  needs: ["build", "run_tests", "check_code_coverage", "generate_autodoc"]
   tags:
     - conan
+  before_script:
+    - git --version
   script:
     - python3 utility/createAmalgamWebsite.py ${CI_PROJECT_URL}
   artifacts:
     paths:
       - public
-  only:
+  except:
     - /Release_v*/
