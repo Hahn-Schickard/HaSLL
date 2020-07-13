@@ -17,7 +17,7 @@ homepage = parser.parse_args().homepage
 root_dir_loc = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '..'))
 project_name = getProjectName.getProjectName(root_dir_loc)
-project_version = getVersionFromTag.getVersionFromTag()
+project_version = getVersionFromTag.getVersionFromTag(True)
 workspace_name = "public"
 workspace_loc = os.path.join(root_dir_loc, workspace_name)
 if os.path.exists(workspace_name):
