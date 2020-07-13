@@ -110,5 +110,5 @@ pages:
   artifacts:
     paths:
       - public
-  except:
+  only:
     - /Release_v*/
