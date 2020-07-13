@@ -46,7 +46,6 @@ class PackageConan(ConanFile):
         cmake = self._configure_cmake()
         cmake.build()
         cmake.test()
-        self.run(os.sep.join(["unit_tests", "Unit_Tests_Runner --verbose"]))
 
     def package(self):
         cmake = self._configure_cmake()
