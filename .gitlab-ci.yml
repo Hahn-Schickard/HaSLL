@@ -84,6 +84,8 @@ generate_autodoc:
 
 .package:
   stage: package
+  variables:
+    GIT_STRATEGY: clone
   tags:
     - conan
   before_script:
@@ -103,6 +105,7 @@ package:stable:
 
 pages:
   stage: deploy
+  needs: ["build", "run_tests", "check_code_coverage", "generate_autodoc"]
   tags:
     - conan
   script:
