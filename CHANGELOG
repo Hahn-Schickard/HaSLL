@@ -1,3 +1,16 @@
+## [0.2.1] - 2020.07.15
+### Added
+ - License type to conan package tags
+ - Test case for LoggerRepository with a custom config file 
+ 
+### Changed
+ - Notice file to include gtest, gmock, json dependencies 
+ - Test caller in conanfile.py 
+ - string filepaths to c++17 filepaths in unit tests 
+
+### Removed
+ - Unused amalgam website image 
+
 ## [0.2.0] - 2020.07.13
 ### Added
  - Conan package handling
