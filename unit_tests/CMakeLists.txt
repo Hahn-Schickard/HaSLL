@@ -19,6 +19,7 @@ target_link_libraries(${THIS} PUBLIC
                               GTest::GTest
                               GMock::GMock
                               Logger
+                              stdc++fs
 )
 
 add_test(
