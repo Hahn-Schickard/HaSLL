@@ -1,6 +1,7 @@
 #include "LoggerRepository.hpp"
 #include "SinkInterface.hpp"
 
+#include <filesystem>
 #include <fstream>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
@@ -18,27 +19,37 @@ struct MockSink {
   MOCK_METHOD0(flushStream, void());
 };
 
+TEST(LoggerRepositoryTests, canBuildInstanceFromConfig) {
+  string test_config =
+      filesystem::current_path().append("testConfig.json").string();
+  LoggerRepository::getInstance(test_config);
+
+  EXPECT_TRUE(filesystem::exists(filesystem::current_path().append("testing")));
+  EXPECT_TRUE(filesystem::exists(
+      filesystem::current_path().append("testing/test.log")));
+}
 TEST(LoggerRepositoryTests, canRegisterLogger) {
-  LoggerRepository::getInstance("testConfig.json");
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
   EXPECT_EQ(logger->getName(), "Test Logger 1");
 }
 
-TEST(LoggerRepositoryTests, canLogSimplePattern) {
+TEST(LoggerRepositoryTests, canChangePattern) {
   LoggerRepository::getInstance().configurePattern("%v");
   auto logger =
       LoggerRepository::getInstance().registerLoger("Logger That Can Log");
   logger->log(SeverityLevel::CRITICAL, "Hello world!");
   logger->flushMessages();
-  ifstream logfile("log/logfile.log");
-  EXPECT_TRUE(logfile.good());
 #ifdef ASYNC_LOGGING
   // sleep for atleast twice the standard fulsh period to make sure msg is
   // flushed
   this_thread::sleep_for(2s);
 #endif
+  EXPECT_TRUE(filesystem::exists(
+      filesystem::current_path().append("testing/test.log")));
+  ifstream logfile(
+      filesystem::current_path().append("testing/test.log").string());
   string logged_msg;
   getline(logfile, logged_msg);
   logfile.close();
@@ -96,6 +107,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   LoggerRepository::registerSink(custom_sink);
 
   EXPECT_CALL(mock_sink, sinkOutput(::testing::_)).Times(1);
+  EXPECT_CALL(mock_sink, flushStream()).Times(::testing::AtLeast(1));
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger");
   logger->log(SeverityLevel::CRITICAL, "Scary log info");
 #ifdef ASYNC_LOGGING
