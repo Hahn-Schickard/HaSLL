@@ -5,7 +5,7 @@ import os
 
 
 class PackageConan(ConanFile):
-    license = "LICENSE"
+    license = "Apache License 2.0"
     url = "https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/"
     description = "A Logging library based on SPD Log."
     topics = ("conan", "spdlog", "logging")
@@ -45,7 +45,7 @@ class PackageConan(ConanFile):
     def build(self):
         cmake = self._configure_cmake()
         cmake.build()
-        cmake.test()
+        cmake.test(output_on_failure=True)
 
     def package(self):
         cmake = self._configure_cmake()
