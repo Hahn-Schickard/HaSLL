@@ -6,20 +6,8 @@
 using namespace std;
 using namespace HaSLL;
 
-TEST(ConfigParserTests, fallsBackToDefaultsOnFail) {
-  LoggerConfig config = deserializeConfig("nonExistant.json");
-
-  EXPECT_EQ(config.getLogfilePath(), "./log");
-  EXPECT_EQ(config.getLogfileName(), "logfile.log");
-  EXPECT_EQ(config.getLoggingPattern(),
-            "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$");
-  EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::DEBUG);
-  EXPECT_EQ(config.logToSTD(), false);
-  EXPECT_EQ(config.getQueueSize(), 1192);
-  EXPECT_EQ(config.getThreadCount(), 1);
-  EXPECT_EQ(config.getFileCount(), 25);
-  EXPECT_EQ(config.getFileSize(), 104857600);
-  EXPECT_EQ(config.getFlushPeriod(), -1);
+TEST(ConfigParserTests, throwsAnExceptionOnNonExostantConfig) {
+  EXPECT_THROW(deserializeConfig("nonExistant.json"), system_error);
 }
 
 TEST(ConfigParserTests, throwsAnExceptionOnBadSetting) {
@@ -69,7 +57,7 @@ TEST(ConfigParserTests, fallsBackToTraceLevelOnTypo) {
   string test_config = filesystem::current_path()
                            .append("typo_in_logging_level_setting.json")
                            .string();
-  LoggerConfig config = deserializeConfig(test_config);
+  auto config = deserializeConfig(test_config);
 
   EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::TRACE);
 }
@@ -77,7 +65,7 @@ TEST(ConfigParserTests, fallsBackToTraceLevelOnTypo) {
 TEST(ConfigParserTests, canDeserializeConfig) {
   string test_config =
       filesystem::current_path().append("passing1.json").string();
-  LoggerConfig config = deserializeConfig(test_config);
+  auto config = deserializeConfig(test_config);
 
   EXPECT_EQ(config.getLogfilePath(), "./passing");
   EXPECT_EQ(config.getLogfileName(), "passing1.log");

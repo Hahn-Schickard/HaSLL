@@ -10,9 +10,9 @@
 #ifndef __LOGGER_REPOSITORY_HPP
 #define __LOGGER_REPOSITORY_HPP
 
-#include "ConfigSerializer.hpp"
+#include "Configuration.hpp"
 #include "Logger.hpp"
-#include "Utility.hpp"
+#include "SeverityLevel.hpp"
 
 #ifdef ASYNC_LOGGING
 #include "spdlog/async.h"
@@ -112,21 +112,30 @@ namespace HaSLL {
 class LoggerRepository {
 public:
   /**
-   * @brief Get the Instance of C++11 compliant singleton object. This calls the
-   * ctor for the LoggerRepository and will try to create a logfile, specified
-   * by @ref LOGFILE_NAME, which will be fou in a director,y specified by
-   * @ref LOG_DIR_PATH.
+   * @brief Returns a C++11 compliant singleton instance of the logger
+   * repository
    *
-   * @ref LoggerRepository()
-   * @ref LoggerRepository(const std::string&,size_t,size_t);
-   *
-   * @attention If for some reasone the logfile creation fails, the default ctor
-   * will be called and a message will be logged to standard error stream.
+   * If it it the first time any of getInstance() family methods are called, it
+   * will create a new logger repository based on the configuration file,
+   * defined by @ref CONFIG_PATH
    *
    * @return LoggerRepository&
    */
-  static LoggerRepository &
-  getInstance(const std::string &filepath = CONFIG_PATH);
+  static LoggerRepository &getInstance();
+  /**
+   * @brief Initialises the repository with a given configuration
+   *
+   * @param configuration
+   * @return LoggerRepository&
+   */
+  static void initialise(Configuration configuration);
+  /**
+   * @brief Tries to deserilize a file from a given filepath and initialize the
+   * repository with the configurtaion defined in it
+   *
+   * @return LoggerRepository&
+   */
+  static void initialise(const std::string &filepath);
   /**
    * @brief Creates and registers a logger within the repository
    *
@@ -225,9 +234,7 @@ public:
 
   ///@cond
   LoggerRepository(LoggerRepository const &) = delete;
-  LoggerRepository(LoggerRepository &&) = delete;
   LoggerRepository &operator=(LoggerRepository const &) = delete;
-  LoggerRepository &operator=(LoggerRepository &&) = delete;
   ///@endcond
 
   /**
@@ -239,22 +246,21 @@ public:
 
 private:
   /**
-   * @brief Constructs an instace of LoggerRepository object with a null sink.
-   * All logged messages will be descarded
+   * @brief If first timed called, initialises the logging repository on a given
+   * configuration, otherwise returns an already existign instance.
    *
+   * @param configuration
+   * @return LoggerRepository&
    */
-  LoggerRepository();
-
+  static LoggerRepository &
+  getInstanceImpl(const Configuration *configuration = nullptr);
   /**
-   * @brief Tries to construct an instance of LoggerRepository object with a
-   * rotating file sink, named by @ref LOGFILE_NAME, located at @ref
-   * LOG_DIR_PATH.
-   *
-   * @throws std::runtime_error on failled filesink creation.
+   * @brief Constructs an instace of LoggerRepository based on a given
+   * configuration
    *
    * @param config
    */
-  LoggerRepository(const LoggerConfig &config);
+  LoggerRepository(const Configuration *configuration);
 
   /**
    * @brief Non threaded call to change the global logging pattern

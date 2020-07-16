@@ -1,7 +1,7 @@
 {
     "log_to_standard_output": false,
     "logfile_name": "test.log",
-    "logfile_path": "./testing",
+    "logfile_path": "testing",
     "logging_level": "debug",
     "item_queue_size": 8192,
     "thread_count": 2,

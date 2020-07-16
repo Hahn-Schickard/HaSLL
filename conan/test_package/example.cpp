@@ -78,6 +78,9 @@ private:
 };
 
 int main() {
+  LoggerRepository::initialise(Configuration{
+      "./log", "logfile.log", "[%Y-%m-%d-%H:%M:%S:%F %z][%n]%^[%l]: %v%$",
+      SeverityLevel::DEBUG, false, 1192, 1, 25, 100, -1});
   auto logger = LoggerRepository::getInstance().registerLoger("Main");
 
   logger->log(SeverityLevel::WARNNING,

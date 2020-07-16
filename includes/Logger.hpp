@@ -10,7 +10,7 @@
 #ifndef __LOGGER_HPP
 #define __LOGGER_HPP
 
-#include "Utility.hpp"
+#include "SeverityLevel.hpp"
 #include "spdlog/common.h"
 #include "spdlog/spdlog.h"
 
