@@ -19,23 +19,39 @@ struct MockSink {
   MOCK_METHOD0(flushStream, void());
 };
 
-TEST(LoggerRepositoryTests, canBuildInstanceFromConfig) {
+class LoggerRepositoryTests_Fixture : public ::testing::Test {
+
+protected:
+  void SetUp() override {
+    string test_config =
+        filesystem::current_path().append("testConfig.json").string();
+    LoggerRepository::initialise(test_config);
+    LoggerRepository &repository = LoggerRepository::getInstance();
+  }
+};
+
+TEST(LoggerRepositoryTests, throwsInvalidArgumentOnBadAccess) {
+  EXPECT_THROW(LoggerRepository::getInstance(), invalid_argument);
+}
+
+TEST_F(LoggerRepositoryTests_Fixture, canBuildInstanceFromConfig) {
   string test_config =
       filesystem::current_path().append("testConfig.json").string();
-  LoggerRepository::getInstance(test_config);
+  LoggerRepository::initialise(test_config);
+  LoggerRepository::getInstance();
 
   EXPECT_TRUE(filesystem::exists(filesystem::current_path().append("testing")));
   EXPECT_TRUE(filesystem::exists(
       filesystem::current_path().append("testing/test.log")));
 }
-TEST(LoggerRepositoryTests, canRegisterLogger) {
+TEST_F(LoggerRepositoryTests_Fixture, canRegisterLogger) {
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
   EXPECT_EQ(logger->getName(), "Test Logger 1");
 }
 
-TEST(LoggerRepositoryTests, canChangePattern) {
+TEST_F(LoggerRepositoryTests_Fixture, canChangePattern) {
   LoggerRepository::getInstance().configurePattern("%v");
   auto logger =
       LoggerRepository::getInstance().registerLoger("Logger That Can Log");
@@ -56,7 +72,7 @@ TEST(LoggerRepositoryTests, canChangePattern) {
   EXPECT_EQ(logged_msg, "Hello world!");
 }
 
-TEST(LoggerRepositoryTests, canDeregisterLogger) {
+TEST_F(LoggerRepositoryTests_Fixture, canDeregisterLogger) {
   auto logger = LoggerRepository::getInstance().registerLoger("Test Logger 2");
 
   EXPECT_NE(logger, nullptr);
@@ -78,7 +94,7 @@ struct ClassWithLogging {
   }
 };
 
-TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
+TEST_F(LoggerRepositoryTests_Fixture, canRegisterAndDeregisterTypedLogger) {
   ClassWithLogging *loggable_class = new ClassWithLogging();
 
   EXPECT_NE(loggable_class->logger, nullptr);
@@ -89,7 +105,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   EXPECT_EQ(logger, nullptr);
 }
 
-TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
+TEST_F(LoggerRepositoryTests_Fixture, canRegisterAndDeregisterSink) {
   MockSink mock_sink;
   shared_ptr<spdlog::sinks::sink> custom_sink;
   string formatting_pattern = "[%H:%M:%S:%e] %v";

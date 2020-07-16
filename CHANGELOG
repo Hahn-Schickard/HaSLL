@@ -1,3 +1,21 @@
+## [0.2.2] - 2020.07.16
+### Added
+ - Configuration.hpp
+ - SeverityLevel.hpp
+ - initialise method for LoggerRepository
+ - exception throwing when failled to deserialise a configuration file
+ - move constructor and operator
+
+### Changed 
+ - split Utility.hpp into Configuration.hpp and SeverityLevel.hpp
+ - how initial LoggerRepository setup is done 
+ - how Singleton implementation is instantiated 
+ - LoggerRepositoryTests
+ - ConfigurationParserTests
+ 
+### Removed
+ - Utility.hpp
+
 ## [0.2.1] - 2020.07.15
 ### Added
  - License type to conan package tags

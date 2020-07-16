@@ -1,5 +1,6 @@
 #include "LoggerRepository.hpp"
 
+#include "ConfigSerializer.hpp"
 #include "spdlog/async.h"
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"
@@ -74,57 +75,58 @@ void createDirectoryTree(const string &full_path) {
   }
 }
 
-LoggerRepository::LoggerRepository(const LoggerConfig &config) {
-  try {
-    string directory_path = config.getLogfilePath();
-    createDirectoryTree(formatPath(directory_path.c_str()));
-    string filename = formatPath(directory_path.c_str()) + DIR_SPECIFIER +
-                      config.getLogfileName();
+LoggerRepository::LoggerRepository(const Configuration *config) {
+  if (config) {
+    try {
+      string directory_path = config->getLogfilePath();
+      createDirectoryTree(formatPath(directory_path.c_str()));
+      string filename = formatPath(directory_path.c_str()) + DIR_SPECIFIER +
+                        config->getLogfileName();
 
 #ifdef ASYNC_LOGGING
-    spdlog::init_thread_pool(config.getQueueSize(), config.getThreadCount());
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
-        filename, config.getFileSize(), config.getFileCount(), true));
-    if (config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
-    }
-    if (config.getFlushPeriod() != -1) {
-      spdlog::flush_every(chrono::seconds(config.getFlushPeriod()));
-    }
+      spdlog::init_thread_pool(config->getQueueSize(),
+                               config->getThreadCount());
+      sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
+          filename, config->getFileSize(), config->getFileCount(), true));
+      if (config->logToSTD()) {
+        sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
+      }
+      if (config->getFlushPeriod() != -1) {
+        spdlog::flush_every(chrono::seconds(config->getFlushPeriod()));
+      }
 #else
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
-        filename, config.getFileSize(), config.getFileCount(), true));
-    if (config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
-    }
+      sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
+          filename, config->getFileSize(), config->getFileCount(), true));
+      if (config->logToSTD()) {
+        sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
+      }
 #endif
-    configure(config.getLoggingLevel(), config.getLoggingPattern());
-  } catch (exception const &e) {
-    throw runtime_error(e.what());
+      configure(config->getLoggingLevel(), config->getLoggingPattern());
+    } catch (exception const &e) {
+      throw runtime_error(e.what());
+    }
+  } else {
+    throw invalid_argument("Repository Configuration is not set.");
   }
-}
-
-LoggerRepository::LoggerRepository() {
-  sinks_.push_back(make_shared<sinks::null_sink_st>());
 }
 
 LoggerRepository::~LoggerRepository() { shutdown(); }
 
-LoggerRepository &LoggerRepository::getInstance(const std::string &filepath) {
-  try {
-    LoggerConfig config = deserializeConfig(filepath);
-    static LoggerRepository instance(config);
-    return instance;
-  } catch (exception const &e) {
-    cerr << "Could not instantiate logger repository due to runtime exception: "
-         << endl
-         << e.what() << endl;
-    cerr << "Falling back to null logger!" << endl
-         << "WARNING! All logs will be lost!" << endl;
+LoggerRepository &LoggerRepository::getInstance() { return getInstanceImpl(); }
 
-    static LoggerRepository instance;
-    return instance;
-  }
+LoggerRepository &
+LoggerRepository::getInstanceImpl(const Configuration *configuration) {
+  static LoggerRepository instance{configuration};
+  return instance;
+}
+
+void LoggerRepository::initialise(Configuration configuration) {
+  getInstanceImpl(&configuration);
+}
+
+void LoggerRepository::initialise(const std::string &filepath) {
+  auto configuration = deserializeConfig(filepath);
+  getInstanceImpl(&configuration);
 }
 
 shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {

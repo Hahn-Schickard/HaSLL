@@ -1,5 +1,6 @@
 #include "LoggerRepository.hpp"
 
+#include "ConfigSerializer.hpp"
 #include "CustomSink_Example.hpp"
 #include "GlobalPattern_Example.hpp"
 #include "LogedInClass_Example.hpp"
@@ -39,7 +40,7 @@ string levelToString(SeverityLevel level) {
 }
 
 string getConfigAsString() {
-  LoggerConfig config = deserializeConfig(CONFIG_PATH);
+  auto config = deserializeConfig(CONFIG_PATH);
   return fmt::format(
       "logfile name: {}\n logfile path: {}\n message pattern : {}\n logging "
       "level : {}\n Log to "
@@ -54,6 +55,7 @@ string getConfigAsString() {
 }
 
 int main() {
+  LoggerRepository::initialise(CONFIG_PATH);
   auto logger = LoggerRepository::getInstance().registerLoger("Main");
   queue<shared_ptr<ExampleInterface>> examples_queue;
 
