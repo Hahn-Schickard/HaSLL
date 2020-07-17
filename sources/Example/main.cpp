@@ -40,7 +40,7 @@ string levelToString(SeverityLevel level) {
 }
 
 string getConfigAsString() {
-  auto config = deserializeConfig(CONFIG_PATH);
+  auto config = deserializeConfig("exampleConfig.json");
   return fmt::format(
       "logfile name: {}\n logfile path: {}\n message pattern : {}\n logging "
       "level : {}\n Log to "
@@ -55,7 +55,7 @@ string getConfigAsString() {
 }
 
 int main() {
-  LoggerRepository::initialise(CONFIG_PATH);
+  LoggerRepository::initialise("exampleConfig.json");
   auto logger = LoggerRepository::getInstance().registerLoger("Main");
   queue<shared_ptr<ExampleInterface>> examples_queue;
 
