@@ -66,7 +66,6 @@ check_code_coverage:
     name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
     paths:
       - code_coverage_report/
-  allow_failure: true
 
 generate_autodoc:
   stage: document
