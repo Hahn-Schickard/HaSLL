@@ -55,11 +55,10 @@ analyze_memory_usage:
 
 check_code_coverage:
   stage: analyze
-  needs: ["run_tests"]
+  needs: ["build", "run_tests"]
   tags:
     - conan
   before_script:
-    - chmod +x ${VALGRIND_TARGET}
     - ./${VALGRIND_TARGET}
   script:
     - python3 utility/checkCodeCoverage.py
