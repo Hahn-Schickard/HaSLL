@@ -86,6 +86,7 @@ Various examples can be found under [Examples](sources/Example/Examples) directo
 ## Standard calls
 
 ```cpp
+LoggerRepository::initialise("exampleConfig.json");
 auto logger = LoggerRepository::getInstance().registerLoger("YOUR_NEW_LOGER_NAME");
 
 logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");

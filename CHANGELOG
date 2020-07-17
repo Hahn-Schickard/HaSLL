@@ -12,6 +12,7 @@
  - how Singleton implementation is instantiated 
  - LoggerRepositoryTests
  - ConfigurationParserTests
+ - README.md with new usage
  
 ### Removed
  - Utility.hpp
