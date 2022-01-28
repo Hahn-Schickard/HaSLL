@@ -6,7 +6,6 @@ file(GLOB Serializer_Tests "${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/*")
 file(GLOB LoggerRepository_Tests "${CMAKE_CURRENT_LIST_DIR}/LoggerRepository_Tests/*")
 
 find_package(GTest REQUIRED)
-find_package(GMock REQUIRED)
 
 add_executable(${THIS})
 target_sources(${THIS} PRIVATE 
@@ -17,7 +16,6 @@ target_sources(${THIS} PRIVATE
 
 target_link_libraries(${THIS} PUBLIC
                               GTest::GTest
-                              GMock::GMock
                               Logger
                               stdc++fs
 )
