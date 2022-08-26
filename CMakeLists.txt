@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.6)
 
-#@+ ======================== User PROJECT NAME configuration ============================
+#@+ ======================== User PROJECT_NAME configuration ============================
 set(THIS HaSLL)
 #@- =========================== END OF USER CONFIGURATION ===============================
 
@@ -11,16 +11,29 @@ enable_testing()
 set(INCLUDES_DIR "${PROJECT_SOURCE_DIR}/includes")
 set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 set(DOCS_DIR "${PROJECT_SOURCE_DIR}/docs/code_documentation")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(VERBOSE_FILE_INCLUSION ON)
+set(STATIC_CODE_ANALYSIS ON)
+
+option(USE_CONAN "Enables integeated conan package manager module. (Requires conan and python3 to be installed)" ON)
 
 include(GNUInstallDirs)
 include(macros)
-include(conan_install)
+include(linter)
 include(compiler_settings)
-execute_conan_install()
+
+if(USE_CONAN)
+        include(conan_install)
+        execute_conan_install()
+endif()
+
+#@+ ==================== User CMAKE_INCLUDES configuration =======================
+# User defined cmake module includes go here
+#@- ======================== END OF USER CONFIGURATION ============================
+
 
 #@+ ======================== User PACKAGES configuration ===========================
-list(APPEND DEPENDENCIES_LIST 
+list(APPEND DEPENDENCIES_LIST
             spdlog
             nlohmann_json
 )
@@ -28,13 +41,18 @@ list(APPEND DEPENDENCIES_LIST
 
 FIND_INSTALLED_DEPENDENCIES("${DEPENDENCIES_LIST}")
 
-#@+ ======================== User DEFINITIONS configuration =========================
-set(ENABLE_ASYNC_LOGGING OFF CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
+#@+ ====================== User CMAKE_OPTIONS configuration ========================
+# User defined options and cmake variables are set here
+set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
-#@- ========================= END OF USER CONFIGURATION =============================
+#@- ===================== END OF USER CONFIGURATION ================================
 
 add_subdirectory(sources)
 add_subdirectory(unit_tests)
+
+#@+ ====================== User CMAKE configuration =========================
+# General user defined CMake configurtaions are set here
+#@- ===================== END OF USER CONFIGURATION =========================
 
 WRITE_PKG_CONFIG_IN_FILE(${PROJECT_NAME})
 
@@ -44,7 +62,7 @@ configure_package_config_file(
   "${PROJECT_SOURCE_DIR}/${PROJECT_NAME}Config.cmake.in"
   "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
   INSTALL_DESTINATION ${THIS_PACKAGE_NAME}/
-)	
+)
 
 install(EXPORT ${PROJECT_NAME}Targets
         FILE ${PROJECT_NAME}Targets.cmake
@@ -52,13 +70,7 @@ install(EXPORT ${PROJECT_NAME}Targets
         DESTINATION ${CMAKE_INSTALL_PREFIX}
 )
 
-install(FILES 
+install(FILES
         ${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
         DESTINATION ${CMAKE_INSTALL_PREFIX}
-)
-
-install(FILES 
-        ${PROJECT_SOURCE_DIR}/LICENSE
-        ${PROJECT_SOURCE_DIR}/NOTICE
-        DESTINATION ${CMAKE_INSTALL_PREFIX}/license/
 )
