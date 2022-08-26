@@ -6,29 +6,29 @@
  - exception throwing when failled to deserialise a configuration file
  - move constructor and operator
 
-### Changed 
+### Changed
  - split Utility.hpp into Configuration.hpp and SeverityLevel.hpp
- - how initial LoggerRepository setup is done 
- - how Singleton implementation is instantiated 
+ - how initial LoggerRepository setup is done
+ - how Singleton implementation is instantiated
  - LoggerRepositoryTests
  - ConfigurationParserTests
  - README.md with new usage
- 
+
 ### Removed
  - Utility.hpp
 
 ## [0.2.1] - 2020.07.15
 ### Added
  - License type to conan package tags
- - Test case for LoggerRepository with a custom config file 
- 
+ - Test case for LoggerRepository with a custom config file
+
 ### Changed
- - Notice file to include gtest, gmock, json dependencies 
- - Test caller in conanfile.py 
- - string filepaths to c++17 filepaths in unit tests 
+ - Notice file to include gtest, gmock, json dependencies
+ - Test caller in conanfile.py
+ - string filepaths to c++17 filepaths in unit tests
 
 ### Removed
- - Unused amalgam website image 
+ - Unused amalgam website image
 
 ## [0.2.0] - 2020.07.13
 ### Added
@@ -37,47 +37,47 @@
  - Thread count to json config
  - Max message queue size to json config
  - AUTHORS
- - LICENSE 
+ - LICENSE
  - NOTICE
  - conanfile.txt
  - conan_install cmake module
- - Preprocesor definitions to all of the cmake targets 
+ - Preprocesor definitions to all of the cmake targets
  - Sink registration to loggers
  - Flushing period setting
  - Test coverage
 
 ### Changed
  - CMakeLists.txt to fit with conan package handling
- - REEADME to explain conan usage 
- - Tests structure 
+ - REEADME to explain conan usage
+ - Tests structure
  - utilities directory
- - includes directory 
+ - includes directory
  - clang-format to use LLVM standard
  - Logger configuration, to use thread count and queue size from the json configuration
  - Logger registery mutex implementations
  - Example structure
  - Example main call
- - Reworked uility scripts into python 
+ - Reworked uility scripts into python
  - Updated amalgam website
  - Updated doxygen documentation theme
  - CONTRIBUTING.md
  - .gitignore with __pycache and public dir
  - .gitlab-ci.yml with new utilities
-  
+
 ### Removed
  - ExternalProjectAdd module
  - Direct GoogleTests Depenedency throught ExternalProjectAdd module
  - Direct Nlohman JSON Depenedency throught ExternalProjectAdd module
  - Direct SPD Log Depenedency throught ExternalProjectAdd module
  - Bash scripts in utility dir
- 
-## [0.1.47] - 2019-12-05 
+
+## [0.1.47] - 2019-12-05
 ### Added
  - RAII Example
  - Templated registration Example
 
-## [Initial Commit] - 2020.02.06 
-### Added 
+## [Initial Commit] - 2020.02.06
+### Added
  - Moved the Device builder part from the Information Model Manager
  - Changelog
  - Authos
@@ -85,13 +85,13 @@
  - Readme
  - conan package support
  - Device Test Suite
- - Indexed search within DeviceImplementation 
+ - Indexed search within DeviceImplementation
 
 ### Changed
  - DeviceElementGroup getSubelement method
  - DeviceBuilder
  - Cmake target name to Device_Builder
 
-### Removed 
+### Removed
  - Old test cases
  - DeviceElementGroup findSubelement method
