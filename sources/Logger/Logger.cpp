@@ -13,18 +13,17 @@ using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
 
-Logger::Logger(vector<shared_ptr<sinks::sink>> sinks, const string &logger_name)
+Logger::Logger(vector<shared_ptr<sinks::sink>> sinks, const string& logger_name)
     : name_(logger_name) {
 #ifdef ASYNC_LOGGING
-  logger_ =
-      make_shared<async_logger>(logger_name, begin(sinks), end(sinks),
-                                thread_pool(), async_overflow_policy::block);
+  logger_ = make_shared<async_logger>(logger_name, begin(sinks), end(sinks),
+      thread_pool(), async_overflow_policy::block);
 #else
   logger_ = make_shared<logger>(logger_name, begin(sinks), end(sinks));
 #endif
   try {
     register_logger(logger_);
-  } catch (spdlog_ex const &e) {
+  } catch (spdlog_ex const& e) {
     cerr << e.what() << endl;
   }
 }

@@ -12,7 +12,7 @@ namespace HaSLL {
  * @param file_path
  * @return Configuration
  */
-Configuration deserializeConfig(const std::string &file_path);
+Configuration deserializeConfig(const std::string& file_path);
 } // namespace HaSLL
 
 #endif //__LOGGER_CONFIG_JSON_SERIALIZER_

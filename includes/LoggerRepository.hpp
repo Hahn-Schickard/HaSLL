@@ -121,7 +121,7 @@ public:
    *
    * @return LoggerRepository&
    */
-  static LoggerRepository &getInstance();
+  static LoggerRepository& getInstance();
   /**
    * @brief Initialises the repository with a given configuration
    *
@@ -135,7 +135,7 @@ public:
    *
    * @return LoggerRepository&
    */
-  static void initialise(const std::string &filepath);
+  static void initialise(const std::string& filepath);
   /**
    * @brief Creates and registers a logger within the repository
    *
@@ -146,7 +146,7 @@ public:
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-  static std::shared_ptr<Logger> registerLoger(const std::string &logger_name);
+  static std::shared_ptr<Logger> registerLoger(const std::string& logger_name);
   /**
    * @brief Creates and registers a logger based on a given typename
    *
@@ -165,7 +165,7 @@ public:
    *
    * @param logger_name
    */
-  static void deregisterLoger(const std::string &logger_name);
+  static void deregisterLoger(const std::string& logger_name);
   /**
    * @brief Get the Logger object from the repositroy
    *
@@ -174,7 +174,7 @@ public:
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-  static std::shared_ptr<Logger> getLogger(const std::string &logger_name);
+  static std::shared_ptr<Logger> getLogger(const std::string& logger_name);
 
   /**
    * @brief Adds a new sink to the repository for all loggers to use.
@@ -197,7 +197,7 @@ public:
    * @param logging_pattern
    */
   static void configure(SeverityLevel level = SeverityLevel::DEBUG,
-                        const std::string &logging_pattern = std::string());
+      const std::string& logging_pattern = std::string());
   /**
    * @brief Changes the global logging pattern
    *
@@ -205,7 +205,7 @@ public:
    *
    * @param logging_pattern
    */
-  static void configurePattern(const std::string &logging_pattern);
+  static void configurePattern(const std::string& logging_pattern);
 
   /**
    * @brief returns a demangeled string from a given typename
@@ -221,20 +221,20 @@ public:
   template <typename T> static std::string getTypeName(T type) {
     int status;
     std::string type_name = typeid(type).name();
-    char *demangled_name =
+    char* demangled_name =
         abi::__cxa_demangle(type_name.c_str(), NULL, NULL, &status);
     if (status == 0) {
       type_name = demangled_name;
       type_name.erase(std::remove(type_name.begin(), type_name.end(), '*'),
-                      type_name.end());
+          type_name.end());
       std::free(demangled_name);
     }
     return type_name;
   }
 
   ///@cond
-  LoggerRepository(LoggerRepository const &) = delete;
-  LoggerRepository &operator=(LoggerRepository const &) = delete;
+  LoggerRepository(LoggerRepository const&) = delete;
+  LoggerRepository& operator=(LoggerRepository const&) = delete;
   ///@endcond
 
   /**
@@ -252,22 +252,22 @@ private:
    * @param configuration
    * @return LoggerRepository&
    */
-  static LoggerRepository &
-  getInstanceImpl(const Configuration *configuration = nullptr);
+  static LoggerRepository& getInstanceImpl(
+      const Configuration* configuration = nullptr);
   /**
    * @brief Constructs an instace of LoggerRepository based on a given
    * configuration
    *
    * @param config
    */
-  LoggerRepository(const Configuration *configuration);
+  LoggerRepository(const Configuration* configuration);
 
   /**
    * @brief Non threaded call to change the global logging pattern
    *
    * @param logging_pattern
    */
-  static void configureUnguardedPattern(const std::string &logging_pattern);
+  static void configureUnguardedPattern(const std::string& logging_pattern);
   /**
    * @brief Non threaded call to change the global logging level
    *
@@ -280,8 +280,8 @@ private:
    * @param logger_name
    * @return std::shared_ptr<Logger>
    */
-  static std::shared_ptr<Logger>
-  getUnguardedLogger(const std::string &logger_name);
+  static std::shared_ptr<Logger> getUnguardedLogger(
+      const std::string& logger_name);
 
   static std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks_;
   static std::unordered_map<std::string, std::shared_ptr<Logger>> loggers_;

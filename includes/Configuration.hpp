@@ -35,12 +35,11 @@ public:
    * @param file_count
    * @param file_size_in_MB
    */
-  Configuration(const std::string &logfile_path,
-                const std::string &logfile_name,
-                const std::string &logging_pattern, SeverityLevel logging_level,
-                bool log_to_std, size_t queue_size, size_t thread_count,
-                size_t file_count, size_t file_size_in_MB,
-                int64_t flush_period);
+  Configuration(const std::string& logfile_path,
+      const std::string& logfile_name, const std::string& logging_pattern,
+      SeverityLevel logging_level, bool log_to_std, size_t queue_size,
+      size_t thread_count, size_t file_count, size_t file_size_in_MB,
+      int64_t flush_period);
   /**
    * @brief Get the path to the logging life
    *

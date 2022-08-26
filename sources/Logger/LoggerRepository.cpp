@@ -28,7 +28,7 @@ using namespace HaSLL;
 mutex logger_Mx;
 #endif
 
-string formatPath(const char *file_path) {
+string formatPath(const char* file_path) {
 #ifdef __unix__
   return string(file_path);
 #elif defined(_WIN32) || defined(WIN32)
@@ -38,12 +38,12 @@ string formatPath(const char *file_path) {
 #endif
 }
 
-bool isFile(const string &name) {
+bool isFile(const string& name) {
 #ifdef __unix__
   struct stat buffer;
   return (stat(name.c_str(), &buffer) == 0);
 #elif defined(_WIN32) || defined(WIN32)
-  if (FILE *file = fopen(name.c_str(), "r")) {
+  if (FILE* file = fopen(name.c_str(), "r")) {
     fclose(file);
     return true;
   } else {
@@ -52,7 +52,7 @@ bool isFile(const string &name) {
 #endif
 }
 
-void createDirectory(const string &dir_path) {
+void createDirectory(const string& dir_path) {
   if (!isFile(dir_path) && dir_path != "." && dir_path.length() != 0) {
 #ifdef __unix__
     if (mkdir(dir_path.c_str(), 0755) == -1) {
@@ -66,7 +66,7 @@ void createDirectory(const string &dir_path) {
   }
 }
 
-void createDirectoryTree(const string &full_path) {
+void createDirectoryTree(const string& full_path) {
   size_t current_position = 0;
 
   while (current_position != string::npos) {
@@ -75,17 +75,17 @@ void createDirectoryTree(const string &full_path) {
   }
 }
 
-LoggerRepository::LoggerRepository(const Configuration *config) {
+LoggerRepository::LoggerRepository(const Configuration* config) {
   if (config) {
     try {
       string directory_path = config->getLogfilePath();
       createDirectoryTree(formatPath(directory_path.c_str()));
       string filename = formatPath(directory_path.c_str()) + DIR_SPECIFIER +
-                        config->getLogfileName();
+          config->getLogfileName();
 
 #ifdef ASYNC_LOGGING
-      spdlog::init_thread_pool(config->getQueueSize(),
-                               config->getThreadCount());
+      spdlog::init_thread_pool(
+          config->getQueueSize(), config->getThreadCount());
       sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
           filename, config->getFileSize(), config->getFileCount(), true));
       if (config->logToSTD()) {
@@ -102,7 +102,7 @@ LoggerRepository::LoggerRepository(const Configuration *config) {
       }
 #endif
       configure(config->getLoggingLevel(), config->getLoggingPattern());
-    } catch (exception const &e) {
+    } catch (exception const& e) {
       throw runtime_error(e.what());
     }
   } else {
@@ -112,10 +112,10 @@ LoggerRepository::LoggerRepository(const Configuration *config) {
 
 LoggerRepository::~LoggerRepository() { shutdown(); }
 
-LoggerRepository &LoggerRepository::getInstance() { return getInstanceImpl(); }
+LoggerRepository& LoggerRepository::getInstance() { return getInstanceImpl(); }
 
-LoggerRepository &
-LoggerRepository::getInstanceImpl(const Configuration *configuration) {
+LoggerRepository& LoggerRepository::getInstanceImpl(
+    const Configuration* configuration) {
   static LoggerRepository instance{configuration};
   return instance;
 }
@@ -124,12 +124,12 @@ void LoggerRepository::initialise(Configuration configuration) {
   getInstanceImpl(&configuration);
 }
 
-void LoggerRepository::initialise(const std::string &filepath) {
+void LoggerRepository::initialise(const std::string& filepath) {
   auto configuration = deserializeConfig(filepath);
   getInstanceImpl(&configuration);
 }
 
-shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::registerLoger(const string& logger_name) {
   shared_ptr<Logger> logger;
   if (!sinks_.empty()) {
     logger = make_shared<Logger>(sinks_, logger_name);
@@ -139,11 +139,11 @@ shared_ptr<Logger> LoggerRepository::registerLoger(const string &logger_name) {
   return logger;
 }
 
-void LoggerRepository::deregisterLoger(const string &logger_name) {
+void LoggerRepository::deregisterLoger(const string& logger_name) {
   loggers_.erase(logger_name);
 }
 
-shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::getLogger(const string& logger_name) {
 #ifdef ASYNC_LOGGING
   shared_ptr<Logger> logger;
   lock_guard<mutex> guard(logger_Mx);
@@ -151,8 +151,8 @@ shared_ptr<Logger> LoggerRepository::getLogger(const string &logger_name) {
   return getUnguardedLogger(logger_name);
 }
 
-shared_ptr<Logger>
-LoggerRepository::getUnguardedLogger(const string &logger_name) {
+shared_ptr<Logger> LoggerRepository::getUnguardedLogger(
+    const string& logger_name) {
   shared_ptr<Logger> logger;
   if (loggers_.find(logger_name) != loggers_.end()) {
     logger = loggers_.at(logger_name);
@@ -186,8 +186,8 @@ void LoggerRepository::deregisterSink(shared_ptr<spdlog::sinks::sink> sink) {
   }
 }
 
-void LoggerRepository::configure(SeverityLevel level,
-                                 const string &logging_pattern) {
+void LoggerRepository::configure(
+    SeverityLevel level, const string& logging_pattern) {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_Mx);
 #endif
@@ -197,7 +197,7 @@ void LoggerRepository::configure(SeverityLevel level,
   }
 }
 
-void LoggerRepository::configurePattern(const string &logging_pattern) {
+void LoggerRepository::configurePattern(const string& logging_pattern) {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_Mx);
 #endif
@@ -205,9 +205,9 @@ void LoggerRepository::configurePattern(const string &logging_pattern) {
 }
 
 void LoggerRepository::configureUnguardedPattern(
-    const string &logging_pattern) {
+    const string& logging_pattern) {
   if (previous_pattern_ != logging_pattern) {
-    for (auto &sink : sinks_) {
+    for (auto& sink : sinks_) {
       sink->set_pattern(logging_pattern);
     }
   }
@@ -225,7 +225,7 @@ void LoggerRepository::configureUnguarded(SeverityLevel level) {
 #endif
 }
 
-vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_;             // NOLINT
+vector<shared_ptr<sinks::sink>> LoggerRepository::sinks_; // NOLINT
 unordered_map<string, shared_ptr<Logger>> LoggerRepository::loggers_; // NOLINT
 SeverityLevel LoggerRepository::global_level_ = SeverityLevel::DEBUG; // NOLINT
-string LoggerRepository::previous_pattern_;                           // NOLINT
+string LoggerRepository::previous_pattern_; // NOLINT

@@ -12,14 +12,11 @@ using json = nlohmann::json;
 namespace nlohmann {
 
 NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
-                             {{SeverityLevel::TRACE, "trace"},
-                              {SeverityLevel::DEBUG, "debug"},
-                              {SeverityLevel::INFO, "info"},
-                              {SeverityLevel::WARNNING, "warnning"},
-                              {SeverityLevel::ERROR, "error"},
-                              {SeverityLevel::CRITICAL, "critical"}})
+    {{SeverityLevel::TRACE, "trace"}, {SeverityLevel::DEBUG, "debug"},
+        {SeverityLevel::INFO, "info"}, {SeverityLevel::WARNNING, "warnning"},
+        {SeverityLevel::ERROR, "error"}, {SeverityLevel::CRITICAL, "critical"}})
 
-void from_json(const json &j, Configuration &config) {
+void from_json(const json& j, Configuration& config) {
   string logfile_path = j.at("logfile_path").get<string>();
   string logfile_name = j.at("logfile_name").get<string>();
   string logging_pattern = j.at("message_pattern").get<string>();
@@ -31,13 +28,13 @@ void from_json(const json &j, Configuration &config) {
   size_t file_size = j.at("maximum_file_size_MB").get<size_t>();
   int64_t flush_period = j.at("flush_period").get<int64_t>();
   config = Configuration(logfile_path, logfile_name, logging_pattern,
-                         logging_level, log_to_std, queue_size, thread_count,
-                         file_count, file_size, flush_period);
+      logging_level, log_to_std, queue_size, thread_count, file_count,
+      file_size, flush_period);
 }
 
 } // namespace nlohmann
 
-Configuration HaSLL::deserializeConfig(const string &file_path) {
+Configuration HaSLL::deserializeConfig(const string& file_path) {
   ifstream input_file_stream(file_path);
   if (input_file_stream) {
     nlohmann::json j;

@@ -28,13 +28,13 @@ namespace HaSLL {
  *
  */
 enum class SeverityLevel {
-  TRACE,    /*!< Severity level 0 */
-  DEBUG,    /*!< Severity level 1 */
-  INFO,     /*!< Severity level 2 */
+  TRACE, /*!< Severity level 0 */
+  DEBUG, /*!< Severity level 1 */
+  INFO, /*!< Severity level 2 */
   WARNNING, /*!< Severity level 3 */
-  ERROR,    /*!< Severity level 4 */
+  ERROR, /*!< Severity level 4 */
   CRITICAL, /*!< Severity level 5 */
-  OFF       /*!< Disables logging */
+  OFF /*!< Disables logging */
 };
 
 /**

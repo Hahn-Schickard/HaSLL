@@ -39,7 +39,7 @@ public:
    * @param logger_name
    */
   Logger(std::vector<std::shared_ptr<spdlog::sinks::sink>> sinks,
-         const std::string &logger_name);
+      const std::string& logger_name);
 
   /**
    * @brief Configures the logging level for this instance
@@ -81,8 +81,8 @@ public:
    * @param args
    */
   template <typename... Args>
-  void log(SeverityLevel level, spdlog::string_view_t message,
-           const Args &... args) {
+  void log(
+      SeverityLevel level, spdlog::string_view_t message, const Args&... args) {
     logger_->log(getSPDLogLevel(level), message, args...);
   }
   /**

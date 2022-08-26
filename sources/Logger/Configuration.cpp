@@ -26,15 +26,13 @@ namespace HaSLL {
 
 Configuration::Configuration()
     : Configuration(string(), string(), string(), SeverityLevel::TRACE, false,
-                    1192, 1, 25, 100, -1) {}
+          1192, 1, 25, 100, -1) {}
 
-Configuration::Configuration(const std::string &logfile_path,
-                             const std::string &logfile_name,
-                             const std::string &logging_pattern,
-                             SeverityLevel logging_level, bool log_to_std,
-                             size_t queue_size, size_t thread_count,
-                             size_t file_count, size_t file_size_in_MB,
-                             int64_t flush_period)
+Configuration::Configuration(const std::string& logfile_path,
+    const std::string& logfile_name, const std::string& logging_pattern,
+    SeverityLevel logging_level, bool log_to_std, size_t queue_size,
+    size_t thread_count, size_t file_count, size_t file_size_in_MB,
+    int64_t flush_period)
     : logfile_path_(logfile_path), logfile_name_(logfile_name),
       message_pattern_(logging_pattern), logging_level_(logging_level),
       log_to_std_(log_to_std), queue_size_(queue_size),

@@ -35,7 +35,9 @@ string levelToString(SeverityLevel level) {
     return "critical";
   }
   case SeverityLevel::OFF:
-  default: { return "off"; }
+  default: {
+    return "off";
+  }
   }
 }
 
@@ -66,16 +68,16 @@ int main() {
   examples_queue.push(make_shared<GlobalPattern_Example>(logger));
 
   logger->log(SeverityLevel::CRITICAL,
-              "Welcome to a frontend library for the spdlog! Logging library "
-              "for most of your needs (^-°)");
+      "Welcome to a frontend library for the spdlog! Logging library "
+      "for most of your needs (^-°)");
   logger->log(SeverityLevel::INFO,
-              "This binary shwocases various uses for this library. Each "
-              "example is seperated into its own unit to provide a simple to "
-              "understand and structured explanation.");
+      "This binary shwocases various uses for this library. Each "
+      "example is seperated into its own unit to provide a simple to "
+      "understand and structured explanation.");
   logger->log(SeverityLevel::DEBUG,
-              "This showcase uses a configuration file at: {} with the "
-              "following settings: \n {}",
-              CONFIG_PATH, getConfigAsString());
+      "This showcase uses a configuration file at: {} with the "
+      "following settings: \n {}",
+      CONFIG_PATH, getConfigAsString());
 
   while (!examples_queue.empty()) {
     auto example = examples_queue.front();

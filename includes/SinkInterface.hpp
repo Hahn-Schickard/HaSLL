@@ -39,15 +39,15 @@ public:
    * @param flush_callback - function pointer to stream flushing function (for
    * example std::cout << std::flush();)
    */
-  SinkInterface(const std::string &formatting_pattern,
-                std::function<void(std::string)> output_callback,
-                std::function<void()> flush_callback)
+  SinkInterface(const std::string& formatting_pattern,
+      std::function<void(std::string)> output_callback,
+      std::function<void()> flush_callback)
       : sink_it_CB(output_callback), flush_CB(flush_callback) {
     this->set_pattern(formatting_pattern);
   }
 
 protected:
-  void sink_it_(const spdlog::details::log_msg &msg) {
+  void sink_it_(const spdlog::details::log_msg& msg) {
     spdlog::memory_buf_t formatted;
     this->formatter_->format(msg, formatted);
     sink_it_CB(fmt::to_string(formatted));
