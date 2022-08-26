@@ -1,13 +1,10 @@
-[![pipeline status](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/badges/master/pipeline.svg)](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/commits/master)
-[![coverage report](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/badges/master/coverage.svg)](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/commits/master)
-
 <img src="docs/code_documentation/vendor-logo.png" alt="logo" width="200"/>
 
 # HaSLL - Hahn-Schickard Logging Library for Cpp
 
 - [Brief description](#brief-description)
 - [Conan Packaging](#conan-packaging)
-  - [Pacakge structure](#pacakge-structure)
+  - [Package structure](#pacakge-structure)
   - [Package usage](#package-usage)
   - [Package dependencies](#package-dependencies)
 - [Library Usage](#library-usage)
@@ -17,15 +14,18 @@
   - [Pattern flags](#pattern-flags)
   - [Text Alignment](#text-alignment)
   - [Custom sinks](#custom-sinks)
-- [Requirements](#requirements)
+- [Documentation](#documentation)
+- [Dependencies](#dependencies)
+- [Building the project](#building-the-project)
+- [Project utility tools](#project-utility-tools)
 
 ## Brief description
 
-HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation. 
+HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation.
 
-# Conan Packaging 
+# Conan Packaging
 
-This project is packaged with [Conan Package Manager](https://conan.io), the recepie can be found at [TBD](TBD) index. All depenencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributers/users to use the typical cmake workflow:
+This project is packaged with [Conan Package Manager](https://conan.io), the recipe can be found at [TBD](TBD) index. All dependencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributes/users to use the typical cmake workflow:
 
 ```ssh
 mkdir build && cd build
@@ -34,13 +34,13 @@ cmake ..
 
 ## Pacakge structure
 
-This package uses cmake **install** functionality with **GNUInstallDirs** module for the standard directory layout structure and follows the standard layout for [cmake_paths](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_paths_generator.html) and [cmake_find_package](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html?highlight=cmake_find_package) generators. Required [SPD-Log](https://github.com/gabime/spdlog) and [fmt](https://github.com/fmtlib/fmt) dependnecies are packaged into the final package via header-only inludes, to simplify the use of prebuilt packages. 
+This package uses cmake **install** functionality with **GNUInstallDirs** module for the standard directory layout structure and follows the standard layout for [cmake_paths](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_paths_generator.html) and [cmake_find_package](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html?highlight=cmake_find_package) generators. Required [SPD-Log](https://github.com/gabime/spdlog) and [fmt](https://github.com/fmtlib/fmt) dependencies are packaged into the final package via header-only incudes, to simplify the use of prebuilt packages.
 
 ```
 [PKG_ROOT]              -- cmake and conan meta information
     |__ include         -- public header files
     |__ lib             -- compiled binary files
-    |__ share           -- independant data from the package 
+    |__ share           -- independent data from the package
         |__ info        -- Readme and Changelog
         |__ locale      -- example configuration
         |__ doc         -- code documentation
@@ -48,16 +48,16 @@ This package uses cmake **install** functionality with **GNUInstallDirs** module
 
 ## Package usage
 
->> ### **TAKE NOTE!** 
+>> ### **TAKE NOTE!**
 >> You need to have access to Hahn-Schickard's Artifactory server to leverage this functionality!
 
-To use this package with standard configuration within your project add the following line to your `conanfile.txt` **[requires]** section: 
+To use this package with standard configuration within your project add the following line to your `conanfile.txt` **[requires]** section:
 
 ```
 HaSLL/[VERSION_TAG]@hahn-schickard/stable
 ```
 
-If you desire to change some of the configuration options, please add the desired line to your `conanfile.txt` **[options]** section: 
+If you desire to change some of the configuration options, please add the desired line to your `conanfile.txt` **[options]** section:
 
 ```
 HaSLL:shared = [True||False]
@@ -65,17 +65,11 @@ HaSLL:fPIC = [True||False]
 HaSLL:async_logging = [True||False]
 ```
 
-These options have the following meaning: 
+These options have the following meaning:
 
 * `shared` - creates a dynamically linked library (`.so` for Linux `.dll` for Windows systems)
-* `fPIC` - enables position-independant code generation
+* `fPIC` - enables position-independent code generation
 * `async_logging` - enables multi-threaded logging
-
-## Package dependencies 
-
-* [SPD-Log](https://github.com/gabime/spdlog) - main logging framework
-* [Nlohmann JSON](https://github.com/nlohmann/json) - deserialization for configuration files
-* [GTest](https://github.com/google/googletest) - main testing framework
 
 # Library Usage
 
@@ -100,11 +94,11 @@ logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
 
 ## Logging pattern format
 
-Logging pattern configuration is directly linked to [spdlog](https://github.com/gabime/spdlog) implementation, for reference check [Custom formating](https://github.com/gabime/spdlog/wiki/3.-Custom-formatting), in spdlog wiki. 
+Logging pattern configuration is directly linked to [spdlog](https://github.com/gabime/spdlog) implementation, for reference check [Custom formating](https://github.com/gabime/spdlog/wiki/3.-Custom-formatting), in spdlog wiki.
 
-Our implementation only supprots global pattern changing, and can only be set throught LoggerRepository: 
+Our implementation only supprots global pattern changing, and can only be set throught LoggerRepository:
 
-```cpp 
+```cpp
 LoggerRepository::getInstance().configure_pattern("*** [%H:%M:%S %z] [thread %t] %v ***")
 ```
 
@@ -168,10 +162,88 @@ Use`-`(left align) or `=` (center align) to control the align side:
 |`%-<width><flag>`|Align to the left|`%-8l`|"info&nbsp;&nbsp;&nbsp;&nbsp;"|
 |`%=<width><flag>`|Align to the center|`%=8l`|"&nbsp;&nbsp;info&nbsp;&nbsp;"|
 
-## Custom sinks 
-This library allows to set a custom log message sink by implementing the `spdlog::base_sink` interface and exposing it as a fully implemented class which takes in two function pointers which implement the [sink_it_(const details::log_msg &msg)](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L36) and [flush_()](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L37) methods from SPDLog library. An Example of this implementation can be found in our examples list, within [CustomSink_Example.hpp](sources/Example/Examples) example or at [SPD Log Wiki](https://github.com/gabime/spdlog/wiki/4.-Sinks#implementing-your-own-sink). 
+## Custom sinks
+This library allows to set a custom log message sink by implementing the `spdlog::base_sink` interface and exposing it as a fully implemented class which takes in two function pointers which implement the [sink_it_(const details::log_msg &msg)](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L36) and [flush_()](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L37) methods from SPDLog library. An Example of this implementation can be found in our examples list, within [CustomSink_Example.hpp](sources/Example/Examples) example or at [SPD Log Wiki](https://github.com/gabime/spdlog/wiki/4.-Sinks#implementing-your-own-sink).
 
-# Requirements
-* [Python 3.7](https://www.python.org/downloads/release/python-370/)
-* [conan](https://docs.conan.io/en/latest/installation.html)
-* [cmake](https://cmake.org/)
+## Documentation
+
+If you want to have the latest documentation with your changes locally, you can generate it with [Doxygen](https://github.com/doxygen/doxygen) from sources by running the following:
+
+```bash
+doxygen Doxyfile
+```
+
+This will generate html like documentation at `[PROJECT_ROOT]/docs/code_documentation/html`. To use it open the `[PROJECT_ROOT]/docs/code_documentation/html/index.html` file with your browser.
+
+## Dependencies
+### Required
+
+* cmake - build system generator
+* python3 - used by utilities
+* conan - dependency handler, see [SSO Wiki](https://ssowiki.hsg.privat/en/Softwareentwicklung/Cpp/Conan_Package_Manager) for installation
+
+### Optional
+
+* clang-format - to use formatting tools
+* clang-tidy - to use static code analysis
+* doxygen - to generate documentation from code
+
+## Visual Studio Code Support
+
+### Recommended Plugins:
+
+* [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)  - provides linking to *inellisense*  and code debuggers
+* [C++ Intellisense](https://marketplace.visualstudio.com/items?itemName=austin.code-gnu-global) - provides code highlighting and quick navigation
+* [CMake Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) - provides CMake highlighting, configuring, building
+* [Clang-Format](https://marketplace.visualstudio.com/items?itemName=xaver.clang-format) - provides code formatting
+* [Test Explorer UI](https://marketplace.visualstudio.com/items?itemName=hbenl.vscode-test-explorer) - provides test runner integration
+* [C++ TestMate](https://marketplace.visualstudio.com/items?itemName=matepek.vscode-catch2-test-adapter) - provides google-test framework adapter for Test Explorer UI
+* [Doxygen Documentation Generator](https://marketplace.visualstudio.com/items?itemName=cschlosser.doxdocgen) - provides autogenerated doxygen documentation stubs
+* [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - provides english text spellchecker functionality
+
+## Building the project
+
+To build the project [CMake](https://cmake.org/) project makefile generation as well as integrated testing and linting tools.
+
+We recommend to create a directory for project makefiles and binaries:
+
+```bash
+mkdir build && cd build
+```
+
+Once in this new **build** directory, generate the project makefiles:
+
+```bash
+cmake ..
+```
+
+Once makefiles have been generated, build the project either in **Debug** configuration:
+
+```bash
+cmake --build . --target all --config Debug --
+```
+
+or **Release** configuration:
+
+```bash
+cmake --build . --target all --config Release --
+```
+
+Once the project is built, it is also possible to use the integrated tests runner to run the provided tests:
+
+```bash
+ctest --verbose
+```
+
+## Project utility tools
+
+This project comes with integrated utility scripts written in python3 to check code coverage with **gcov** and **lcov**, check for memory leaks with **valgrind** and generate documentation with **Doxygen**. You can use these by running the following: 
+
+* `python3 utility/run-lcov.py --help` - to learn how to use **lcov** wrapper
+* `python3 utility/run-valgrind.py --help` - to learn how to use **valgrind** wrapper
+* `python3 utility/run-clang-tidy.py --help` - to learn how to use **run-clang-tidy** wrapper
+* `python3 utility/run-clang-format.py --help` - to learn how to use **run-clang-format** wrapper
+
+Hidden files and scripts within utility directory are used by CI/CD pipeline or as configuration files for the wrappers.
+
+This directory is typically maintained via [Project-Configurator](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-configurator) program and SHOULD not be modified manually. Any modifications SHOULD be done in [Project Template](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-template/-/tree/cpp) repository instead and updated via [Project-Configurator](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-configurator) once released.
