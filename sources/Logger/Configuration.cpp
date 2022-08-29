@@ -4,26 +4,6 @@ using namespace std;
 
 namespace HaSLL {
 
-// Configuration::Configuration(const Configuration &instance)
-//     : logfile_path_(instance.logfile_path_),
-//       logfile_name_(instance.logfile_name_),
-//       message_pattern_(instance.message_pattern_),
-//       logging_level_(instance.logging_level_),
-//       log_to_std_(instance.log_to_std_), queue_size_(instance.queue_size_),
-//       thread_count_(instance.thread_count_),
-//       file_count_(instance.file_count_), file_size_(instance.file_size_),
-//       flush_period_(instance.flush_period_) {}
-
-// Configuration::Configuration(Configuration &&instance)
-//     : logfile_path_(move(instance.logfile_path_)),
-//       logfile_name_(move(instance.logfile_name_)),
-//       message_pattern_(move(instance.message_pattern_)),
-//       logging_level_(instance.logging_level_),
-//       log_to_std_(instance.log_to_std_), queue_size_(instance.queue_size_),
-//       thread_count_(instance.thread_count_),
-//       file_count_(instance.file_count_), file_size_(instance.file_size_),
-//       flush_period_(instance.flush_period_) {}
-
 Configuration::Configuration()
     : Configuration(string(), string(), string(), SeverityLevel::TRACE, false,
           1192, 1, 25, 100, -1) {}
