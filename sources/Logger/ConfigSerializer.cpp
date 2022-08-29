@@ -11,11 +11,19 @@ using json = nlohmann::json;
 
 namespace nlohmann {
 
+// clang-format off
 // NOLINTNEXTLINE
-NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
-    {{SeverityLevel::TRACE, "trace"}, {SeverityLevel::DEBUG, "debug"},
-        {SeverityLevel::INFO, "info"}, {SeverityLevel::WARNING, "warning"},
-        {SeverityLevel::ERROR, "error"}, {SeverityLevel::CRITICAL, "critical"}})
+NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel, 
+  {
+    {SeverityLevel::TRACE, "trace"}, 
+    {SeverityLevel::DEBUG, "debug"},
+    {SeverityLevel::INFO, "info"}, 
+    {SeverityLevel::WARNING, "warning"},
+    {SeverityLevel::ERROR, "error"}, 
+    {SeverityLevel::CRITICAL, "critical"}
+  }
+)
+// clang-format on
 
 void from_json(const json& j, Configuration& config) {
   string logfile_path = j.at("logfile_path").get<string>();
