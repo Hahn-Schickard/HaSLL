@@ -4,9 +4,23 @@ using namespace std;
 
 namespace HaSLL {
 
+static constexpr auto DEFAULT_LOGFILE_LOC = ".";
+static constexpr auto DEFAULT_LOGFILE_NAME = "logfile";
+static constexpr auto DEFAULT_LOGGING_PATTERN = "";
+static constexpr auto DEFAULT_LOGGING_LEVEL = SeverityLevel::TRACE;
+static constexpr auto DEFAULT_LOG_TO_CONSOLE = false;
+static constexpr auto DEFAULT_QUEUE_SIZE = 1192;
+static constexpr auto DEFAULT_THREAD_COUNT = 1;
+static constexpr auto DEFAULT_MAX_FILE_COUNT = 25;
+static constexpr auto DEFAULT_MAX_FILE_SIZE = 100;
+static constexpr auto DEFAULT_FLUSH_PERIOD = -1;
+
 Configuration::Configuration()
-    : Configuration(string(), string(), string(), SeverityLevel::TRACE, false,
-          1192, 1, 25, 100, -1) {}
+    : Configuration(DEFAULT_LOGFILE_LOC, DEFAULT_LOGFILE_NAME,
+          DEFAULT_LOGGING_PATTERN, DEFAULT_LOGGING_LEVEL,
+          DEFAULT_LOG_TO_CONSOLE, DEFAULT_QUEUE_SIZE, DEFAULT_THREAD_COUNT,
+          DEFAULT_MAX_FILE_COUNT, DEFAULT_MAX_FILE_SIZE, DEFAULT_FLUSH_PERIOD) {
+}
 
 Configuration::Configuration(const std::string& logfile_path,
     const std::string& logfile_name, const std::string& logging_pattern,
