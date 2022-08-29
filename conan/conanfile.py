@@ -9,8 +9,8 @@ class PackageConan(ConanFile):
     url = "https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/"
     description = "A Logging library based on SPD Log."
     topics = ("conan", "spdlog", "logging")
-    build_requires = "gtest/1.8.1"
-    requires = "spdlog/1.5.0", "nlohmann_json/3.7.3"
+    build_requires = "gtest/1.10.0"
+    requires = "spdlog/1.8.5", "nlohmann_json/3.11.1"
     settings = "cppstd", "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
                "fPIC": [True, False],

@@ -1,7 +1,7 @@
 [requires]
-gtest/1.8.1
-spdlog/1.5.0
-nlohmann_json/3.7.3
+gtest/1.10.0
+spdlog/1.8.5
+nlohmann_json/3.11.1
 
 [generators]
 cmake_paths
