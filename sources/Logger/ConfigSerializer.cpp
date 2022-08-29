@@ -11,6 +11,7 @@ using json = nlohmann::json;
 
 namespace nlohmann {
 
+// NOLINTNEXTLINE
 NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
     {{SeverityLevel::TRACE, "trace"}, {SeverityLevel::DEBUG, "debug"},
         {SeverityLevel::INFO, "info"}, {SeverityLevel::WARNING, "warning"},
