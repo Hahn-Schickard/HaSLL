@@ -51,7 +51,7 @@ string getConfigAsString() {
       "{}\n",
       config.getLogfileName(), config.getLogfilePath(),
       config.getLoggingPattern(), levelToString(config.getLoggingLevel()),
-      config.logToSTD() == true ? "true" : "false", config.getQueueSize(),
+      config.logToSTD() ? "true" : "false", config.getQueueSize(),
       config.getThreadCount(), config.getFileCount(), config.getFileSize(),
       config.getFlushPeriod());
 }
