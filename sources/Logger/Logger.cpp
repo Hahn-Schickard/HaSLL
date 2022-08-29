@@ -51,8 +51,7 @@ void Logger::removeSink(shared_ptr<spdlog::sinks::sink> sink) {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_mutex);
 #endif
-  vector<spdlog::sink_ptr>::iterator index =
-      find(logger_->sinks().begin(), logger_->sinks().end(), sink);
+  auto index = find(logger_->sinks().begin(), logger_->sinks().end(), sink);
   if (index != logger_->sinks().end()) {
     logger_->sinks().erase(index);
   }
