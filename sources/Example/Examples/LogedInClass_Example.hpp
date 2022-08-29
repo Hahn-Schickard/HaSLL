@@ -18,7 +18,7 @@ public:
                  "of the logger",
                  typeid(this).name());
     logger_->log(
-        SeverityLevel::WARNNING,
+        SeverityLevel::WARNING,
         "Be careful though! typeid() dos not have a standard output! It "
         "might give you a mangled result or even an empty string!");
     logger_->log(SeverityLevel::INFO,

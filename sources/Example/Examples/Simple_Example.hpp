@@ -24,7 +24,7 @@ struct Simple_Example : ExampleInterface {
                 "However, you can change logging level at runtime!");
 
     logger->log(SeverityLevel::ERROR, "Some error message with arg: {}", 1);
-    logger->log(SeverityLevel::WARNNING, "Easy padding in numbers like {:08d}",
+    logger->log(SeverityLevel::WARNING, "Easy padding in numbers like {:08d}",
                 12);
     logger->log(SeverityLevel::CRITICAL,
                 "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}",

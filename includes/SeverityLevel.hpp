@@ -23,7 +23,7 @@ namespace HaSLL {
  * @brief Seretiy logging levels in hierarchical order.
  *
  * Heighest order takes presidence. For example, if logging level is set to
- * INFO, DEBUG and TRACE messages will not be show, whereas INFO, WARNNING,
+ * INFO, DEBUG and TRACE messages will not be show, whereas INFO, WARNING,
  * ERROR and CRITICAL will be.
  *
  */
@@ -31,7 +31,7 @@ enum class SeverityLevel {
   TRACE, /*!< Severity level 0 */
   DEBUG, /*!< Severity level 1 */
   INFO, /*!< Severity level 2 */
-  WARNNING, /*!< Severity level 3 */
+  WARNING, /*!< Severity level 3 */
   ERROR, /*!< Severity level 4 */
   CRITICAL, /*!< Severity level 5 */
   OFF /*!< Disables logging */
@@ -55,7 +55,7 @@ inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
     return spdlog::level::info;
   case SeverityLevel::TRACE:
     return spdlog::level::trace;
-  case SeverityLevel::WARNNING:
+  case SeverityLevel::WARNING:
     return spdlog::level::warn;
   case SeverityLevel::OFF:
   default:

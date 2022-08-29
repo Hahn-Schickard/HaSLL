@@ -25,7 +25,7 @@ string levelToString(SeverityLevel level) {
   case SeverityLevel::INFO: {
     return "info";
   }
-  case SeverityLevel::WARNNING: {
+  case SeverityLevel::WARNING: {
     return "warning";
   }
   case SeverityLevel::ERROR: {
