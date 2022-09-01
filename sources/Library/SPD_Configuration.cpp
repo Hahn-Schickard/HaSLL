@@ -1,6 +1,7 @@
-#include "Configuration.hpp"
+#include "SPD_Configuration.hpp"
 
 using namespace std;
+using namespace HaSLI;
 
 namespace HaSLL {
 
@@ -16,22 +17,35 @@ static constexpr auto DEFAULT_MAX_FILE_SIZE = 100;
 static constexpr auto DEFAULT_FLUSH_PERIOD = -1;
 
 Configuration::Configuration()
-    : Configuration(DEFAULT_LOGFILE_LOC, DEFAULT_LOGFILE_NAME,
-          DEFAULT_LOGGING_PATTERN, DEFAULT_LOGGING_LEVEL,
-          DEFAULT_LOG_TO_CONSOLE, DEFAULT_QUEUE_SIZE, DEFAULT_THREAD_COUNT,
-          DEFAULT_MAX_FILE_COUNT, DEFAULT_MAX_FILE_SIZE, DEFAULT_FLUSH_PERIOD) {
-}
+    : Configuration(DEFAULT_LOGFILE_LOC,
+          DEFAULT_LOGFILE_NAME,
+          DEFAULT_LOGGING_PATTERN,
+          DEFAULT_LOGGING_LEVEL,
+          DEFAULT_LOG_TO_CONSOLE,
+          DEFAULT_QUEUE_SIZE,
+          DEFAULT_THREAD_COUNT,
+          DEFAULT_MAX_FILE_COUNT,
+          DEFAULT_MAX_FILE_SIZE,
+          DEFAULT_FLUSH_PERIOD) {}
 
-Configuration::Configuration(const std::string& logfile_path,
-    const std::string& logfile_name, const std::string& logging_pattern,
-    SeverityLevel logging_level, bool log_to_std, size_t queue_size,
-    size_t thread_count, size_t file_count, size_t file_size_in_MB,
+static constexpr auto MEGABYTE_MULTIPLIER = 1048576;
+
+Configuration::Configuration(std::string logfile_path,
+    std::string logfile_name,
+    std::string logging_pattern,
+    SeverityLevel logging_level,
+    bool log_to_std,
+    size_t queue_size,
+    size_t thread_count,
+    size_t file_count,
+    size_t file_size_in_MB,
     int64_t flush_period)
-    : logfile_path_(logfile_path), logfile_name_(logfile_name),
-      message_pattern_(logging_pattern), logging_level_(logging_level),
+    : logfile_path_(move(logfile_path)), logfile_name_(move(logfile_name)),
+      message_pattern_(move(logging_pattern)), logging_level_(logging_level),
       log_to_std_(log_to_std), queue_size_(queue_size),
       thread_count_(thread_count), file_count_(file_count),
-      file_size_(1024 * 1024 * file_size_in_MB), flush_period_(flush_period) {}
+      file_size_(MEGABYTE_MULTIPLIER * file_size_in_MB),
+      flush_period_(flush_period) {}
 
 std::string Configuration::getLogfilePath() const { return logfile_path_; }
 

@@ -1,4 +1,4 @@
-#include "ConfigSerializer.hpp"
+#include "SPD_ConfigSerializer.hpp"
 
 #include <fstream>
 #include <nlohmann/json.hpp>
@@ -7,6 +7,7 @@
 
 using namespace std;
 using namespace HaSLL;
+using namespace HaSLI;
 using json = nlohmann::json;
 
 namespace nlohmann {
@@ -36,9 +37,16 @@ void from_json(const json& j, Configuration& config) {
   size_t file_count = j.at("maximum_file_count").get<size_t>();
   size_t file_size = j.at("maximum_file_size_MB").get<size_t>();
   int64_t flush_period = j.at("flush_period").get<int64_t>();
-  config = Configuration(logfile_path, logfile_name, logging_pattern,
-      logging_level, log_to_std, queue_size, thread_count, file_count,
-      file_size, flush_period);
+  config = Configuration(logfile_path,
+      logfile_name,
+      logging_pattern,
+      logging_level,
+      log_to_std,
+      queue_size,
+      thread_count,
+      file_count,
+      file_size,
+      flush_period);
 }
 
 } // namespace nlohmann

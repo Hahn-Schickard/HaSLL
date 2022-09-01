@@ -1,15 +1,17 @@
 /**
- * @file Utility.hpp
+ * @file SPD_SeverityLevel.hpp
  * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
  * @version 0.1
- * @date 2019-11-28
+ * @date 2022-09-01
  *
- * @copyright Copyright (c) 2019
+ * @copyright Copyright (c) 2022
  *
  */
-#ifndef __LOGGER_UTILITY_FUNCTIONS_
-#define __LOGGER_UTILITY_FUNCTIONS_
 
+#ifndef __SPD_LOGGER_UTILITY_FUNCTIONS_
+#define __SPD_LOGGER_UTILITY_FUNCTIONS_
+
+#include "Logger.hpp"
 #include "spdlog/common.h"
 
 /**
@@ -18,24 +20,7 @@
  *
  */
 namespace HaSLL {
-/**
- * @enum SeverityLevelEnum
- * @brief Seretiy logging levels in hierarchical order.
- *
- * Heighest order takes presidence. For example, if logging level is set to
- * INFO, DEBUG and TRACE messages will not be show, whereas INFO, WARNING,
- * ERROR and CRITICAL will be.
- *
- */
-enum class SeverityLevel {
-  TRACE, /*!< Severity level 0 */
-  DEBUG, /*!< Severity level 1 */
-  INFO, /*!< Severity level 2 */
-  WARNING, /*!< Severity level 3 */
-  ERROR, /*!< Severity level 4 */
-  CRITICAL, /*!< Severity level 5 */
-  OFF /*!< Disables logging */
-};
+using namespace HaSLI;
 
 /**
  * @brief converts the generic SeverityLevel into spdlog specific enum value
@@ -43,7 +28,7 @@ enum class SeverityLevel {
  * @param level
  * @return spdlog::level::level_enum
  */
-inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
+inline spdlog::level::level_enum getLoggingLevel(SeverityLevel level) {
   switch (level) {
   case SeverityLevel::CRITICAL:
     return spdlog::level::critical;
@@ -65,4 +50,4 @@ inline spdlog::level::level_enum getSPDLogLevel(SeverityLevel level) {
 
 } // namespace HaSLL
 
-#endif //__LOGGER_UTILITY_FUNCTIONS_
+#endif //__SPD_LOGGER_UTILITY_FUNCTIONS_

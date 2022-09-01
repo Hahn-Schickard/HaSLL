@@ -1,7 +1,17 @@
+/**
+ * @file SPD_ConfigSerializer.hpp
+ * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
+ * @version 0.1
+ * @date 2022-09-01
+ *
+ * @copyright Copyright (c) 2022
+ *
+ */
+
 #ifndef __LOGGER_CONFIG_JSON_SERIALIZER_
 #define __LOGGER_CONFIG_JSON_SERIALIZER_
 
-#include "Configuration.hpp"
+#include "SPD_Configuration.hpp"
 
 #include <string>
 

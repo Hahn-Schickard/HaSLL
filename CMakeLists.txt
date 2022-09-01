@@ -36,6 +36,7 @@ endif()
 list(APPEND DEPENDENCIES_LIST
             spdlog
             nlohmann_json
+            fmt
 )
 #@- ========================= END OF USER CONFIGURATION ============================
 

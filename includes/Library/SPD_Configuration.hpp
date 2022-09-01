@@ -1,7 +1,17 @@
+/**
+ * @file SPD_Configuration.hpp
+ * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
+ * @version 0.1
+ * @date 2022-09-01
+ *
+ * @copyright Copyright (c) 2022
+ *
+ */
+
 #ifndef __HASLL_LOGGER_REPOSITORY_CONFIGURATION_HPP
 #define __HASLL_LOGGER_REPOSITORY_CONFIGURATION_HPP
 
-#include "SeverityLevel.hpp"
+#include "SPD_SeverityLevel.hpp"
 
 #include <string>
 
@@ -10,19 +20,7 @@ namespace HaSLL {
  * @brief Logger Configuration Container
  *
  */
-class Configuration {
-  std::string logfile_path_;
-  std::string logfile_name_;
-  std::string message_pattern_;
-  SeverityLevel logging_level_;
-  bool log_to_std_;
-  size_t queue_size_;
-  size_t thread_count_;
-  size_t file_count_;
-  size_t file_size_;
-  int64_t flush_period_;
-
-public:
+struct Configuration {
   Configuration();
   /**
    * @brief Construct a new Logger Config object
@@ -35,10 +33,15 @@ public:
    * @param file_count
    * @param file_size_in_MB
    */
-  Configuration(const std::string& logfile_path,
-      const std::string& logfile_name, const std::string& logging_pattern,
-      SeverityLevel logging_level, bool log_to_std, size_t queue_size,
-      size_t thread_count, size_t file_count, size_t file_size_in_MB,
+  Configuration(std::string logfile_path,
+      std::string logfile_name,
+      std::string logging_pattern,
+      SeverityLevel logging_level,
+      bool log_to_std,
+      size_t queue_size,
+      size_t thread_count,
+      size_t file_count,
+      size_t file_size_in_MB,
       int64_t flush_period);
   /**
    * @brief Get the path to the logging life
@@ -105,6 +108,18 @@ public:
   size_t getFileSize() const;
 
   int64_t getFlushPeriod() const;
+
+private:
+  std::string logfile_path_;
+  std::string logfile_name_;
+  std::string message_pattern_;
+  SeverityLevel logging_level_;
+  bool log_to_std_;
+  size_t queue_size_;
+  size_t thread_count_;
+  size_t file_count_;
+  size_t file_size_;
+  int64_t flush_period_;
 };
 } // namespace HaSLL
 

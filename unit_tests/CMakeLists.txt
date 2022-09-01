@@ -16,7 +16,7 @@ target_sources(${THIS} PRIVATE
 
 target_link_libraries(${THIS} PUBLIC
                               GTest::GTest
-                              Logger
+                              ${PROJECT_NAME}_Library
                               stdc++fs
 )
 

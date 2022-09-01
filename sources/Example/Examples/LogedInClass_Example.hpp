@@ -2,7 +2,7 @@
 #define __HASSL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
-#include "LoggerRepository.hpp"
+#include "LoggerManager.hpp"
 
 #include <memory>
 #include <typeinfo>
@@ -11,14 +11,13 @@ namespace HaSLL {
 class ExampleLogableClass {
 public:
   ExampleLogableClass()
-      : logger_(LoggerRepository::getInstance().registerLoger(
-            "ExampleLogbableClass")) {
+      : logger_(LoggerManager::registerLogger("ExampleLogbableClass")) {
     logger_->log(SeverityLevel::DEBUG,
         "You can use typeid(), to get the class name: {} as the name "
         "of the logger",
         typeid(this).name());
     logger_->log(SeverityLevel::WARNING,
-        "Be careful though! typeid() dos not have a standard output! It "
+        "Be careful though! typeid() does not have a standard output! It "
         "might give you a mangled result or even an empty string!");
     logger_->log(SeverityLevel::INFO,
         "You could use __func__ macro to get the name: {} instead. "
@@ -40,32 +39,32 @@ public:
     logger_->log(SeverityLevel::INFO,
         "It will be automatically destroyed once "
         "it runs out of the Dtor scope!");
+    logger_->log(SeverityLevel::INFO,
+        "If you are using Logger as a class field, you will have to call the "
+        "Logger::deregister() method to cleanup logger resources!");
+    logger_->deregister();
   }
 
 private:
-  std::shared_ptr<Logger> logger_;
+  LoggerPtr logger_;
 };
 
-struct LogedInClass_Example : ExampleInterface {
+struct LoggedInClass_Example : ExampleInterface {
 
-  LogedInClass_Example()
-      : logger(LoggerRepository::getInstance().registerLoger(
-            LoggerRepository::getInstance().getTypeName(this))) {}
+  LoggedInClass_Example() : logger(LoggerManager::registerTypedLogger(this)) {}
 
-  ~LogedInClass_Example() {
-    logger->log(
-        SeverityLevel::INFO, "Logging after the logable object cleanup.");
-    logger->flushMessages();
+  ~LoggedInClass_Example() {
+    logger->log(SeverityLevel::INFO, "You can log during destruction as well!");
+    logger->deregister();
   }
 
   void run() {
-    logger->log(SeverityLevel::INFO, "Logging inside classes: ");
-
-    ExampleLogableClass example = ExampleLogableClass();
+    auto example = ExampleLogableClass();
     example.doSomeStuff();
   }
 
-  std::shared_ptr<Logger> logger;
+private:
+  LoggerPtr logger;
 };
 } // namespace HaSLL
 

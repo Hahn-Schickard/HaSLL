@@ -1,10 +1,12 @@
-#include "ConfigSerializer.hpp"
+#include "SPD_ConfigSerializer.hpp"
 
 #include <filesystem>
 #include <gtest/gtest.h>
 
 using namespace std;
 using namespace HaSLL;
+
+// NOLINTBEGIN
 
 TEST(ConfigParserTests, throwsAnExceptionOnNonExostantConfig) {
   EXPECT_THROW(deserializeConfig("nonExistant.json"), system_error);
@@ -78,3 +80,5 @@ TEST(ConfigParserTests, canDeserializeConfig) {
   EXPECT_EQ(config.getFileSize(), 209715200);
   EXPECT_EQ(config.getFlushPeriod(), 1);
 }
+
+// NOLINTEND

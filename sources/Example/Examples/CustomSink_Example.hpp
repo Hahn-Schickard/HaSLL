@@ -2,34 +2,44 @@
 #define __HASSL_LOGGER_CUSTOM_SINK_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
-#include "SinkInterface.hpp"
+#include "SPD_SinkInterface.hpp"
 
 #include <functional>
 #include <iostream>
 
 namespace HaSLL {
 
-void sinkOutput(std::string msg) { std::cout << msg; }
+void sinkOutput(std::string msg) {
+  // @attention It is not a good idea to use a cout/cerr stream in Custom sink
+  // implementations, since these streams are used when Log to Standard Output
+  // is activated, but for simplicities sake, we use it here as an example. Take
+  // note, it is even worse idea when using Async logging, since a data race
+  // could cause a seg fault
+  std::cout << "Custom Sink: " << msg;
+}
 
 void flushStream() { std::cout << std::flush; }
 
 struct CustomSink_Example : ExampleInterface {
-  CustomSink_Example(std::string formatting_pattern) {
+  CustomSink_Example(
+      SPD_LoggerRepositoryPtr registry, std::string formatting_pattern)
+      : logger_registry_(registry) {
 #ifdef ASYNC_LOGGING
-    custom_sink = std::make_shared<SinkInterface_mt>(
-        formatting_pattern, std::bind(&sinkOutput, std::placeholders::_1),
+    custom_sink = std::make_shared<SinkInterface_mt>(formatting_pattern,
+        std::bind(&sinkOutput, std::placeholders::_1),
         std::bind(&flushStream));
 #else
-    custom_sink = std::make_shared<SinkInterface_st>(
-        formatting_pattern, std::bind(&sinkOutput, std::placeholders::_1),
+    custom_sink = std::make_shared<SinkInterface_st>(formatting_pattern,
+        std::bind(&sinkOutput, std::placeholders::_1),
         std::bind(&flushStream));
 #endif
   }
 
-  void run() { LoggerRepository::registerSink(custom_sink); }
+  void run() { logger_registry_->registerSink(custom_sink); }
 
 private:
-  std::shared_ptr<spdlog::sinks::sink> custom_sink;
+  SPD_LoggerRepositoryPtr logger_registry_;
+  SPD_Logger::SinkPtr custom_sink;
 };
 } // namespace HaSLL
 

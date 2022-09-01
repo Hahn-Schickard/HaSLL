@@ -17,7 +17,8 @@ target_sources(${THIS} PRIVATE
 )
 
 target_link_libraries(${THIS} PRIVATE 
-                              Logger
+                              ${PROJECT_NAME}_Library
+                              fmt::fmt
 )
 
 if(ENABLE_ASYNC_LOGGING)
