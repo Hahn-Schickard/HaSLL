@@ -20,6 +20,11 @@ LoggerPtr LoggerRepoInterface::getLogger(const std::string&) {
       "Called base implementation of LoggerRepoInterface::getLogger");
 }
 
+LoggerRepoInterface::LoggerMap LoggerRepoInterface::getLoggers() {
+  throw runtime_error(
+      "Called base implementation of LoggerRepoInterface::getLoggers");
+}
+
 void LoggerRepoInterface::configurePattern(const std::string&) {
   throw runtime_error(
       "Called base implementation of LoggerRepoInterface::configurePattern");

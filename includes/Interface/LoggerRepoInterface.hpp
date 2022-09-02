@@ -13,11 +13,14 @@
 
 #include "Logger.hpp"
 
+#include <map>
 #include <memory>
 
 namespace HaSLI {
 
 struct LoggerRepoInterface {
+  using LoggerMap = std::unordered_map<std::string, LoggerPtr>;
+
   virtual ~LoggerRepoInterface() = default;
 
   virtual LoggerPtr registerLogger(const std::string&, Logger::Deregistrator);
@@ -25,6 +28,8 @@ struct LoggerRepoInterface {
   virtual void deregisterLogger(const std::string&);
 
   virtual LoggerPtr getLogger(const std::string&);
+
+  virtual LoggerMap getLoggers();
 
   virtual void configurePattern(const std::string&);
 

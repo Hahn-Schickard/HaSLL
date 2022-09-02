@@ -55,6 +55,8 @@ namespace HaSLL {
  *
  */
 struct SPD_LoggerRepository : LoggerRepoInterface {
+  using LoggerMap = LoggerRepoInterface::LoggerMap;
+
   /**
    * @brief Initializes the repository with default configuration:
    *
@@ -127,6 +129,8 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
   void deregisterLogger(const std::string& logger_name) override;
 
   LoggerPtr getLogger(const std::string& logger_name) override;
+
+  LoggerMap getLoggers() override;
 
   void configurePattern(const std::string& logging_pattern) override;
 

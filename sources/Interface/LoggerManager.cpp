@@ -42,6 +42,15 @@ LoggerPtr LoggerManager::getLogger(const string& name) {
   }
 }
 
+LoggerManager::LoggerMap LoggerManager::getLoggers() {
+  if (repo_) {
+    return repo_->getLoggers();
+  } else {
+    auto error_msg = string("Could not get Loggers ") + NO_REPO_SET_MSG;
+    throw runtime_error(error_msg);
+  }
+}
+
 void LoggerManager::configurePattern(const string& logging_pattern) {
   if (repo_) {
     repo_->configurePattern(logging_pattern);

@@ -18,6 +18,8 @@
 namespace HaSLI {
 
 struct LoggerManager {
+  using LoggerMap = LoggerRepoInterface::LoggerMap;
+
   /**
    * @brief Initialises the LoggerManager with a given repo implementation
    *
@@ -78,6 +80,8 @@ struct LoggerManager {
    * @return LoggerPtr
    */
   static LoggerPtr getLogger(const std::string&);
+
+  static LoggerMap getLoggers();
 
   /**
    * @brief Changes the global logging pattern

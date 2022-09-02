@@ -148,6 +148,17 @@ LoggerPtr SPD_LoggerRepository::getLogger(const std::string& logger_name) {
   }
 }
 
+SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
+#ifdef ASYNC_LOGGING
+  lock_guard<mutex> guard(logger_Mx);
+#endif
+  SPD_LoggerRepository::LoggerMap result;
+  for (auto logger_pair : loggers_) {
+    result.emplace(logger_pair.first, logger_pair.second);
+  }
+  return result;
+}
+
 void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_Mx);
