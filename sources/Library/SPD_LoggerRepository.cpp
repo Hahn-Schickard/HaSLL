@@ -153,7 +153,7 @@ SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
   lock_guard<mutex> guard(logger_Mx);
 #endif
   SPD_LoggerRepository::LoggerMap result;
-  for (auto logger_pair : loggers_) {
+  for (const auto& logger_pair : loggers_) {
     result.emplace(logger_pair.first, logger_pair.second);
   }
   return result;
