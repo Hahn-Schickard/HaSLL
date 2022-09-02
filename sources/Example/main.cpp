@@ -42,32 +42,36 @@ int main() {
   auto logger = LoggerManager::registerLogger("Main");
   queue<ExampleInterfacePtr> examples_queue;
 
-  logger->info("Example showcase started!");
+  try {
+    logger->info("Example showcase started!");
 
-  examples_queue.push(make_shared<Simple_Example>());
-  examples_queue.push(make_shared<LoggedInClass_Example>());
-  examples_queue.push(make_shared<RAII_Example>());
-  examples_queue.push(make_shared<GlobalPattern_Example>(logger));
-  examples_queue.push(
-      make_shared<CustomSink_Example>(logger_repo, "[%H:%M:%S:%e] %v"));
+    examples_queue.push(make_shared<Simple_Example>());
+    examples_queue.push(make_shared<LoggedInClass_Example>());
+    examples_queue.push(make_shared<RAII_Example>());
+    examples_queue.push(make_shared<GlobalPattern_Example>(logger));
+    examples_queue.push(
+        make_shared<CustomSink_Example>(logger_repo, "[%H:%M:%S:%e] %v"));
 
-  logger->log(SeverityLevel::CRITICAL,
-      "Welcome to a frontend library for the spdlog! Logging library "
-      "for most of your needs (^-°)");
-  logger->log(SeverityLevel::INFO,
-      "This binary showcases various uses for this library. Each "
-      "example is separated into its own unit to provide a simple to "
-      "understand and structured explanation.");
-  logger->log(SeverityLevel::DEBUG,
-      "This showcase uses a configuration file at: {} with the "
-      "following settings: \n {}",
-      CONFIG_PATH,
-      getConfigAsString());
+    logger->log(SeverityLevel::CRITICAL,
+        "Welcome to a frontend library for the spdlog! Logging library "
+        "for most of your needs (^-°)");
+    logger->log(SeverityLevel::INFO,
+        "This binary showcases various uses for this library. Each "
+        "example is separated into its own unit to provide a simple to "
+        "understand and structured explanation.");
+    logger->log(SeverityLevel::DEBUG,
+        "This showcase uses a configuration file at: {} with the "
+        "following settings: \n {}",
+        CONFIG_PATH,
+        getConfigAsString());
 
-  while (!examples_queue.empty()) {
-    auto example = examples_queue.front();
-    examples_queue.pop();
-    example->run();
+    while (!examples_queue.empty()) {
+      auto example = examples_queue.front();
+      examples_queue.pop();
+      example->run();
+    }
+  } catch (exception& ex) {
+    cerr << ex.what() << endl;
   }
 
   LoggerManager::terminate();
