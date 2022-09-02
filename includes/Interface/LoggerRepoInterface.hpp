@@ -13,8 +13,8 @@
 
 #include "Logger.hpp"
 
-#include <map>
 #include <memory>
+#include <unordered_map>
 
 namespace HaSLI {
 

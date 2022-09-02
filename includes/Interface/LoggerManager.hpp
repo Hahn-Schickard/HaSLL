@@ -14,6 +14,7 @@
 #include "LoggerRepoInterface.hpp"
 
 #include <memory>
+#include <unordered_map>
 
 namespace HaSLI {
 
