@@ -5,6 +5,7 @@ Checks: >
   clang-analyzer-*,
   modernize-*,
   -modernize-use-trailing-return-type,
+  -modernize-avoid-bind,
   performance-*,
   portability-*,
   readability-*,
