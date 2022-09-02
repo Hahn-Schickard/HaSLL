@@ -105,7 +105,10 @@ SPD_LoggerRepository::SPD_LoggerRepository(const Configuration& config) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
     }
 #endif
-    configure(config.getLoggingLevel(), config.getLoggingPattern());
+    global_level_ = config.getLoggingLevel();
+    spdlog::set_level(getLoggingLevel(global_level_));
+    previous_pattern_ = config.getLoggingPattern();
+    spdlog::set_pattern(previous_pattern_);
   } catch (exception const& e) {
     throw runtime_error(e.what());
   }
@@ -185,13 +188,8 @@ void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
 }
 
 void SPD_LoggerRepository::configureLevel(SeverityLevel level) {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
-#endif
   global_level_ = level;
-  for (const auto& logger_pair : loggers_) {
-    logger_pair.second->configure(global_level_);
-  }
+  spdlog::set_level(getLoggingLevel(global_level_));
 #ifdef ASYNC_LOGGING
 #undef SPDLOG_ACTIVE_LEVEL
 #define SPDLOG_ACTIVE_LEVEL getLoggingLevel(level);
@@ -199,14 +197,8 @@ void SPD_LoggerRepository::configureLevel(SeverityLevel level) {
 }
 
 void SPD_LoggerRepository::configurePattern(const string& logging_pattern) {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
-#endif
-  if (previous_pattern_ != logging_pattern) {
-    for (auto& sink : sinks_) {
-      sink->set_pattern(logging_pattern);
-    }
-  }
+  previous_pattern_ = logging_pattern;
+  spdlog::set_pattern(previous_pattern_);
 }
 
 void SPD_LoggerRepository::configure(
