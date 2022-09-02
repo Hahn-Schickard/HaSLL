@@ -16,5 +16,9 @@ int main(int argc, char** argv) {
   LoggerManager::initialise(logger_repo);
 
   testing::InitGoogleTest(&argc, argv);
-  return RUN_ALL_TESTS();
+  auto status = RUN_ALL_TESTS();
+
+  LoggerManager::terminate();
+
+  return status;
 }
