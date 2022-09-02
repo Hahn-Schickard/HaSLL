@@ -6,7 +6,7 @@ using namespace HaSLI;
 using namespace std;
 
 LoggerPtr LoggerRepoInterface::registerLogger(
-    const std::string&, Logger::Deregistrator) {
+    const std::string&, Logger::Deregistrator) { // NOLINT
   throw runtime_error(
       "Called base implementation of LoggerRepoInterface::registerLogger");
 }

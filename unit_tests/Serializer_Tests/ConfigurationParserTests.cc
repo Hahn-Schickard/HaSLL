@@ -8,10 +8,12 @@ using namespace HaSLL;
 
 // NOLINTBEGIN
 
+// NOLINTNEXTLINE
 TEST(ConfigParserTests, throwsAnExceptionOnNonExostantConfig) {
   EXPECT_THROW(deserializeConfig("nonExistant.json"), system_error);
 }
 
+// NOLINTNEXTLINE
 TEST(ConfigParserTests, throwsAnExceptionOnBadSetting) {
   string test_config = filesystem::current_path()
                            .append("bad_log_to_standard_output_setting.json")
@@ -55,6 +57,7 @@ TEST(ConfigParserTests, throwsAnExceptionOnBadSetting) {
   EXPECT_THROW(deserializeConfig(test_config), exception);
 }
 
+// NOLINTNEXTLINE
 TEST(ConfigParserTests, fallsBackToTraceLevelOnTypo) {
   string test_config = filesystem::current_path()
                            .append("typo_in_logging_level_setting.json")
@@ -64,6 +67,7 @@ TEST(ConfigParserTests, fallsBackToTraceLevelOnTypo) {
   EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::TRACE);
 }
 
+// NOLINTNEXTLINE
 TEST(ConfigParserTests, canDeserializeConfig) {
   string test_config =
       filesystem::current_path().append("passing1.json").string();
@@ -80,5 +84,4 @@ TEST(ConfigParserTests, canDeserializeConfig) {
   EXPECT_EQ(config.getFileSize(), 209715200);
   EXPECT_EQ(config.getFlushPeriod(), 1);
 }
-
 // NOLINTEND

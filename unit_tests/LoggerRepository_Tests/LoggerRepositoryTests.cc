@@ -22,6 +22,7 @@ struct MockSink {
   MOCK_METHOD0(flushStream, void());
 };
 
+// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterLogger) {
   auto logger = LoggerManager::registerLogger("Test Logger 1");
 
@@ -29,6 +30,7 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
   EXPECT_EQ(logger->getName(), "Test Logger 1");
 }
 
+// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canChangePattern) {
   LoggerManager::configurePattern("%v");
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
@@ -48,6 +50,7 @@ TEST(LoggerRepositoryTests, canChangePattern) {
   EXPECT_EQ(logged_msg, "Hello world!");
 }
 
+// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canDeregisterLogger) {
   auto logger = LoggerManager::registerLogger("Test Logger 2");
 
@@ -66,6 +69,7 @@ public:
   LoggerPtr logger;
 };
 
+// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   ClassWithLogging* loggable_class = new ClassWithLogging();
 
@@ -76,6 +80,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   EXPECT_THROW(LoggerManager::getLogger("ClassWithLogging"), out_of_range);
 }
 
+// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   MockSink mock_sink;
   shared_ptr<spdlog::sinks::sink> custom_sink;
