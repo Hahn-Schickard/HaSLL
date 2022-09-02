@@ -71,7 +71,7 @@ public:
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
-  ClassWithLogging* loggable_class = new ClassWithLogging();
+  auto* loggable_class = new ClassWithLogging();
 
   EXPECT_NE(loggable_class->logger, nullptr);
   EXPECT_EQ(loggable_class->logger->getName(), "ClassWithLogging");
