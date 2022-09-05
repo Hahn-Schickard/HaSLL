@@ -6,19 +6,28 @@
 using namespace HaSLI;
 using namespace std;
 
-void LoggerManager::initialise(LoggerRepoPtr repo) { repo_ = move(repo); }
+RepoNotSet::RepoNotSet()
+    : runtime_error("Logger Repository is not initialized.") {}
+
+RepoNotSet::RepoNotSet(const std::string& message)
+    : runtime_error(message + ". No logger repository initialized.") {}
+
+void LoggerManager::initialise(LoggerRepoPtr repo) {
+  if (!repo_) {
+    repo_ = move(repo);
+  } else {
+    throw logic_error("Logger Repository is already initialized");
+  }
+}
 
 void LoggerManager::terminate() { repo_.reset(); }
-
-const static auto NO_REPO_SET_MSG = ". No logger repository initialized.";
 
 LoggerPtr LoggerManager::registerLogger(const string& name) {
   if (repo_) {
     return repo_->registerLogger(name,
         [](const string& name) { LoggerManager::deregisterLogger(name); });
   } else {
-    auto error_msg = "Could not register Logger " + name + NO_REPO_SET_MSG;
-    throw runtime_error(error_msg);
+    throw RepoNotSet("Could not register Logger " + name);
   }
 }
 
@@ -37,8 +46,7 @@ LoggerPtr LoggerManager::getLogger(const string& name) {
   if (repo_) {
     return repo_->getLogger(name);
   } else {
-    auto error_msg = "Could not get Logger " + name + NO_REPO_SET_MSG;
-    throw runtime_error(error_msg);
+    throw RepoNotSet("Could not get Logger " + name);
   }
 }
 
@@ -46,8 +54,7 @@ LoggerManager::LoggerMap LoggerManager::getLoggers() {
   if (repo_) {
     return repo_->getLoggers();
   } else {
-    auto error_msg = string("Could not get Loggers ") + NO_REPO_SET_MSG;
-    throw runtime_error(error_msg);
+    throw RepoNotSet("Could not get registered Loggers");
   }
 }
 
@@ -55,9 +62,7 @@ void LoggerManager::configurePattern(const string& logging_pattern) {
   if (repo_) {
     repo_->configurePattern(logging_pattern);
   } else {
-    auto error_msg =
-        string("Could not configure logging pattern ") + NO_REPO_SET_MSG;
-    throw runtime_error(error_msg);
+    throw RepoNotSet("Could not configure logging pattern");
   }
 }
 
@@ -65,13 +70,17 @@ void LoggerManager::configureLevel(SeverityLevel level) {
   if (repo_) {
     repo_->configureLevel(level);
   } else {
-    auto error_msg =
-        string("Could not configure logging level ") + NO_REPO_SET_MSG;
-    throw runtime_error(error_msg);
+    throw RepoNotSet("Could not configure logging level");
   }
 }
 
-LoggerRepoPtr LoggerManager::getRepo() { return repo_; }
+LoggerRepoPtr LoggerManager::getRepo() {
+  if (repo_) {
+    return repo_;
+  } else {
+    throw RepoNotSet();
+  }
+}
 
 string LoggerManager::demangle(const type_info& type) {
   string type_name = type.name();

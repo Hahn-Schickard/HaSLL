@@ -14,24 +14,44 @@
 #include "LoggerRepoInterface.hpp"
 
 #include <memory>
+#include <stdexcept>
 #include <unordered_map>
 
 namespace HaSLI {
 
+struct RepoNotSet : std::runtime_error {
+  RepoNotSet();
+  RepoNotSet(const std::string& message);
+};
+
+/**
+ * @brief Global Logger Manager. This class is used as a primary interface to
+ * obtain and manage Loggers.
+ *
+ * For this class to be functional, a valid LoggerRepoInterface implementation
+ * must be provided via void initialise(LoggerRepoPtr) method, BEFORE any
+ * loggers are registered.
+ *
+ */
 struct LoggerManager {
   using LoggerMap = LoggerRepoInterface::LoggerMap;
 
   /**
    * @brief Initialises the LoggerManager with a given repo implementation
    *
-   * @attention This method MUST be called before any other method is used.
+   * @attention This method MUST be called before any other method is used. It
+   * is generally advised to call this method in your main entry function,
+   * before any loggers are registered.
+   *
+   * @throws std::logic_error - if Logger Repository is already set
    *
    * @param repo
    */
   static void initialise(LoggerRepoPtr repo);
 
   /**
-   * @brief Destroys the internal logger repository
+   * @brief Destroys the internal logger repository. This call does not destroy
+   * any of the registered loggers.
    *
    */
   static void terminate();
@@ -47,6 +67,7 @@ struct LoggerManager {
    * @brief Registers a new logger with a given name to the logger repository
    *
    * @throws std::runtime_error if base implementation is called
+   * @throws RepoNotSet if no logger repository has been set
    *
    * @return LoggerPtr
    */
@@ -57,6 +78,7 @@ struct LoggerManager {
    * as a name
    *
    * @throws std::runtime_error if base implementation is called
+   * @throws RepoNotSet if no logger repository has been set
    *
    * @tparam T
    * @return LoggerPtr
@@ -70,6 +92,7 @@ struct LoggerManager {
    *
    * @throws std::runtime_error if base implementation is called
    * @throws std::out_of_range if given logger name was not found
+   * @throws RepoNotSet if no logger repository has been set
    */
   static void deregisterLogger(const std::string&);
 
@@ -77,17 +100,26 @@ struct LoggerManager {
    * @brief Tries to find a logger with a given name.
    *
    * @throws std::out_of_range if given logger name was not found
+   * @throws RepoNotSet if no logger repository has been set
    *
    * @return LoggerPtr
    */
   static LoggerPtr getLogger(const std::string&);
 
+  /**
+   * @brief Get all of the managed loggers
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @return LoggerMap
+   */
   static LoggerMap getLoggers();
 
   /**
    * @brief Changes the global logging pattern
    *
-   * This method is thread save, if @ref ASYNC_LOGGING is activated.
+   * @throws RepoNotSet if no logger repository has been set
    *
    * @param logging_pattern
    */
@@ -96,10 +128,22 @@ struct LoggerManager {
   /**
    * @brief Changes the global logging pattern for all managed loggers
    *
+   * @throws RepoNotSet if no logger repository has been set
+   *
    * @param level
    */
   static void configureLevel(SeverityLevel level);
 
+  /**
+   * @brief Get the hosted LoggerRepoInterface implementation
+   *
+   * Use dynamic_pointer_cast<IMPLEMENTATION_TYPE>(LoggerRepoPtr) to resolve the
+   * implementation
+   *
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @return LoggerRepoPtr
+   */
   static LoggerRepoPtr getRepo();
 
 private:
