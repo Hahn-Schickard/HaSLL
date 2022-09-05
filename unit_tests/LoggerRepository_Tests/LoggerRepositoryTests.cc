@@ -86,11 +86,11 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   shared_ptr<spdlog::sinks::sink> custom_sink;
   string formatting_pattern = "[%H:%M:%S:%e] %v";
 #ifdef ASYNC_LOGGING
-  custom_sink = make_shared<SinkInterface_mt>(formatting_pattern,
+  custom_sink = make_shared<SPD_SinkInterface_mt>(formatting_pattern,
       bind(&MockSink::sinkOutput, &mock_sink, placeholders::_1),
       bind(&MockSink::flushStream, &mock_sink));
 #else
-  custom_sink = make_shared<SinkInterface_st>(formatting_pattern,
+  custom_sink = make_shared<SPD_SinkInterface>(formatting_pattern,
       bind(&MockSink::sinkOutput, &mock_sink, placeholders::_1),
       bind(&MockSink::flushStream, &mock_sink));
 #endif

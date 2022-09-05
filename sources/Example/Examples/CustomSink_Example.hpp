@@ -25,11 +25,11 @@ struct CustomSink_Example : ExampleInterface {
       SPD_LoggerRepositoryPtr registry, std::string formatting_pattern)
       : logger_registry_(registry) {
 #ifdef ASYNC_LOGGING
-    custom_sink = std::make_shared<SinkInterface_mt>(formatting_pattern,
+    custom_sink = std::make_shared<SPD_SinkInterface_mt>(formatting_pattern,
         std::bind(&sinkOutput, std::placeholders::_1),
         std::bind(&flushStream));
 #else
-    custom_sink = std::make_shared<SinkInterface_st>(formatting_pattern,
+    custom_sink = std::make_shared<SPD_SinkInterface_st>(formatting_pattern,
         std::bind(&sinkOutput, std::placeholders::_1),
         std::bind(&flushStream));
 #endif
