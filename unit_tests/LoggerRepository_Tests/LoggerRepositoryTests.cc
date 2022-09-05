@@ -32,7 +32,7 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canChangePattern) {
-  LoggerManager::configurePattern("%v");
+  LoggerManager::configure("%v");
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   logger->log(SeverityLevel::CRITICAL, "Hello world!");
 #ifdef ASYNC_LOGGING

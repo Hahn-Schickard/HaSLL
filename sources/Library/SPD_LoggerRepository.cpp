@@ -187,7 +187,7 @@ void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
   }
 }
 
-void SPD_LoggerRepository::configureLevel(SeverityLevel level) {
+void SPD_LoggerRepository::configure(SeverityLevel level) {
   global_level_ = level;
   spdlog::set_level(getLoggingLevel(global_level_));
 #ifdef ASYNC_LOGGING
@@ -196,13 +196,7 @@ void SPD_LoggerRepository::configureLevel(SeverityLevel level) {
 #endif
 }
 
-void SPD_LoggerRepository::configurePattern(const string& logging_pattern) {
+void SPD_LoggerRepository::configure(const string& logging_pattern) {
   previous_pattern_ = logging_pattern;
   spdlog::set_pattern(previous_pattern_);
-}
-
-void SPD_LoggerRepository::configure(
-    SeverityLevel level, const string& logging_pattern) {
-  configureLevel(level);
-  configurePattern(logging_pattern);
 }

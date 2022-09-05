@@ -62,19 +62,28 @@ LoggerManager::LoggerMap LoggerManager::getLoggers() {
   }
 }
 
-void LoggerManager::configurePattern(const string& logging_pattern) {
+void LoggerManager::configure(const string& logging_pattern) {
   if (repo_) {
-    repo_->configurePattern(logging_pattern);
+    repo_->configure(logging_pattern);
   } else {
     throw RepoNotSet("Could not configure logging pattern");
   }
 }
 
-void LoggerManager::configureLevel(SeverityLevel level) {
+void LoggerManager::configure(SeverityLevel level) {
   if (repo_) {
-    repo_->configureLevel(level);
+    repo_->configure(level);
   } else {
     throw RepoNotSet("Could not configure logging level");
+  }
+}
+
+void LoggerManager::configure(
+    SeverityLevel level, const string& logging_pattern) {
+  if (repo_) {
+    repo_->configure(level, logging_pattern);
+  } else {
+    throw RepoNotSet("Could not configure logging level and pattern");
   }
 }
 

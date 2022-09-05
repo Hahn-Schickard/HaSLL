@@ -96,17 +96,6 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    */
   void deregisterSink(const SPD_Logger::SinkPtr& sink);
 
-  /**
-   * @brief Controls logging level and pattern for all of the registered loggers
-   *
-   * This method is thread save, if @ref ASYNC_LOGGING is activated.
-   *
-   * @param level
-   * @param logging_pattern
-   */
-  void configure(SeverityLevel level = SeverityLevel::DEBUG,
-      const std::string& logging_pattern = std::string());
-
   /* LoggerRepositoryInterface method implementation definitions */
 
   LoggerPtr registerLogger(const std::string& logger_name,
@@ -118,9 +107,9 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
 
   LoggerMap getLoggers() override;
 
-  void configurePattern(const std::string& logging_pattern) override;
+  void configure(const std::string& logging_pattern) override;
 
-  void configureLevel(SeverityLevel level) override;
+  void configure(SeverityLevel level) override;
 
 private:
   std::vector<SPD_Logger::SinkPtr> sinks_;

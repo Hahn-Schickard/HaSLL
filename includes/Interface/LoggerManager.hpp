@@ -131,7 +131,7 @@ struct LoggerManager {
    *
    * @param logging_pattern
    */
-  static void configurePattern(const std::string& logging_pattern);
+  static void configure(const std::string& logging_pattern);
 
   /**
    * @brief Changes the global logging pattern for all managed loggers
@@ -140,7 +140,17 @@ struct LoggerManager {
    *
    * @param level
    */
-  static void configureLevel(SeverityLevel level);
+  static void configure(SeverityLevel level);
+
+  /**
+   * @brief Configure both global logging level and log message format at the
+   * same time
+   *
+   * @param level
+   * @param logging_pattern
+   */
+  static void configure(
+      SeverityLevel level, const std::string& logging_pattern);
 
   /**
    * @brief Get the hosted LoggerRepoInterface implementation

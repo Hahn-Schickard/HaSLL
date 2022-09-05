@@ -29,8 +29,7 @@ struct GlobalPattern_Example : ExampleInterface {
     // to do their stuff.
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
 #endif
-    LoggerManager::configurePattern(
-        ">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
+    LoggerManager::configure(">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
     logger->log(SeverityLevel::INFO, "This is how the new pattern looks like!");
     external_logger->log(
         SeverityLevel::INFO, "It affects external things too!");

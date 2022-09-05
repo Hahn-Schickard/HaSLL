@@ -72,7 +72,7 @@ struct LoggerRepoInterface {
    * @throws std::runtime_error if base implementation is called
    *
    */
-  virtual void configurePattern(const std::string&);
+  virtual void configure(const std::string&);
 
   /**
    * @brief Configure the global logging level
@@ -80,7 +80,16 @@ struct LoggerRepoInterface {
    * @throws std::runtime_error if base implementation is called
    *
    */
-  virtual void configureLevel(SeverityLevel);
+  virtual void configure(SeverityLevel);
+
+  /**
+   * @brief Configure both global logging level and log message format at the
+   * same time
+   *
+   * @param level
+   * @param format
+   */
+  void configure(SeverityLevel level, const std::string& format);
 };
 
 using LoggerRepoPtr = std::shared_ptr<LoggerRepoInterface>;
