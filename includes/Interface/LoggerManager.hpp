@@ -19,13 +19,19 @@
 
 namespace HaSLI {
 
+/**
+ * @brief %Logger Repository Interface Not Set exception.
+ * Thrown by %Logger Manager when it has no valid logger repository interface
+ * implementation set
+ *
+ */
 struct RepoNotSet : std::runtime_error {
   RepoNotSet();
   RepoNotSet(const std::string& message);
 };
 
 /**
- * @brief Global Logger Manager. This class is used as a primary interface to
+ * @brief Global %Logger Manager. This class is used as a primary interface to
  * obtain and manage Loggers.
  *
  * For this class to be functional, a valid LoggerRepoInterface implementation

@@ -40,6 +40,11 @@ enum class SeverityLevel {
 
 std::string toString(SeverityLevel level);
 
+/**
+ * @brief A named logging class interface that allows the user to log various
+ * messages in a generic way
+ *
+ */
 struct Logger {
   using Deregistrator = std::function<void(std::string)>;
 

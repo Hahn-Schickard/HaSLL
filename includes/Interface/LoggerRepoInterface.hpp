@@ -18,6 +18,11 @@
 
 namespace HaSLI {
 
+/**
+ * @brief %Logger Repository Interface definition for custom logging mechanism
+ * implementations. Used by LoggerManager::initialise()
+ *
+ */
 struct LoggerRepoInterface {
   using LoggerMap = std::unordered_map<std::string, LoggerPtr>;
 
