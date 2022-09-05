@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __HASLL_LOGGER_REPOSITORY_CONFIGURATION_HPP
-#define __HASLL_LOGGER_REPOSITORY_CONFIGURATION_HPP
+#ifndef __HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP
+#define __HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP
 
 #include "SPD_SeverityLevel.hpp"
 
@@ -17,11 +17,11 @@
 
 namespace HaSLL {
 /**
- * @brief Logger Configuration Container
+ * @brief SPD Logger Repo %Configuration Container
  *
  */
-struct Configuration {
-  Configuration();
+struct SPD_Configuration {
+  SPD_Configuration();
   /**
    * @brief Construct a new Logger Config object
    *
@@ -33,7 +33,7 @@ struct Configuration {
    * @param file_count
    * @param file_size_in_MB
    */
-  Configuration(std::string logfile_path,
+  SPD_Configuration(std::string logfile_path,
       std::string logfile_name,
       std::string logging_pattern,
       SeverityLevel logging_level,
@@ -79,7 +79,7 @@ struct Configuration {
   bool logToSTD() const;
 
   /**
-   * @brief Returns the ammount of messages will be saved in a bavklog queue.
+   * @brief Returns the amount of messages will be saved in a backlog queue.
    * Used only for async logging
    *
    * @return size_t
@@ -123,4 +123,4 @@ private:
 };
 } // namespace HaSLL
 
-#endif //__HASLL_LOGGER_REPOSITORY_CONFIGURATION_HPP
+#endif //__HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP

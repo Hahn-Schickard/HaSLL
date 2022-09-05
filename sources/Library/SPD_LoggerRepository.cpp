@@ -81,7 +81,7 @@ void createDirectoryTree(const string& full_path) {
   }
 }
 
-SPD_LoggerRepository::SPD_LoggerRepository(const Configuration& config) {
+SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
   try {
     string directory_path = config.getLogfilePath();
     createDirectoryTree(formatPath(directory_path.c_str()));
@@ -115,7 +115,7 @@ SPD_LoggerRepository::SPD_LoggerRepository(const Configuration& config) {
 }
 
 SPD_LoggerRepository::SPD_LoggerRepository()
-    : SPD_LoggerRepository(Configuration()) {}
+    : SPD_LoggerRepository(SPD_Configuration()) {}
 
 SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}

@@ -26,7 +26,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
 )
 // clang-format on
 
-void from_json(const json& j, Configuration& config) {
+void from_json(const json& j, SPD_Configuration& config) {
   string logfile_path = j.at("logfile_path").get<string>();
   string logfile_name = j.at("logfile_name").get<string>();
   string logging_pattern = j.at("message_pattern").get<string>();
@@ -37,7 +37,7 @@ void from_json(const json& j, Configuration& config) {
   size_t file_count = j.at("maximum_file_count").get<size_t>();
   size_t file_size = j.at("maximum_file_size_MB").get<size_t>();
   int64_t flush_period = j.at("flush_period").get<int64_t>();
-  config = Configuration(logfile_path,
+  config = SPD_Configuration(logfile_path,
       logfile_name,
       logging_pattern,
       logging_level,
@@ -51,12 +51,12 @@ void from_json(const json& j, Configuration& config) {
 
 } // namespace nlohmann
 
-Configuration HaSLL::deserializeConfig(const string& file_path) {
+SPD_Configuration HaSLL::deserializeConfig(const string& file_path) {
   ifstream input_file_stream(file_path);
   if (input_file_stream) {
     nlohmann::json j;
     input_file_stream >> j;
-    return j.get<Configuration>();
+    return j.get<SPD_Configuration>();
   } else {
     throw system_error(make_error_code(errc::no_such_file_or_directory));
   }

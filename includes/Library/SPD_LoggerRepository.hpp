@@ -79,7 +79,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * @param configuration
    * @return SPD_LoggerRepository&
    */
-  SPD_LoggerRepository(const Configuration& config);
+  SPD_LoggerRepository(const SPD_Configuration& config);
 
   /**
    * @brief Tries to deserialize a file from a given filepath and initialize the

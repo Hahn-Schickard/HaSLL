@@ -16,8 +16,8 @@ static constexpr auto DEFAULT_MAX_FILE_COUNT = 25;
 static constexpr auto DEFAULT_MAX_FILE_SIZE = 100;
 static constexpr auto DEFAULT_FLUSH_PERIOD = -1;
 
-Configuration::Configuration()
-    : Configuration(DEFAULT_LOGFILE_LOC,
+SPD_Configuration::SPD_Configuration()
+    : SPD_Configuration(DEFAULT_LOGFILE_LOC,
           DEFAULT_LOGFILE_NAME,
           DEFAULT_LOGGING_PATTERN,
           DEFAULT_LOGGING_LEVEL,
@@ -30,7 +30,7 @@ Configuration::Configuration()
 
 static constexpr auto MEGABYTE_MULTIPLIER = 1048576;
 
-Configuration::Configuration(std::string logfile_path,
+SPD_Configuration::SPD_Configuration(std::string logfile_path,
     std::string logfile_name,
     std::string logging_pattern,
     SeverityLevel logging_level,
@@ -47,25 +47,27 @@ Configuration::Configuration(std::string logfile_path,
       file_size_(MEGABYTE_MULTIPLIER * file_size_in_MB),
       flush_period_(flush_period) {}
 
-std::string Configuration::getLogfilePath() const { return logfile_path_; }
+std::string SPD_Configuration::getLogfilePath() const { return logfile_path_; }
 
-std::string Configuration::getLogfileName() const { return logfile_name_; }
+std::string SPD_Configuration::getLogfileName() const { return logfile_name_; }
 
-std::string Configuration::getLoggingPattern() const {
+std::string SPD_Configuration::getLoggingPattern() const {
   return message_pattern_;
 }
 
-SeverityLevel Configuration::getLoggingLevel() const { return logging_level_; }
+SeverityLevel SPD_Configuration::getLoggingLevel() const {
+  return logging_level_;
+}
 
-bool Configuration::logToSTD() const { return log_to_std_; }
+bool SPD_Configuration::logToSTD() const { return log_to_std_; }
 
-size_t Configuration::getQueueSize() const { return queue_size_; }
+size_t SPD_Configuration::getQueueSize() const { return queue_size_; }
 
-size_t Configuration::getThreadCount() const { return thread_count_; }
+size_t SPD_Configuration::getThreadCount() const { return thread_count_; }
 
-size_t Configuration::getFileCount() const { return file_count_; }
+size_t SPD_Configuration::getFileCount() const { return file_count_; }
 
-size_t Configuration::getFileSize() const { return file_size_; }
+size_t SPD_Configuration::getFileSize() const { return file_size_; }
 
-int64_t Configuration::getFlushPeriod() const { return flush_period_; }
+int64_t SPD_Configuration::getFlushPeriod() const { return flush_period_; }
 } // namespace HaSLL
