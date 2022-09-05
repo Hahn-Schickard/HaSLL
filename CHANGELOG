@@ -2,8 +2,8 @@
 ### Added
  - Configuration.hpp
  - SeverityLevel.hpp
- - initialise method for LoggerRepository
- - exception throwing when failled to deserialise a configuration file
+ - initialize method for LoggerRepository
+ - exception throwing when failed to deserialize a configuration file
  - move constructor and operator
 
 ### Changed
@@ -33,7 +33,7 @@
 ## [0.2.0] - 2020.07.13
 ### Added
  - Conan package handling
- - Custum sink interface
+ - Custom sink interface
  - Thread count to json config
  - Max message queue size to json config
  - AUTHORS
@@ -41,23 +41,23 @@
  - NOTICE
  - conanfile.txt
  - conan_install cmake module
- - Preprocesor definitions to all of the cmake targets
+ - Preprocessor definitions to all of the cmake targets
  - Sink registration to loggers
  - Flushing period setting
  - Test coverage
 
 ### Changed
  - CMakeLists.txt to fit with conan package handling
- - REEADME to explain conan usage
+ - README to explain conan usage
  - Tests structure
  - utilities directory
  - includes directory
  - clang-format to use LLVM standard
  - Logger configuration, to use thread count and queue size from the json configuration
- - Logger registery mutex implementations
+ - Logger registry mutex implementations
  - Example structure
  - Example main call
- - Reworked uility scripts into python
+ - Reworked utility scripts into python
  - Updated amalgam website
  - Updated doxygen documentation theme
  - CONTRIBUTING.md
@@ -66,9 +66,9 @@
 
 ### Removed
  - ExternalProjectAdd module
- - Direct GoogleTests Depenedency throught ExternalProjectAdd module
- - Direct Nlohman JSON Depenedency throught ExternalProjectAdd module
- - Direct SPD Log Depenedency throught ExternalProjectAdd module
+ - Direct GoogleTests Dependency through ExternalProjectAdd module
+ - Direct Nlohman JSON Dependency through ExternalProjectAdd module
+ - Direct SPD Log Dependency through ExternalProjectAdd module
  - Bash scripts in utility dir
 
 ## [0.1.47] - 2019-12-05
@@ -80,7 +80,7 @@
 ### Added
  - Moved the Device builder part from the Information Model Manager
  - Changelog
- - Authos
+ - Authors
  - License placeholder
  - Readme
  - conan package support
