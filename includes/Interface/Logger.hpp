@@ -53,12 +53,18 @@ struct Logger {
    */
   std::string getName();
 
+  /**
+   * @brief Removes this logger from the global logger registry
+   *
+   */
   void deregister();
 
   /**
    * @brief Configures the logging level for this instance
    *
    * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
    *
    * @param level
    */
@@ -71,6 +77,8 @@ struct Logger {
    * logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
    *
    * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
    *
    * @param level
    * @param message
@@ -82,6 +90,8 @@ struct Logger {
    * mode this will post a message requesting a flush
    *
    * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
    *
    */
   virtual void flush();
@@ -102,6 +112,10 @@ struct Logger {
    * logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
    * @endcode
    *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
    * @tparam Args
    * @param level
    * @param message
@@ -113,43 +127,205 @@ struct Logger {
     log(level, message);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::CRITICAL, message). Logs the
+   * given message as a critical message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void critical(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::ERROR, message). Logs the
+   * given message as an error message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void error(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::WARNING, message). Logs the
+   * given message as a warning message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void warning(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::INFO, message). Logs the
+   * given message as an informational message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void info(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::DEBUG, message). Logs the
+   * given message as a debug message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void debug(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::TRACE, message). Logs the
+   * given message as a trace message.
+   *
+   * @see log(SeverityLevel, const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @param message
+   */
   void trace(const std::string& message);
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::CRITICAL, message, ...args).
+   * Formats the given message with the given arguments and logs it as a
+   * critical message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void critical(const std::string& message, const Args&... args) {
     log(SeverityLevel::CRITICAL, message, args...);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::ERROR, message, ...args).
+   * Formats the given message with the given arguments and logs it as an
+   * error message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void error(const std::string& message, const Args&... args) {
     log(SeverityLevel::ERROR, message, args...);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::WARNING, message, ...args).
+   * Formats the given message with the given arguments and logs it as a
+   * warning message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void warning(const std::string& message, const Args&... args) {
     log(SeverityLevel::WARNING, message, args...);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::INFO, message, ...args).
+   * Formats the given message with the given arguments and logs it as an
+   * informational message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void info(const std::string& message, const Args&... args) {
     log(SeverityLevel::INFO, message, args...);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::DEBUG, message, ...args).
+   * Formats the given message with the given arguments and logs it as a
+   * debug message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void debug(const std::string& message, const Args&... args) {
     log(SeverityLevel::DEBUG, message, args...);
   }
 
+  /**
+   * @brief Decorated call to log(SeverityLevel::TRACE, message, ...args).
+   * Formats the given message with the given arguments and logs it as a
+   * trace message
+   *
+   * @see log(SeverityLevel, const std::string&, Args...)
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::nested_exception if base implementation encounters an
+   * exception
+   *
+   * @tparam Args
+   * @param message
+   * @param args
+   */
   template <typename... Args>
   void trace(const std::string& message, const Args&... args) {
     log(SeverityLevel::TRACE, message, args...);

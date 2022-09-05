@@ -23,16 +23,58 @@ struct LoggerRepoInterface {
 
   virtual ~LoggerRepoInterface() = default;
 
+  /**
+   * @brief Create a new logger with a given name. This method SHOULD ONLY be
+   * used by LoggerManager::registerLogger(const std::string&)
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   * @return LoggerPtr
+   */
   virtual LoggerPtr registerLogger(const std::string&, Logger::Deregistrator);
 
+  /**
+   * @brief Remove a logger with a given name from the global registry
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::out_of_range if no logger with the given name is found
+   *
+   */
   virtual void deregisterLogger(const std::string&);
 
+  /**
+   * @brief Look for a Logger with a given name and return it if found.
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::out_of_range if no logger with the given name is found
+   *
+   * @return LoggerPtr
+   */
   virtual LoggerPtr getLogger(const std::string&);
 
+  /**
+   * @brief Get all of the managed loggers
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   * @return LoggerMap
+   */
   virtual LoggerMap getLoggers();
 
+  /**
+   * @brief Configure the logged message format
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   */
   virtual void configurePattern(const std::string&);
 
+  /**
+   * @brief Configure the global logging level
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   */
   virtual void configureLevel(SeverityLevel);
 };
 
