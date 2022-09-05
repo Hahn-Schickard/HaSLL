@@ -47,9 +47,11 @@ struct LoggerManager {
    *
    * @attention This method MUST be called before any other method is used. It
    * is generally advised to call this method in your main entry function,
-   * before any loggers are registered.
+   * before any loggers are registered. Once this is done, further calls to set
+   * LoggerRepoPtr will result in a std::logic_error exception being thrown.
    *
-   * @throws std::logic_error - if Logger Repository is already set
+   * @throws std::logic_error if Logger Repository is already set
+   * @throws std::invalid_argument if a given value is nullptr
    *
    * @param repo
    */

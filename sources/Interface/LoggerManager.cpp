@@ -14,7 +14,11 @@ RepoNotSet::RepoNotSet(const std::string& message)
 
 void LoggerManager::initialise(LoggerRepoPtr repo) {
   if (!repo_) {
-    repo_ = move(repo);
+    if (repo) {
+      repo_ = move(repo);
+    } else {
+      throw invalid_argument("LoggerRepoPtr can not be nullptr");
+    }
   } else {
     throw logic_error("Logger Repository is already initialized");
   }
