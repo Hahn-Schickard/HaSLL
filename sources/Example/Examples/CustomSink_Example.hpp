@@ -15,10 +15,10 @@ void sinkOutput(std::string msg) {
   // is activated, but for simplicities sake, we use it here as an example. Take
   // note, it is even worse idea when using Async logging, since a data race
   // could cause a seg fault
-  std::cout << "Custom Sink: " << msg;
+  std::cerr << "Custom Sink: " << msg;
 }
 
-void flushStream() { std::cout << std::flush; }
+void flushStream() { std::cerr << std::flush; }
 
 struct CustomSink_Example : ExampleInterface {
   CustomSink_Example(
