@@ -75,6 +75,7 @@ struct Logger {
    * Example use:
    * @code
    * logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
+   * @endcode
    *
    * @throws std::runtime_error if base implementation is called
    * @throws std::nested_exception if base implementation encounters an
