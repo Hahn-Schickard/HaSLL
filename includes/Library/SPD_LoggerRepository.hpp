@@ -21,12 +21,6 @@
 #include <unordered_map>
 #include <vector>
 
-/**
- * @defgroup HaSLL Logging Frontend
- *
- * @{
- */
-
 #ifdef DOXYGEN
 /**
  * @brief Enables asynchronous logging.
@@ -40,18 +34,10 @@
 #define ASYNC_LOGGING
 #endif
 
-/**
- * @addtogroup HaSLL
- * @brief Hahn-Schickard Logging Library
- *
- */
 namespace HaSLL {
 /**
- * @brief A singleton class that is used for SPD_Logger creation, registration
- * and global configuration of all register SPD_Logger severity levels and
- * output pattern.
- * @attention This singleton implementation is based on c++11 handling of
- * field instantiation and is thread safe.
+ * @brief SPD based implementation of LoggerRepoInterface, used by
+ * LoggerManager::initialise() method
  *
  */
 struct SPD_LoggerRepository : LoggerRepoInterface {

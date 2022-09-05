@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_HPP
-#define __LOGGER_HPP
+#ifndef __SPD_LOGGER_HPP
+#define __SPD_LOGGER_HPP
 
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
@@ -25,7 +25,7 @@
 namespace HaSLL {
 
 /**
- * @brief Logging wrapper
+ * @brief SPD based Logger implementation
  *
  */
 struct SPD_Logger : Logger {
@@ -46,17 +46,14 @@ struct SPD_Logger : Logger {
   ~SPD_Logger();
 
   /**
-   * @brief Configures the logging level for this instance
+   * @brief Logger::configure(SeverityLevel) implementation
    *
    * @param level
    */
   void configure(SeverityLevel level = SeverityLevel::DEBUG) override;
 
   /**
-   * @brief Logs a message to SeverityLevel.
-   * Example use:
-   * @code
-   * logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
+   * @brief Logger::log(SeverityLevel, const std::string&) implementation
    *
    * @param level
    * @param message
@@ -64,8 +61,9 @@ struct SPD_Logger : Logger {
   void log(SeverityLevel level, const std::string& message) override;
 
   /**
-   * @brief Immediatlly prints out all of the messages to a given sink, in async
-   * mode this will post a message requsting a flush
+   * @brief Logger::flush() implementation. Immediately prints out all of the
+   * messages to a given sink, in async mode this will post a message requesting
+   * a flush
    *
    */
   void flush() override;
@@ -90,5 +88,5 @@ private:
 
 using SPD_LoggerPtr = std::shared_ptr<SPD_Logger>;
 } // namespace HaSLL
-/** @} */
-#endif //__LOGGER_HPP
+
+#endif //__SPD_LOGGER_HPP

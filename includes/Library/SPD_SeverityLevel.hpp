@@ -14,11 +14,6 @@
 #include "Logger.hpp"
 #include "spdlog/common.h"
 
-/**
- * @addtogroup HaSLL
- * @brief Logging Frontend
- *
- */
 namespace HaSLL {
 using namespace HaSLI;
 
