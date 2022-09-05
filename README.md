@@ -4,7 +4,7 @@
 
 - [Brief description](#brief-description)
 - [Conan Packaging](#conan-packaging)
-  - [Package structure](#pacakge-structure)
+  - [Package structure](#package-structure)
   - [Package usage](#package-usage)
   - [Package dependencies](#package-dependencies)
 - [Library Usage](#library-usage)
@@ -21,18 +21,20 @@
 
 ## Brief description
 
-HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation.
+HaSLL - Hahn-Schickard Logging Library for Cpp (pronounced [hæs.əl](http://ipa-reader.xyz/?text=h%CA%8Cskl)) is a logger front-end with some filesystem management utilities. 
+
+This project provides a generic logging interface with a default [SPD-Log](https://github.com/gabime/spdlog) based logger for users to use with an option to use custom logging mechanism implementations. For this reason, this project is split into two namespaces - HaSLI (Hahn-Schickard Logging Interface), which contains all of the interfaces that are used to interact with the library, and HaSLL (Hahn-Schickard Logging Library), which contains the base implementation of the interfaces.
 
 # Conan Packaging
 
-This project is packaged with [Conan Package Manager](https://conan.io), the recipe can be found at [TBD](TBD) index. All dependencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributes/users to use the typical cmake workflow:
+This project is packaged with [Conan Package Manager](https://conan.io), the recipe can be found at [conan](conan/conanfile.py) directory. All dependencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributes/users to use the typical cmake workflow:
 
 ```ssh
 mkdir build && cd build
 cmake ..
 ```
 
-## Pacakge structure
+## Package structure
 
 This package uses cmake **install** functionality with **GNUInstallDirs** module for the standard directory layout structure and follows the standard layout for [cmake_paths](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_paths_generator.html) and [cmake_find_package](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html?highlight=cmake_find_package) generators. Required [SPD-Log](https://github.com/gabime/spdlog) and [fmt](https://github.com/fmtlib/fmt) dependencies are packaged into the final package via header-only incudes, to simplify the use of prebuilt packages.
 
@@ -40,10 +42,6 @@ This package uses cmake **install** functionality with **GNUInstallDirs** module
 [PKG_ROOT]              -- cmake and conan meta information
     |__ include         -- public header files
     |__ lib             -- compiled binary files
-    |__ share           -- independent data from the package
-        |__ info        -- Readme and Changelog
-        |__ locale      -- example configuration
-        |__ doc         -- code documentation
 ```
 
 ## Package usage
@@ -75,31 +73,31 @@ These options have the following meaning:
 
 ## Examples
 
-Various examples can be found under [Examples](sources/Example/Examples) directory. All of the Examples are built as a seperate unit and can be run on its own by calling the [run()](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/blob/conan_rework/sources/Example/Examples/ExampleInterface.hpp#L15) method. All of the examples can be seen in action by running the [Example](sources/Example/main.cpp) executable.
+Various examples can be found under [Examples](sources/Example/Examples) directory. All of the Examples are built as a separate unit and can be run on its own by calling the [run()](https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/-/blob/conan_rework/sources/Example/Examples/ExampleInterface.hpp#L15) method. All of the examples can be seen in action by running the [Example](sources/Example/main.cpp) executable.
 
 ## Standard calls
 
 ```cpp
-LoggerRepository::initialise("exampleConfig.json");
-auto logger = LoggerRepository::getInstance().registerLoger("YOUR_NEW_LOGER_NAME");
+LoggerManager::initialise("exampleConfig.json");
+auto logger = LoggerManager::registerLogger("YOUR_NEW_LOGER_NAME");
 
 logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
 logger->log(SeverityLevel::ERROR, "Some error message with arg: {}", 1);
-logger->log(SeverityLevel::WARNNING, "Easy padding in numbers like {:08d}", 12);
+logger->log(SeverityLevel::WARNING, "Easy padding in numbers like {:08d}", 12);
 logger->log(SeverityLevel::CRITICAL, "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}", 42);
 logger->log(SeverityLevel::INFO, "Support for floats {:03.2f}", 1.23456);
 logger->log(SeverityLevel::INFO, "Positional args are {1} {0}..", "too", "supported");
 logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
 ```
 
-## Logging pattern format
+## Logging pattern format - SPD Logger Repository
 
-Logging pattern configuration is directly linked to [spdlog](https://github.com/gabime/spdlog) implementation, for reference check [Custom formating](https://github.com/gabime/spdlog/wiki/3.-Custom-formatting), in spdlog wiki.
+Logging pattern configuration is directly linked to [spdlog](https://github.com/gabime/spdlog) implementation, for reference check [Custom formatting](https://github.com/gabime/spdlog/wiki/3.-Custom-formatting), in spdlog wiki.
 
-Our implementation only supprots global pattern changing, and can only be set throught LoggerRepository:
+Our implementation only supports global pattern changing, and can only be set through LoggerManager:
 
 ```cpp
-LoggerRepository::getInstance().configure_pattern("*** [%H:%M:%S %z] [thread %t] %v ***")
+LoggerManager::configurePattern("*** [%H:%M:%S %z] [thread %t] %v ***")
 ```
 
 ### Pattern flags
@@ -151,7 +149,7 @@ Pattern flags are in the form of ```%flag``` and resembles the [strftime](http:/
 |`%u`|Elapsed time in nanoseconds since previous message|11456|
 |`%O`|Elapsed time in seconds since previous message|00004|
 
-## Text Alignment
+## Text Alignment - SPD Logger Repository
 Each pattern flag can can be aligned by prepending a width number(upto 64).
 
 Use`-`(left align) or `=` (center align) to control the align side:
@@ -162,7 +160,7 @@ Use`-`(left align) or `=` (center align) to control the align side:
 |`%-<width><flag>`|Align to the left|`%-8l`|"info&nbsp;&nbsp;&nbsp;&nbsp;"|
 |`%=<width><flag>`|Align to the center|`%=8l`|"&nbsp;&nbsp;info&nbsp;&nbsp;"|
 
-## Custom sinks
+## Custom sinks - SPD Logger Repository
 This library allows to set a custom log message sink by implementing the `spdlog::base_sink` interface and exposing it as a fully implemented class which takes in two function pointers which implement the [sink_it_(const details::log_msg &msg)](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L36) and [flush_()](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L37) methods from SPDLog library. An Example of this implementation can be found in our examples list, within [CustomSink_Example.hpp](sources/Example/Examples) example or at [SPD Log Wiki](https://github.com/gabime/spdlog/wiki/4.-Sinks#implementing-your-own-sink).
 
 ## Documentation
