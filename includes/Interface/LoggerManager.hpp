@@ -74,6 +74,8 @@ struct LoggerManager {
   /**
    * @brief Registers a new logger with a given name to the logger repository
    *
+   * If the requested Logger already exists, returns that instance
+   *
    * @throws std::runtime_error if base implementation is called
    * @throws RepoNotSet if no logger repository has been set
    *
@@ -84,6 +86,8 @@ struct LoggerManager {
   /**
    * @brief Registers a new logger to the logger repository by using it's type
    * as a name
+   *
+   * If the requested Logger already exists, returns that instance
    *
    * @throws std::runtime_error if base implementation is called
    * @throws RepoNotSet if no logger repository has been set

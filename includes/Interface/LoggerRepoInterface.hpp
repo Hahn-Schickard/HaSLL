@@ -32,6 +32,8 @@ struct LoggerRepoInterface {
    * @brief Create a new logger with a given name. This method SHOULD ONLY be
    * used by LoggerManager::registerLogger(const std::string&)
    *
+   * If the requested Logger already exists, returns that instance
+   *
    * @throws std::runtime_error if base implementation is called
    *
    * @return LoggerPtr

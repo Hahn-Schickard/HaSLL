@@ -122,11 +122,15 @@ SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
 
 LoggerPtr SPD_LoggerRepository::registerLogger(
     const string& logger_name, Logger::Deregistrator deregistrator) {
-  auto logger = make_shared<SPD_Logger>(logger_name, deregistrator, sinks_);
-  logger->configure(global_level_);
-  loggers_.insert(make_pair(logger_name, logger));
-
-  return logger;
+  auto it = loggers_.find(logger_name);
+  if (it == loggers_.end()) {
+    auto logger = make_shared<SPD_Logger>(logger_name, deregistrator, sinks_);
+    logger->configure(global_level_);
+    loggers_.insert(make_pair(logger_name, logger));
+    return logger;
+  } else {
+    return it->second;
+  }
 }
 
 void SPD_LoggerRepository::deregisterLogger(const std::string& logger_name) {
