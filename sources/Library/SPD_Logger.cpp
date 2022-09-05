@@ -37,14 +37,31 @@ SPD_Logger::SPD_Logger(const string& name,
 SPD_Logger::~SPD_Logger() { info("Logger is deregistering"); }
 
 void SPD_Logger::configure(SeverityLevel level) {
-  logger_->set_level(getLoggingLevel(level));
+  try {
+    logger_->set_level(getLoggingLevel(level));
+  } catch (...) {
+    throw_with_nested(
+        runtime_error("Could not configure Logger implementation"));
+  }
 }
 
 void SPD_Logger::log(SeverityLevel level, const string& message) {
-  logger_->log(getLoggingLevel(level), message);
+  try {
+    logger_->log(getLoggingLevel(level), message);
+  } catch (...) {
+    throw_with_nested(
+        runtime_error("Logger implementation failed to log a message"));
+  }
 }
 
-void SPD_Logger::flush() { logger_->flush(); }
+void SPD_Logger::flush() {
+  try {
+    logger_->flush();
+  } catch (...) {
+    throw_with_nested(
+        runtime_error("Logger implementation failed to flush all messages"));
+  }
+}
 
 void SPD_Logger::addSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
