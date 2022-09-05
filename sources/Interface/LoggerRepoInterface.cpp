@@ -6,16 +6,16 @@ using namespace HaSLI;
 using namespace std;
 
 LoggerPtr LoggerRepoInterface::registerLogger(
-    const std::string&, Logger::Deregistrator) { // NOLINT
+    const string&, Logger::Deregistrator) { // NOLINT
   throw runtime_error(
       "Called base implementation of LoggerRepoInterface::registerLogger");
 }
 
-void LoggerRepoInterface::deregisterLogger(const std::string&) {
+void LoggerRepoInterface::deregisterLogger(const string&) {
   // @attention This method MUST never throw since it is used in Logger dtor
 }
 
-LoggerPtr LoggerRepoInterface::getLogger(const std::string&) {
+LoggerPtr LoggerRepoInterface::getLogger(const string&) {
   throw runtime_error(
       "Called base implementation of LoggerRepoInterface::getLogger");
 }

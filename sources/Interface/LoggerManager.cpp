@@ -9,7 +9,7 @@ using namespace std;
 RepoNotSet::RepoNotSet()
     : runtime_error("Logger Repository is not initialized.") {}
 
-RepoNotSet::RepoNotSet(const std::string& message)
+RepoNotSet::RepoNotSet(const string& message)
     : runtime_error(message + ". No logger repository initialized.") {}
 
 void LoggerManager::initialise(LoggerRepoPtr repo) {
