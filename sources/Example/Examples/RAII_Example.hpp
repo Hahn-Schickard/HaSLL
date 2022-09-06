@@ -17,8 +17,6 @@ public:
         "method to get the name!");
   }
 
-  ~TestRAIIClass() { logger_->deregister(); }
-
   TestRAIIClass(const TestRAIIClass&) = delete;
   TestRAIIClass& operator=(TestRAIIClass&) = delete;
 
