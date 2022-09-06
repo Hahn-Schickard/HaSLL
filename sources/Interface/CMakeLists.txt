@@ -22,6 +22,12 @@ target_link_libraries(${MODULE_NAME} PUBLIC
                               fmt::fmt
 )
 
+if(ENABLE_ASYNC_LOGGING)
+    target_link_libraries(${MODULE_NAME} PUBLIC 
+                          Threadsafe_Containers::Threadsafe_Containers
+    )
+endif()
+
 target_include_directories(${MODULE_NAME} INTERFACE
                            $<BUILD_INTERFACE:${INCLUDES_DIR}/Interface>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>

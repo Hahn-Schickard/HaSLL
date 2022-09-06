@@ -11,6 +11,10 @@
 #ifndef __LOGGER_INTERFACE_HPP
 #define __LOGGER_INTERFACE_HPP
 
+#ifdef ASYNC_LOGGING
+#include "Threadsafe_Containers/SharedPtr.hpp"
+#endif
+
 #include <fmt/core.h>
 
 #include <functional>
@@ -341,7 +345,12 @@ private:
   std::string name_;
   Deregistrator deregistrate_;
 };
+
+#ifdef ASYNC_LOGGING
+using LoggerPtr = Threadsafe::MutexSharedPtr<Logger>;
+#else
 using LoggerPtr = std::shared_ptr<Logger>;
+#endif
 } // namespace HaSLI
 
 #endif //__LOGGER_INTERFACE_HPP

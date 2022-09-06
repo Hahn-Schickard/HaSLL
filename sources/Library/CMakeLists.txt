@@ -25,6 +25,9 @@ target_link_libraries(${MODULE_NAME} PUBLIC
 )
 
 if(ENABLE_ASYNC_LOGGING)
+    target_link_libraries(${MODULE_NAME} PUBLIC 
+                          Threadsafe_Containers::Threadsafe_Containers
+    )
     add_compile_definitions(ASYNC_LOGGING)
 endif()
 

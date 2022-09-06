@@ -117,12 +117,17 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
 SPD_LoggerRepository::SPD_LoggerRepository()
     : SPD_LoggerRepository(SPD_Configuration()) {}
 
-SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
+SPD_LoggerRepository::SPD_LoggerRepository(const string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
     const string& name, Logger::Deregistrator deregistrator) {
+#ifdef ASYNC_LOGGING
+  return Threadsafe::MutexSharedPtr<SPD_Logger>::make(
+      name, deregistrator, sinks_);
+#else
   return make_shared<SPD_Logger>(name, deregistrator, sinks_);
+#endif
 }
 
 LoggerPtr SPD_LoggerRepository::registerLogger(
@@ -147,7 +152,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
   }
 }
 
-void SPD_LoggerRepository::deregisterLogger(const std::string& logger_name) {
+void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
   auto erased = loggers_.erase(logger_name);
   if (erased == 0) {
     auto error_msg = "Failed to deregister SPD_Logger with name " +

@@ -31,6 +31,11 @@ endif()
 # User defined cmake module includes go here
 #@- ======================== END OF USER CONFIGURATION ============================
 
+#@+ ====================== User CMAKE_OPTIONS configuration ========================
+# User defined options and cmake variables are set here
+set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
+set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
+#@- ===================== END OF USER CONFIGURATION ================================
 
 #@+ ======================== User PACKAGES configuration ===========================
 list(APPEND DEPENDENCIES_LIST
@@ -38,15 +43,15 @@ list(APPEND DEPENDENCIES_LIST
             nlohmann_json
             fmt
 )
+
+if(ENABLE_ASYNC_LOGGING)
+        list(APPEND DEPENDENCIES_LIST
+                Threadsafe_Containers
+        )
+endif()
 #@- ========================= END OF USER CONFIGURATION ============================
 
 FIND_INSTALLED_DEPENDENCIES("${DEPENDENCIES_LIST}")
-
-#@+ ====================== User CMAKE_OPTIONS configuration ========================
-# User defined options and cmake variables are set here
-set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
-set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
-#@- ===================== END OF USER CONFIGURATION ================================
 
 add_subdirectory(sources)
 add_subdirectory(unit_tests)

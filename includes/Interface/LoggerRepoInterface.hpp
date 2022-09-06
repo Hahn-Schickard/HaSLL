@@ -13,6 +13,10 @@
 
 #include "Logger.hpp"
 
+#ifdef ASYNC_LOGGING
+#include "Threadsafe_Containers/SharedPtr.hpp"
+#endif
+
 #include <memory>
 #include <unordered_map>
 
@@ -24,7 +28,11 @@ namespace HaSLI {
  *
  */
 struct LoggerRepoInterface {
+#ifdef ASYNC_LOGGING
+  using LoggerWeakPtr = Threadsafe::MutexWeakPtr<Logger>;
+#else
   using LoggerWeakPtr = std::weak_ptr<Logger>;
+#endif
   using LoggerMap = std::unordered_map<std::string, LoggerWeakPtr>;
 
   virtual ~LoggerRepoInterface() = default;
