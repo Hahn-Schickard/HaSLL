@@ -200,9 +200,9 @@ When creating aliases or instances of HaSLL::SPD_SinkInterface class do not forg
 #include <iostream>
 #include <functional>
 
-void sinkIt(const spdlog::details::log_msg& msg) {
-    if(msg.level == level::level_enum::err || 
-       msg.level == level::level_enum::critical){
+void sinkIt(SeverityLevel level, string msg) {
+  if (level == SeverityLevel::ERROR || 
+      level == SeverityLevel::CRITICAL) {
         std::cerr << msg;
     }
 }
@@ -216,12 +216,12 @@ static constexpr auto FORMATTING_PATTERN = "[%H:%M:%S:%e] %v";
 #ifdef ASYNC_LOGGING
     using ErrorSinkPtr = std::make_shared<HaSLL::SPD_SinkInterface_mt>(
         FORMATTING_PATTERN,
-        std::bind(&sinkIt, std::placeholders::_1),
+        std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
         std::bind(&flushIt));
 #else
     using ErrorSinkPtr = std::make_shared<HaSLL::SPD_SinkInterface_st>(
         FORMATTING_PATTERN,
-        std::bind(&sinkIt, std::placeholders::_1),
+        std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
         std::bind(&flushIt));
 #endif
 ```
