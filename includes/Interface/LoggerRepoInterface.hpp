@@ -24,7 +24,8 @@ namespace HaSLI {
  *
  */
 struct LoggerRepoInterface {
-  using LoggerMap = std::unordered_map<std::string, LoggerPtr>;
+  using LoggerWeakPtr = std::weak_ptr<Logger>;
+  using LoggerMap = std::unordered_map<std::string, LoggerWeakPtr>;
 
   virtual ~LoggerRepoInterface() = default;
 
@@ -54,6 +55,7 @@ struct LoggerRepoInterface {
    *
    * @throws std::runtime_error if base implementation is called
    * @throws std::out_of_range if no logger with the given name is found
+   * @throws std::logic_error if internally managed weak_ptr has expired
    *
    * @return LoggerPtr
    */

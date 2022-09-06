@@ -41,6 +41,7 @@ namespace HaSLL {
  *
  */
 struct SPD_LoggerRepository : LoggerRepoInterface {
+  using SPD_LoggerWeakPtr = std::weak_ptr<SPD_Logger>;
   using LoggerMap = LoggerRepoInterface::LoggerMap;
 
   /**
@@ -112,8 +113,11 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
   void configure(SeverityLevel level) override;
 
 private:
+  SPD_LoggerPtr makeLogger(
+      const std::string& name, Logger::Deregistrator deregistrator);
+
   std::vector<SPD_Logger::SinkPtr> sinks_;
-  std::unordered_map<std::string, SPD_LoggerPtr> loggers_;
+  std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
   std::string previous_pattern_;
 };

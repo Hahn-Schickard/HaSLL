@@ -120,16 +120,30 @@ SPD_LoggerRepository::SPD_LoggerRepository()
 SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}
 
+SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
+    const string& name, Logger::Deregistrator deregistrator) {
+  return make_shared<SPD_Logger>(name, deregistrator, sinks_);
+}
+
 LoggerPtr SPD_LoggerRepository::registerLogger(
     const string& logger_name, Logger::Deregistrator deregistrator) {
   auto it = loggers_.find(logger_name);
   if (it == loggers_.end()) {
-    auto logger = make_shared<SPD_Logger>(logger_name, deregistrator, sinks_);
+    auto logger = makeLogger(logger_name, deregistrator);
     logger->configure(global_level_);
     loggers_.insert(make_pair(logger_name, logger));
     return logger;
   } else {
-    return it->second;
+    if (auto logger = it->second.lock()) {
+      return logger;
+    } else {
+      // for some reason previous logger ptr has expired, rebuild it
+      auto rebuilt_logger = makeLogger(logger_name, deregistrator);
+      rebuilt_logger->configure(global_level_);
+      loggers_.erase(logger_name);
+      loggers_.insert(make_pair(logger_name, rebuilt_logger));
+      return rebuilt_logger;
+    }
   }
 }
 
@@ -142,12 +156,18 @@ void SPD_LoggerRepository::deregisterLogger(const std::string& logger_name) {
   }
 }
 
-LoggerPtr SPD_LoggerRepository::getLogger(const std::string& logger_name) {
+LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_Mx);
 #endif
   if (loggers_.find(logger_name) != loggers_.end()) {
-    return loggers_.at(logger_name);
+    if (auto logger = loggers_.at(logger_name).lock()) {
+      return logger;
+    } else {
+      auto error_msg =
+          "SPD_Logger with name " + logger_name + " . Is already destroyed.";
+      throw logic_error(error_msg);
+    }
   } else {
     auto error_msg = "Could not get SPD_Logger with name " + logger_name +
         " .It does not exist";
@@ -172,8 +192,10 @@ void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
 #endif
   sinks_.push_back(sink);
 
-  for (const auto& logger : loggers_) {
-    logger.second->addSink(sink);
+  for (const auto& logger_pair : loggers_) {
+    if (auto logger = logger_pair.second.lock()) {
+      logger->addSink(sink);
+    }
   }
 }
 
@@ -186,8 +208,10 @@ void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
     sinks_.erase(index);
   }
 
-  for (const auto& logger : loggers_) {
-    logger.second->removeSink(sink);
+  for (const auto& logger_pair : loggers_) {
+    if (auto logger = logger_pair.second.lock()) {
+      logger->removeSink(sink);
+    }
   }
 }
 

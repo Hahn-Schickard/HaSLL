@@ -112,6 +112,7 @@ struct LoggerManager {
    * @brief Tries to find a logger with a given name.
    *
    * @throws std::out_of_range if given logger name was not found
+   * @throws std::logic_error if internally managed weak_ptr has expired
    * @throws RepoNotSet if no logger repository has been set
    *
    * @return LoggerPtr
