@@ -119,7 +119,6 @@ private:
   std::vector<SPD_Logger::SinkPtr> sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
-  std::string previous_pattern_;
 };
 
 using SPD_LoggerRepositoryPtr = std::shared_ptr<SPD_LoggerRepository>;

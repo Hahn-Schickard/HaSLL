@@ -107,8 +107,7 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
 #endif
     global_level_ = config.getLoggingLevel();
     spdlog::set_level(getLoggingLevel(global_level_));
-    previous_pattern_ = config.getLoggingPattern();
-    spdlog::set_pattern(previous_pattern_);
+    spdlog::set_pattern(config.getLoggingPattern());
   } catch (exception const& e) {
     throw runtime_error(e.what());
   }
@@ -225,6 +224,5 @@ void SPD_LoggerRepository::configure(SeverityLevel level) {
 }
 
 void SPD_LoggerRepository::configure(const string& logging_pattern) {
-  previous_pattern_ = logging_pattern;
-  spdlog::set_pattern(previous_pattern_);
+  spdlog::set_pattern(logging_pattern);
 }
