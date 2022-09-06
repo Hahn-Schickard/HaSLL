@@ -5,6 +5,7 @@
 #include <stdexcept>
 
 #ifdef ASYNC_LOGGING
+#include "spdlog/async.h"
 #include <mutex>
 std::mutex logger_mutex;
 #endif
@@ -25,7 +26,7 @@ SPD_Logger::SPD_Logger(const string& name,
       thread_pool(),
       async_overflow_policy::block);
 #else
-  logger_ = make_shared<SPD_Logger>(getName(), begin(sinks), end(sinks));
+  logger_ = create(getName(), begin(sinks), end(sinks));
 #endif
   try {
     register_logger(logger_);

@@ -14,10 +14,6 @@
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
 
-#ifdef ASYNC_LOGGING
-#include "spdlog/async.h"
-#endif
-
 #include <memory>
 #include <string>
 #include <vector>
