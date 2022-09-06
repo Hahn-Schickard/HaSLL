@@ -120,7 +120,7 @@ SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
-    const string& name, Logger::Deregistrator deregistrator) {
+    const string& name, Logger::Deregistrator deregistrator) { // NOLINT
   return make_shared<SPD_Logger>(name, deregistrator, sinks_);
 }
 
