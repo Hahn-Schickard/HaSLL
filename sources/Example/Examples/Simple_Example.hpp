@@ -11,7 +11,11 @@ namespace HaSLL {
 struct Simple_Example : ExampleInterface {
   Simple_Example() : logger(LoggerManager::registerLogger("Simple_Example")) {}
 
-  ~Simple_Example() { logger->deregister(); }
+  ~Simple_Example() {
+    // You can explicitly deregister a logger, however, it is not necessary if
+    // you solely own the logger ptr
+    logger->deregister();
+  }
 
   void run() {
     logger->log(SeverityLevel::DEBUG,
@@ -31,7 +35,7 @@ struct Simple_Example : ExampleInterface {
         42);
     logger->log(SeverityLevel::INFO, "Support for floats {:03.2f}", 1.23456);
     logger->log(SeverityLevel::INFO,
-        "Positional args are {1} {0}..",
+        "Positional args are {1} {0}...",
         "too",
         "supported");
     logger->log(
