@@ -70,6 +70,9 @@ int main() {
       examples_queue.pop();
       example->run();
     }
+
+    logger->info("No more examples left!");
+    logger->critical("Time to say Goodbye!");
   } catch (exception& ex) {
     cerr << ex.what() << endl;
   }
