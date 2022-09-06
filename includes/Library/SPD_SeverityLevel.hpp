@@ -43,6 +43,32 @@ inline spdlog::level::level_enum getLoggingLevel(SeverityLevel level) {
   }
 }
 
+/**
+ * @brief Converts SPD Logging level enum value into more generic SeverityLevel
+ *
+ * @param level
+ * @return SeverityLevel
+ */
+inline SeverityLevel getSeverityLevel(spdlog::level::level_enum level) {
+  switch (level) {
+  case spdlog::level::critical:
+    return SeverityLevel::CRITICAL;
+  case spdlog::level::debug:
+    return SeverityLevel::DEBUG;
+  case spdlog::level::err:
+    return SeverityLevel::ERROR;
+  case spdlog::level::info:
+    return SeverityLevel::INFO;
+  case spdlog::level::trace:
+    return SeverityLevel::TRACE;
+  case spdlog::level::warn:
+    return SeverityLevel::WARNING;
+  case spdlog::level::off:
+  default:
+    return SeverityLevel::OFF;
+  }
+}
+
 } // namespace HaSLL
 
 #endif //__SPD_LOGGER_UTILITY_FUNCTIONS_
