@@ -24,6 +24,8 @@ struct MockSink {
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterLogger) {
+  // set global severity level to warning so info messages are not logged
+  LoggerManager::configure(SeverityLevel::WARNING);
   auto logger = LoggerManager::registerLogger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
@@ -32,18 +34,17 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canChangePattern) {
-  LoggerManager::configure("%v");
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
+  LoggerManager::configure("%v");
   logger->log(SeverityLevel::CRITICAL, "Hello world!");
 #ifdef ASYNC_LOGGING
   // sleep for atleast twice the standard flush period to make sure msg is
   // flushed
   this_thread::sleep_for(2s);
 #endif
-  EXPECT_TRUE(filesystem::exists(
-      filesystem::current_path().append("testing/test.log")));
-  ifstream logfile(
-      filesystem::current_path().append("testing/test.log").string());
+  auto logfile_loc = filesystem::current_path().append("testing/test.log");
+  EXPECT_TRUE(filesystem::exists(logfile_loc));
+  ifstream logfile(logfile_loc.string());
   string logged_msg;
   getline(logfile, logged_msg);
   logfile.close();
