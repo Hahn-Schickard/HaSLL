@@ -11,6 +11,7 @@
 #ifndef __HASLL_SINK_INTERFACE_HPP
 #define __HASLL_SINK_INTERFACE_HPP
 
+#include "SPD_SeverityLevel.hpp"
 #include "spdlog/sinks/base_sink.h"
 
 #include <functional>
@@ -42,22 +43,23 @@ public:
    * example std::cout << std::flush();)
    */
   SPD_SinkInterface(const std::string& formatting_pattern,
-      std::function<void(std::string)> output_callback,
+      std::function<void(SeverityLevel, std::string)> output_callback,
       std::function<void()> flush_callback)
       : sink_it_CB(output_callback), flush_CB(flush_callback) {
     this->set_pattern(formatting_pattern);
   }
 
 protected:
-  void sink_it_(const spdlog::details::log_msg& msg) {
+  void sink_it_(const spdlog::details::log_msg& msg) override {
     spdlog::memory_buf_t formatted;
     this->formatter_->format(msg, formatted);
-    sink_it_CB(fmt::to_string(formatted));
+    sink_it_CB(getSeverityLevel(msg.level), fmt::to_string(formatted));
   }
-  void flush_() { flush_CB(); }
+
+  void flush_() override { flush_CB(); }
 
 private:
-  std::function<void(std::string)> sink_it_CB;
+  std::function<void(SeverityLevel, std::string)> sink_it_CB;
   std::function<void()> flush_CB;
 };
 

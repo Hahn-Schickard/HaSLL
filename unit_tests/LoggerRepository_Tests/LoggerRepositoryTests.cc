@@ -18,8 +18,8 @@ using namespace HaSLL;
 // NOLINTBEGIN
 
 struct MockSink {
-  MOCK_METHOD1(sinkOutput, void(string msg));
-  MOCK_METHOD0(flushStream, void());
+  MOCK_METHOD(void, sinkOutput, (SeverityLevel, string));
+  MOCK_METHOD(void, flushStream, ());
 };
 
 // NOLINTNEXTLINE
@@ -87,18 +87,24 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   string formatting_pattern = "[%H:%M:%S:%e] %v";
 #ifdef ASYNC_LOGGING
   custom_sink = make_shared<SPD_SinkInterface_mt>(formatting_pattern,
-      bind(&MockSink::sinkOutput, &mock_sink, placeholders::_1),
+      bind(&MockSink::sinkOutput,
+          &mock_sink,
+          placeholders::_1,
+          placeholders::_2),
       bind(&MockSink::flushStream, &mock_sink));
 #else
   custom_sink = make_shared<SPD_SinkInterface>(formatting_pattern,
-      bind(&MockSink::sinkOutput, &mock_sink, placeholders::_1),
+      bind(&MockSink::sinkOutput,
+          &mock_sink,
+          placeholders::_1,
+          placeholders::_2),
       bind(&MockSink::flushStream, &mock_sink));
 #endif
   auto logger_repo =
       static_pointer_cast<SPD_LoggerRepository>(LoggerManager::getRepo());
   logger_repo->registerSink(custom_sink);
 
-  EXPECT_CALL(mock_sink, sinkOutput(::testing::_)).Times(1);
+  EXPECT_CALL(mock_sink, sinkOutput(::testing::_, ::testing::_)).Times(1);
   auto logger = LoggerManager::registerLogger("Test Logger");
   logger->log(SeverityLevel::CRITICAL, "Scary log info");
 #ifdef ASYNC_LOGGING
