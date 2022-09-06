@@ -8,10 +8,10 @@
 #include <typeinfo>
 
 namespace HaSLL {
-class ExampleLogableClass {
+class ExampleLoggableClass {
 public:
-  ExampleLogableClass()
-      : logger_(LoggerManager::registerLogger("ExampleLogbableClass")) {
+  ExampleLoggableClass()
+      : logger_(LoggerManager::registerLogger("ExampleLoggbableClass")) {
     logger_->log(SeverityLevel::DEBUG,
         "You can use typeid(), to get the class name: {} as the name "
         "of the logger",
@@ -32,17 +32,14 @@ public:
         "repository in the long run!");
   }
 
-  ~ExampleLogableClass() {
+  ~ExampleLoggableClass() {
     logger_->log(SeverityLevel::TRACE,
         "You dont need to clean up the logger pointer in Dtor, since "
         "it is a smart pointer!");
     logger_->log(SeverityLevel::INFO,
         "It will be automatically destroyed once "
-        "it runs out of the Dtor scope!");
-    logger_->log(SeverityLevel::INFO,
-        "If you are using Logger as a class field, you will have to call the "
-        "Logger::deregister() method to cleanup logger resources!");
-    logger_->deregister();
+        "it runs out of the Dtor scope, if this class is the sole owner of the "
+        "logger ptr!");
   }
 
 private:
@@ -53,14 +50,20 @@ struct LoggedInClass_Example : ExampleInterface {
 
   LoggedInClass_Example() : logger(LoggerManager::registerTypedLogger(this)) {}
 
-  ~LoggedInClass_Example() {
-    logger->log(SeverityLevel::INFO, "You can log during destruction as well!");
-    logger->deregister();
-  }
-
   void run() {
-    auto example = ExampleLogableClass();
-    example.doSomeStuff();
+    {
+      auto* example = new ExampleLoggableClass();
+      example->doSomeStuff();
+      delete example;
+    }
+    try {
+      LoggerManager::getLogger("ExampleLoggbableClass");
+      logger->critical("This should never be logged!");
+    } catch (std::out_of_range& ex) {
+      logger->info("ExampleLoggableClass was automatically cleaned-up!");
+    } catch (std::exception& ex) {
+      logger->critical("Oh no, something bad has happened!");
+    }
   }
 
 private:
