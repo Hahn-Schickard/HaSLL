@@ -1,4 +1,4 @@
-## [0.3.0] -2022.09.07
+## [0.3.0] - 2022.09.07
 ### Added
  - fmt v7.1.3 dependency
  - user documentation
