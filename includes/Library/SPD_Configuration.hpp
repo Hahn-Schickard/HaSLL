@@ -21,9 +21,29 @@ namespace HaSLL {
  *
  */
 struct SPD_Configuration {
-  SPD_Configuration();
   /**
-   * @brief Construct a new Logger Config object
+   * @brief Default SPD Logger Repo %Configuration
+   *
+   */
+  SPD_Configuration();
+
+  /**
+   * @brief Simple SPD Logger Repo %Configuration
+   *
+   * @param logfile_path
+   * @param logfile_name
+   * @param logging_pattern
+   * @param logging_level
+   * @param log_to_std
+   */
+  SPD_Configuration(std::string logfile_path,
+      std::string logfile_name,
+      std::string logging_pattern,
+      SeverityLevel logging_level,
+      bool log_to_std);
+
+  /**
+   * @brief Fully qualified SPD Logger Repo %Configuration
    *
    * @param logfile_path
    * @param logfile_name
@@ -43,12 +63,14 @@ struct SPD_Configuration {
       size_t file_count,
       size_t file_size_in_MB,
       int64_t flush_period);
+
   /**
    * @brief Get the path to the logging life
    *
    * @return std::string
    */
   std::string getLogfilePath() const;
+
   /**
    * @brief Get the Logfile Name
    *
@@ -87,7 +109,8 @@ struct SPD_Configuration {
   size_t getQueueSize() const;
 
   /**
-   * @brief Returns the ammount of backup threads. Used only for async logging
+   * @brief Returns the amount of backup threads. Used only for async
+   logging
    *
    * @return size_t
    */

@@ -28,6 +28,22 @@ SPD_Configuration::SPD_Configuration()
           DEFAULT_MAX_FILE_SIZE,
           DEFAULT_FLUSH_PERIOD) {}
 
+SPD_Configuration::SPD_Configuration(string logfile_path,
+    string logfile_name,
+    string logging_pattern,
+    SeverityLevel logging_level,
+    bool log_to_std)
+    : SPD_Configuration(move(logfile_path),
+          move(logfile_name),
+          move(logging_pattern),
+          logging_level,
+          log_to_std,
+          DEFAULT_QUEUE_SIZE,
+          DEFAULT_THREAD_COUNT,
+          DEFAULT_MAX_FILE_COUNT,
+          DEFAULT_MAX_FILE_SIZE,
+          DEFAULT_FLUSH_PERIOD) {}
+
 static constexpr auto MEGABYTE_MULTIPLIER = 1048576;
 
 SPD_Configuration::SPD_Configuration(std::string logfile_path,
