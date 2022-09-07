@@ -1,3 +1,4 @@
+#include "HaSLL/LoggerManager.hpp"
 #include "HaSLL/SPD_LoggerRepository.hpp"
 
 using namespace std;
@@ -81,7 +82,7 @@ int main() {
 
   logger->log(SeverityLevel::DEBUG,
       "Take note! Severity level defaults to DEBUG level!");
-  LoggerManager::configureLevel(SeverityLevel::TRACE);
+  LoggerManager::configure(SeverityLevel::TRACE);
 
   logger->log(SeverityLevel::TRACE,
       "However, you can change logging level at runtime!");
@@ -104,8 +105,7 @@ int main() {
 
   logger->log(SeverityLevel::INFO, "Logging after the logable object cleanup.");
 
-  LoggerManager::configurePattern(
-      ">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
+  LoggerManager::configure(">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
   logger->log(SeverityLevel::INFO,
       "We can even change global logging pattern at runtime!");
   test.doStuff();
