@@ -117,4 +117,4 @@ package:stable:
 pages:latest:
   extends: .pages
   image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:latest
-  needs: ["build:debian-buster"]
+  needs: ["build:debian-buster", "check_code_coverage:debian-bullseye", "document:debian-buster"]
