@@ -10,7 +10,7 @@ class PackageConan(ConanFile):
     description = "A Logging library based on SPD Log."
     topics = ("conan", "spdlog", "logging")
     build_requires = "gtest/1.10.0"
-    requires = "spdlog/1.8.5", "nlohmann_json/3.11.1"
+    requires = "spdlog/1.8.5", "nlohmann_json/3.11.1", "fmt/7.1.3"
     settings = "cppstd", "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
                "fPIC": [True, False],

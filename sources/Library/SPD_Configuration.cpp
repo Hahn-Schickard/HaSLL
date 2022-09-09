@@ -1,5 +1,7 @@
 #include "SPD_Configuration.hpp"
 
+#include <algorithm>
+
 using namespace std;
 using namespace HaSLI;
 
@@ -9,7 +11,7 @@ static constexpr auto DEFAULT_LOGFILE_LOC = ".";
 static constexpr auto DEFAULT_LOGFILE_NAME = "logfile";
 static constexpr auto DEFAULT_LOGGING_PATTERN = "";
 static constexpr auto DEFAULT_LOGGING_LEVEL = SeverityLevel::TRACE;
-static constexpr auto DEFAULT_LOG_TO_CONSOLE = false;
+static constexpr auto DEFAULT_LOG_TO_CONSOLE = true;
 static constexpr auto DEFAULT_QUEUE_SIZE = 1192;
 static constexpr auto DEFAULT_THREAD_COUNT = 1;
 static constexpr auto DEFAULT_MAX_FILE_COUNT = 25;
@@ -28,11 +30,27 @@ SPD_Configuration::SPD_Configuration()
           DEFAULT_MAX_FILE_SIZE,
           DEFAULT_FLUSH_PERIOD) {}
 
+SPD_Configuration::SPD_Configuration(string logfile_path,
+    string logfile_name,
+    string logging_pattern,
+    SeverityLevel logging_level,
+    bool log_to_std)
+    : SPD_Configuration(move(logfile_path),
+          move(logfile_name),
+          move(logging_pattern),
+          logging_level,
+          log_to_std,
+          DEFAULT_QUEUE_SIZE,
+          DEFAULT_THREAD_COUNT,
+          DEFAULT_MAX_FILE_COUNT,
+          DEFAULT_MAX_FILE_SIZE,
+          DEFAULT_FLUSH_PERIOD) {}
+
 static constexpr auto MEGABYTE_MULTIPLIER = 1048576;
 
-SPD_Configuration::SPD_Configuration(std::string logfile_path,
-    std::string logfile_name,
-    std::string logging_pattern,
+SPD_Configuration::SPD_Configuration(string logfile_path,
+    string logfile_name,
+    string logging_pattern,
     SeverityLevel logging_level,
     bool log_to_std,
     size_t queue_size,
@@ -47,13 +65,11 @@ SPD_Configuration::SPD_Configuration(std::string logfile_path,
       file_size_(MEGABYTE_MULTIPLIER * file_size_in_MB),
       flush_period_(flush_period) {}
 
-std::string SPD_Configuration::getLogfilePath() const { return logfile_path_; }
+string SPD_Configuration::getLogfilePath() const { return logfile_path_; }
 
-std::string SPD_Configuration::getLogfileName() const { return logfile_name_; }
+string SPD_Configuration::getLogfileName() const { return logfile_name_; }
 
-std::string SPD_Configuration::getLoggingPattern() const {
-  return message_pattern_;
-}
+string SPD_Configuration::getLoggingPattern() const { return message_pattern_; }
 
 SeverityLevel SPD_Configuration::getLoggingLevel() const {
   return logging_level_;

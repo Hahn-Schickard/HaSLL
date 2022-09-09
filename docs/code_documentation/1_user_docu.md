@@ -30,6 +30,8 @@ If your requested logger already exists within the %Logger Repository, you will 
 
 Once you have a logger instance, you can log messages in two different ways: by using the generic method and specifying the SeverityLevel as well as your message, or by using a specialized method name (like `HaSLI::Logger::trace()` to log to HaSLI::SeverityLevel::TRACE) to indicate which SeverityLevel to log to.
 
+If you use LoggerPtr as a class field, and you know that only one instance of said class exists and owns the only LoggerPtr, you do not need to explicitly call the `HaSLI::Logger::deregister()` method to cleanup logger resources. This will be done automatically, once the last LoggerPtr has been destroyed. 
+
 #### Free logger example
 ```cpp
 #include "HaSLL/SPD_LoggerRepository.hpp"
@@ -60,9 +62,6 @@ struct Example : public {
     ~Example() {
         // You can log to HaSLI::SeverityLevel::TRACE level by using trace() method
         logger_->trace("~Example()");
-         // You should always deregister your loggers in the destructor to 
-         // clean up loggers resources and flush the messages
-        logger_->deregister();
     }
 
     void operator() (){
@@ -101,10 +100,11 @@ Definition::Definition() :
     logger_(HaSLI::LoggerManager::registerTypedLogger(this)) {
     logger_->trace("Definition()");
 }
+
 Definition::~Definition() {
     logger_->trace("~Definition()");
-    logger_->deregister();
 }
+
 void Definition::operator() (){
     logger_->log(HaSLI::SeverityLevel::DEBUG, "Log some debug message");
 }

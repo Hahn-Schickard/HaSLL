@@ -1,3 +1,36 @@
+## [0.3.0] - 2022.09.07
+### Added
+ - fmt v7.1.3 dependency
+ - user documentation
+ - developer documentation
+ - Library directory
+ - Interface directory
+ - static LoggerManager class
+ - LoggerRepoInterface class
+
+### Changed
+ - code formatting rules
+ - code linting rules
+ - Contribution guide
+ - Logger.hpp into an interface
+ - ConfigSerializer into SPD_COnfigSerializer
+ - Configuration into SPD_Configuration
+ - old Logger implementation into SPD_Logger
+ - old LoggerRepository into SPD_LoggerRepository
+ - SeverityLevel to be defined in Logger.hpp
+ - SeverityLevel.hpp into SPD_SeverityLevel.hpp
+ - SinkInterface into SPD_SinkInterface
+ - built target names
+
+### Removed
+ - license file from conan package
+ - notice file from conan package
+ - LoggerRepository::initialise()
+ - LoggerRepository::getLogger()
+ - LoggerRepository::registerTypedLoger()
+ - LoggerRepository::getTypeName()
+ - LoggerRepository::getInstance()
+
 ## [0.2.2] - 2020.07.16
 ### Added
  - Configuration.hpp
