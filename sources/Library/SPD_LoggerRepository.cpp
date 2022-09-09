@@ -135,18 +135,25 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
   if (it == loggers_.end()) {
     auto logger = makeLogger(logger_name, deregistrator);
     logger->configure(global_level_);
-    loggers_.insert(make_pair(logger_name, logger));
+    loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
     return logger;
   } else {
-    if (auto logger = it->second.lock()) {
-      return logger;
+    if (auto found = it->second.lock()) {
+      return found;
     } else {
       // for some reason previous logger ptr has expired, rebuild it
-      auto rebuilt_logger = makeLogger(logger_name, deregistrator);
-      rebuilt_logger->configure(global_level_);
+      auto logger = makeLogger(logger_name, deregistrator);
+      logger->configure(global_level_);
       loggers_.erase(logger_name);
-      loggers_.insert(make_pair(logger_name, rebuilt_logger));
-      return rebuilt_logger;
+      loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
+      /*
+       * For some reason using insert_or_assign causes:
+       * SharedPtr__implementation.hpp:828:16: error: no viable constructor or
+       * deduction guide for deduction of template arguments of
+       * 'ScopedMultiAccessor'
+       */
+      // loggers_.insert_or_assign(logger_name, SPD_LoggerWeakPtr(logger));
+      return logger;
     }
   }
 }
