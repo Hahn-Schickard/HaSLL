@@ -24,13 +24,13 @@ int main() {
 
 ### Logging
 
-To start logging, you first need to obtain a logger. There are two options to get one: by providing a string to name your logger, or by providing data type, that will used as the name of the logger. The former is generally used for logging within functions, while the latter is used as class specific logger. The functionality for obtaining the loggers is declared in `HaSLL/LoggerManager.hpp`, so to obtain a logger, you MUST include this header. 
+To start logging, you first need to obtain a logger. There are two options to get one: by providing a string to name your logger, or by providing data type, that will used as the name of the logger. The former is generally used for logging within functions, while the latter is used as class specific logger. The functionality for obtaining the loggers is declared in `HaSLL/LoggerManager.hpp`, so to obtain a logger, you MUST include this header.
 
 If your requested logger already exists within the %Logger Repository, you will get that instance, instead of creating a new logger with duplicate name.  If you want to create a new instance, you will first have to call the `HaSLI::Logger::deregister()` method before trying to register it again.
 
 Once you have a logger instance, you can log messages in two different ways: by using the generic method and specifying the SeverityLevel as well as your message, or by using a specialized method name (like `HaSLI::Logger::trace()` to log to HaSLI::SeverityLevel::TRACE) to indicate which SeverityLevel to log to.
 
-If you use LoggerPtr as a class field, and you know that only one instance of said class exists and owns the only LoggerPtr, you do not need to explicitly call the `HaSLI::Logger::deregister()` method to cleanup logger resources. This will be done automatically, once the last LoggerPtr has been destroyed. 
+If you use LoggerPtr as a class field, and you know that only one instance of said class exists and owns the only LoggerPtr, you do not need to explicitly call the `HaSLI::Logger::deregister()` method to cleanup logger resources. This will be done automatically, once the last LoggerPtr has been destroyed.
 
 #### Free logger example
 ```cpp
@@ -53,7 +53,7 @@ int main() {
 #include "HaSLL/LoggerManager.hpp"
 
 struct Example : public {
-    Example() : 
+    Example() :
         // this will create a logger that is name "Example"
         logger_(HaSLI::LoggerManager::registerTypedLogger(this)) {
         logger_->trace("Example()");
@@ -85,7 +85,7 @@ struct Definition  {
     ~Definition();
 
     void operator() ();
-    
+
 private:
     HaSLI::LoggerPtr logger_;
 }
@@ -96,7 +96,7 @@ private:
 #include "Definition.hpp"
 #include "HaSLL/LoggerManager.hpp"
 
-Definition::Definition() : 
+Definition::Definition() :
     logger_(HaSLI::LoggerManager::registerTypedLogger(this)) {
     logger_->trace("Definition()");
 }
@@ -126,7 +126,7 @@ void changeLoggingLevel() {
 }
 
 void changeLoggingLevelAndPattern() {
-    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::CRITICAL, 
+    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::CRITICAL,
         "[%H:%M:%S:%e] %v");
 }
 ```
@@ -187,11 +187,11 @@ HaSLL::SPD_LoggerRepository accepts the following formatting flags
 
 HaSLL::SPD_LoggerRepository also allows users to implement custom SinkInterface instances and add them to the %Logger Repository at runtime. To do this you need to provide the `void sink(std::string)` or `void sink(const spdlog::details::log_msg&)` and `void flush()` function implementations as well as base logging pattern to HaSLL::SPD_SinkInterface class.
 
-```cpp 
+```cpp
 auto repo = dynamic_pointer_cast<HaSLL::SPD_LoggerRepository>(HaSLI::LoggerManager::getRepo());
 ```
 
-When creating aliases or instances of HaSLL::SPD_SinkInterface class do not forget to handle asynchronous logging configuration by checking the ASYNC_LOGGING definition. 
+When creating aliases or instances of HaSLL::SPD_SinkInterface class do not forget to handle asynchronous logging configuration by checking the ASYNC_LOGGING definition.
 
 #### ErrorSink.hpp
 ```cpp
@@ -201,7 +201,7 @@ When creating aliases or instances of HaSLL::SPD_SinkInterface class do not forg
 #include <functional>
 
 void sinkIt(SeverityLevel level, string msg) {
-  if (level == SeverityLevel::ERROR || 
+  if (level == SeverityLevel::ERROR ||
       level == SeverityLevel::CRITICAL) {
         std::cerr << msg;
     }
@@ -226,7 +226,7 @@ static constexpr auto FORMATTING_PATTERN = "[%H:%M:%S:%e] %v";
 #endif
 ```
 
-Once you have HaSLL::SPD_SinkInterface implementation, you can register it by calling HaSLL::SPD_LoggerRepository::registerSink() method. 
+Once you have HaSLL::SPD_SinkInterface implementation, you can register it by calling HaSLL::SPD_LoggerRepository::registerSink() method.
 
 #### main.cpp
 ```cpp
@@ -249,7 +249,7 @@ int main() {
 
 If you do not have access to HaSLL::SPD_LoggerRepository instance and you are sure, that your HaSLI::LoggerManager is using HaSLL::SPD_LoggerRepository as its HaSLI::LoggerRepoInterface implementation, you can obtain it by calling `HaSLI::LoggerManager::getRepo()` and casting the pointer into HaSLL::SPD_LoggerRepository.
 
-```cpp 
+```cpp
 #include "HaSLL/SPD_LoggerRepository.hpp"
 #include "ErrorSink.hpp"
 
