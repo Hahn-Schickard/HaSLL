@@ -11,7 +11,7 @@ class PackageConan(ConanFile):
     description = "A Logging library based on SPD Log."
     topics = ("conan", "spdlog", "logging")
     build_requires = "gtest/1.10.0"
-    requires = "spdlog/1.8.5", "nlohmann_json/3.11.1", "fmt/7.1.3", "Threadsafe_Containers/0.6.0@hahn-schickard/stable"
+    requires = "spdlog/1.8.5", "nlohmann_json/3.11.1", "fmt/7.1.3"
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
                "fPIC": [True, False],
@@ -34,6 +34,10 @@ class PackageConan(ConanFile):
         "../AUTHORS",
     ]
     _cmake = None
+
+    def requirements(self):
+        if self.options.async_logging:
+            self.requires("Threadsafe_Containers/0.6.0@hahn-schickard/stable")
 
     @property
     def _source_subfolder(self):
