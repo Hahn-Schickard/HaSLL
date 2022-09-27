@@ -27,7 +27,7 @@ class PackageConan(ConanFile):
         "../unit_tests*",
         "../CMakeLists.txt",
         "../conanfile.txt",
-        "../loggerConfig.json",
+        "../exampleConfig.json",
         "../README.md",
         "../LICENSE",
         "../NOTICE",
@@ -82,3 +82,5 @@ class PackageConan(ConanFile):
         self.cpp_info.names["cmake_find_package"] = self.name
         self.cpp_info.names["cmake_find_package_multi"] = self.name
         self.cpp_info.libs = tools.collect_libs(self)
+        if self.options.async_logging:
+            self.cpp_info.defines.append("ASYNC_LOGGING")
