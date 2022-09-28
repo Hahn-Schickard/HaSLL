@@ -1,3 +1,9 @@
+## [0.3.1] - 2022.09.28
+### Added 
+ - Threadsafe implementation of SharedPtr
+ - `ENABLE_ASYNC_LOGGING` CMake deffinition to conan package
+ - `ASYNC_LOGGING` Preprocessor macro deffinition to conan package 
+ 
 ## [0.3.0] - 2022.09.07
 ### Added
  - fmt v7.1.3 dependency
