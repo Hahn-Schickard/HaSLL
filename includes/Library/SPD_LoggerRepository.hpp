@@ -16,6 +16,10 @@
 #include "SPD_Logger.hpp"
 #include "SPD_SeverityLevel.hpp"
 
+#ifdef ASYNC_LOGGING
+#include "Threadsafe_Containers/SharedPtr.hpp"
+#endif
+
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -41,7 +45,11 @@ namespace HaSLL {
  *
  */
 struct SPD_LoggerRepository : LoggerRepoInterface {
+#ifdef ASYNC_LOGGING
+  using SPD_LoggerWeakPtr = Threadsafe::MutexWeakPtr<SPD_Logger>;
+#else
   using SPD_LoggerWeakPtr = std::weak_ptr<SPD_Logger>;
+#endif
   using LoggerMap = LoggerRepoInterface::LoggerMap;
 
   /**

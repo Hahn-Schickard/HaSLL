@@ -21,7 +21,7 @@
 
 ## Brief description
 
-HaSLL - Hahn-Schickard Logging Library for Cpp (pronounced [hæs.əl](http://ipa-reader.xyz/?text=h%CA%8Cskl)) is a logger front-end with some filesystem management utilities. 
+HaSLL - Hahn-Schickard Logging Library for Cpp (pronounced [hæs.əl](http://ipa-reader.xyz/?text=h%CA%8Cskl)) is a logger front-end with some filesystem management utilities.
 
 This project provides a generic logging interface with a default [SPD-Log](https://github.com/gabime/spdlog) based logger for users to use with an option to use custom logging mechanism implementations. For this reason, this project is split into two namespaces - HaSLI (Hahn-Schickard Logging Interface), which contains all of the interfaces that are used to interact with the library, and HaSLL (Hahn-Schickard Logging Library), which contains the base implementation of the interfaces.
 
@@ -235,7 +235,7 @@ ctest --verbose
 
 ## Project utility tools
 
-This project comes with integrated utility scripts written in python3 to check code coverage with **gcov** and **lcov**, check for memory leaks with **valgrind** and generate documentation with **Doxygen**. You can use these by running the following: 
+This project comes with integrated utility scripts written in python3 to check code coverage with **gcov** and **lcov**, check for memory leaks with **valgrind** and generate documentation with **Doxygen**. You can use these by running the following:
 
 * `python3 utility/run-lcov.py --help` - to learn how to use **lcov** wrapper
 * `python3 utility/run-valgrind.py --help` - to learn how to use **valgrind** wrapper
@@ -245,3 +245,4 @@ This project comes with integrated utility scripts written in python3 to check c
 Hidden files and scripts within utility directory are used by CI/CD pipeline or as configuration files for the wrappers.
 
 This directory is typically maintained via [Project-Configurator](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-configurator) program and SHOULD not be modified manually. Any modifications SHOULD be done in [Project Template](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-template/-/tree/cpp) repository instead and updated via [Project-Configurator](https://git.hahn-schickard.de/hahn-schickard/software-sollutions/application-engineering/internal/project-configurator) once released.
+.

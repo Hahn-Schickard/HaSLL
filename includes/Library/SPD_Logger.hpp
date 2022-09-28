@@ -14,6 +14,11 @@
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
 
+#ifdef ASYNC_LOGGING
+#include "Threadsafe_Containers/SharedPtr.hpp"
+#include "spdlog/async.h"
+#endif
+
 #include <memory>
 #include <string>
 #include <vector>
@@ -82,7 +87,11 @@ private:
   std::shared_ptr<spdlog::logger> logger_;
 };
 
+#ifdef ASYNC_LOGGING
+using SPD_LoggerPtr = Threadsafe::MutexSharedPtr<SPD_Logger>;
+#else
 using SPD_LoggerPtr = std::shared_ptr<SPD_Logger>;
+#endif
 } // namespace HaSLL
 
 #endif //__SPD_LOGGER_HPP

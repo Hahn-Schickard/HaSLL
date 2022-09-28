@@ -116,12 +116,17 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
 SPD_LoggerRepository::SPD_LoggerRepository()
     : SPD_LoggerRepository(SPD_Configuration()) {}
 
-SPD_LoggerRepository::SPD_LoggerRepository(const std::string& filepath)
+SPD_LoggerRepository::SPD_LoggerRepository(const string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
-    const string& name, Logger::Deregistrator deregistrator) { // NOLINT
+    const string& name, Logger::Deregistrator deregistrator) {
+#ifdef ASYNC_LOGGING
+  return Threadsafe::MutexSharedPtr<SPD_Logger>::make(
+      name, deregistrator, sinks_);
+#else
   return make_shared<SPD_Logger>(name, deregistrator, sinks_);
+#endif
 }
 
 LoggerPtr SPD_LoggerRepository::registerLogger(
@@ -130,23 +135,30 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
   if (it == loggers_.end()) {
     auto logger = makeLogger(logger_name, deregistrator);
     logger->configure(global_level_);
-    loggers_.insert(make_pair(logger_name, logger));
+    loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
     return logger;
   } else {
-    if (auto logger = it->second.lock()) {
-      return logger;
+    if (auto found = it->second.lock()) {
+      return found;
     } else {
       // for some reason previous logger ptr has expired, rebuild it
-      auto rebuilt_logger = makeLogger(logger_name, deregistrator);
-      rebuilt_logger->configure(global_level_);
+      auto logger = makeLogger(logger_name, deregistrator);
+      logger->configure(global_level_);
       loggers_.erase(logger_name);
-      loggers_.insert(make_pair(logger_name, rebuilt_logger));
-      return rebuilt_logger;
+      loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
+      /*
+       * For some reason using insert_or_assign causes:
+       * SharedPtr__implementation.hpp:828:16: error: no viable constructor or
+       * deduction guide for deduction of template arguments of
+       * 'ScopedMultiAccessor'
+       */
+      // loggers_.insert_or_assign(logger_name, SPD_LoggerWeakPtr(logger));
+      return logger;
     }
   }
 }
 
-void SPD_LoggerRepository::deregisterLogger(const std::string& logger_name) {
+void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
   auto erased = loggers_.erase(logger_name);
   if (erased == 0) {
     auto error_msg = "Failed to deregister SPD_Logger with name " +
