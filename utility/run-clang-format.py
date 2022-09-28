@@ -154,9 +154,8 @@ def get_diff(original_file: str, formatted: [str]):
 
 
 def print_diff(differences: [str], original_file: str):
-    print('{} needs to be formated'.format(original_file))
-    if VERBOSE:
-        print(differences)
+    print('{} needs to be formatted'.format(original_file))
+    print(differences)
 
 
 def save_formatted(formatted: [str], formatted_filename: str, original_filename: str):
