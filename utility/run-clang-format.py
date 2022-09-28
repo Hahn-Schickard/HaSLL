@@ -16,6 +16,7 @@ if sys.version_info < (3, 6):
     raise RuntimeError("This package requires Python 3.6 or later")
 
 VERBOSE = False
+LIST_FILES = False
 
 
 class PIPE_Value:
@@ -195,6 +196,10 @@ def do_formatting(clang_format_exe: str, save_as: str, directories: [str], recur
     if not files:
         raise RuntimeError('No files found')
 
+    if LIST_FILES:
+        print('Parsed Files:')
+        print('\n'.join(files))
+
     formatter_args = []
     if save_as == 'in_place':
         print_verbose(
@@ -301,6 +306,11 @@ def main():
         '--verbose',
         action='store_true',
         help='verbose print all of the actions')
+    parser.add_argument(
+        '-l',
+        '--list-files',
+        action='store_true',
+        help='lists all parsed files')
     parser.add_argument('--fix', metavar='clang-format-fixes',
                         help='uses specified fixes to apply externally generated formatter changes')
     parser.add_argument(
@@ -326,6 +336,8 @@ def main():
     args = parser.parse_args()
     global VERBOSE
     VERBOSE = args.verbose
+    global LIST_FILES
+    LIST_FILES = args.list_files
 
     print_verbose(args)
     if not args.fix:
