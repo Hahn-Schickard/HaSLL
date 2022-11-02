@@ -35,7 +35,14 @@ SPD_Logger::SPD_Logger(const string& name,
   }
 }
 
-SPD_Logger::~SPD_Logger() { info("Logger is deregistering"); }
+SPD_Logger::~SPD_Logger() {
+  try {
+    logger_->info("Logger is deregistering");
+    logger_->flush();
+  } catch (...) {
+    // do not let any errors propagate out of the dtor
+  }
+}
 
 void SPD_Logger::configure(SeverityLevel level) {
   try {
