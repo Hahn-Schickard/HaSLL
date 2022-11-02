@@ -40,7 +40,7 @@ class PIPE_Value:
         self.stderr = stderr
 
 
-def run_process(executable: str, arguments: [str] = [], encoding='utf-8', throw_on_failure=False, live_print=True, live_print_errors=False):
+def run_process(executable: str, arguments: [str] = [], encoding='utf-8', throw_on_failure=True, live_print=True, live_print_errors=False):
     command = [executable]
     if arguments:
         command.extend(arguments)
@@ -162,7 +162,7 @@ if __name__ == "__main__":
                         type=str)
     parser.add_argument("target", help="full path to the binary target that will be analyzed",
                         type=str)
-    parser.add_argument('arguments', nargs='?', default=[],
+    parser.add_argument('arguments', nargs='*', default=[],
                         help="add an argument to the list of arguments, that are used by the target binary")
     args = parser.parse_args()
 
