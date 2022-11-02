@@ -8,7 +8,7 @@ file(GLOB LoggerRepository_Tests "${CMAKE_CURRENT_LIST_DIR}/LoggerRepository_Tes
 find_package(GTest REQUIRED)
 
 add_executable(${THIS})
-target_sources(${THIS} PRIVATE 
+target_sources(${THIS} PRIVATE
                        "testRunner.cpp"
                        ${Serializer_Tests}
                        ${LoggerRepository_Tests}
