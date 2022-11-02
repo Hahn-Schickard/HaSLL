@@ -8,6 +8,7 @@
 #include "RAII_Example.hpp"
 #include "Simple_Example.hpp"
 
+#include <exception>
 #include <iostream>
 #include <memory>
 #include <queue>
