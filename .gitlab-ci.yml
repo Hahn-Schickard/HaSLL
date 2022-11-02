@@ -109,7 +109,6 @@ document:debian-buster:
   image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:latest
   needs: ["build:debian-bullseye"]
 
-package:stable:
 package:debian-buster:
   extends: .package
   image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:latest
