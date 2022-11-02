@@ -83,7 +83,7 @@ int main() {
 
     logger->info("No more examples left!");
     logger->critical("Time to say Goodbye!");
-  } catch (const exception ex) {
+  } catch (const exception& ex) {
     printException(ex);
   }
 
