@@ -119,6 +119,15 @@ SPD_LoggerRepository::SPD_LoggerRepository()
 SPD_LoggerRepository::SPD_LoggerRepository(const string& filepath)
     : SPD_LoggerRepository(deserializeConfig(filepath)) {}
 
+SPD_LoggerRepository::~SPD_LoggerRepository() {
+  try {
+    loggers_.clear();
+    sinks_.clear();
+  } catch (...) {
+    // do not let any error propagate out of the dtor
+  }
+}
+
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
     const string& name, Logger::Deregistrator deregistrator) {
 #ifdef ASYNC_LOGGING

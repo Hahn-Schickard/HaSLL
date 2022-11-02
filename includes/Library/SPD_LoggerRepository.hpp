@@ -89,7 +89,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * registry
    *
    */
-  ~SPD_LoggerRepository() = default;
+  ~SPD_LoggerRepository();
 
   /**
    * @brief Adds a new sink to the repository for all loggers to use.
