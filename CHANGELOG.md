@@ -1,8 +1,23 @@
+# Changelog
+## [0.3.2] - 2022.11.02
+### Changed
+ - `~SPD_LoggerRepository()` to be explicitly defined
+ - `~SPD_LoggerRepository()` to catch and suppress all errors in it's dtor
+ - `~SPD_Logger()` to use `spd::logger` implementation to log dtor message, instead of abstract implementation
+ - `~SPD_Logger()` to catch and suppress all errors in it's dtor
+
+### Added
+ - `void printException(const std::exception& e, int level = 0)` to handle nested exceptions
+ - `cmake-variants.yaml` config for .vscode cmake plugin 
+
+### Fixed
+ - Typos in contribution rules
+
 ## [0.3.1] - 2022.09.28
 ### Added 
  - Threadsafe implementation of SharedPtr
- - `ENABLE_ASYNC_LOGGING` CMake deffinition to conan package
- - `ASYNC_LOGGING` Preprocessor macro deffinition to conan package 
+ - `ENABLE_ASYNC_LOGGING` CMake definition to conan package
+ - `ASYNC_LOGGING` Preprocessor macro definition to conan package 
  
 ## [0.3.0] - 2022.09.07
 ### Added
