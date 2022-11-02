@@ -15,6 +15,16 @@
 using namespace std;
 using namespace HaSLL;
 
+void printException(const exception& e, int level = 0) {
+  cerr << string(level, ' ') << "Exception: " << e.what() << endl;
+  try {
+    rethrow_if_nested(e);
+  } catch (const exception& nestedException) {
+    printException(nestedException, level + 1);
+  } catch (...) {
+  }
+}
+
 string getConfigAsString() {
   auto config = deserializeConfig("exampleConfig.json");
   return fmt::format(
@@ -73,8 +83,8 @@ int main() {
 
     logger->info("No more examples left!");
     logger->critical("Time to say Goodbye!");
-  } catch (exception& ex) {
-    cerr << ex.what() << endl;
+  } catch (const exception ex) {
+    printException(ex);
   }
 
   LoggerManager::terminate();
