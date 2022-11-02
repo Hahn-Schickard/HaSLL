@@ -9,7 +9,7 @@ import subprocess
 from typing import List
 
 
-def is_installed(executable: str, encoding='utf-8', throw_on_failure=True, live_print=True):
+def is_installed(executable: str, encoding='utf-8', throw_on_failure=False, live_print=True):
     try:
         print('Checking if {} is installed'.format(executable))
         process = subprocess.Popen([executable, '--version'],
