@@ -20,8 +20,8 @@ void printException(const exception& e, int level = 0) {
   cerr << string(level, ' ') << "Exception: " << e.what() << endl;
   try {
     rethrow_if_nested(e);
-  } catch (const exception& nestedException) {
-    printException(nestedException, level + 1);
+  } catch (const exception& nested_exception) {
+    printException(nested_exception, level + 1);
   } catch (...) {
   }
 }
