@@ -94,5 +94,8 @@ int main() {
   } catch (const exception& ex) {
     printException(ex);
     exit(EXIT_FAILURE);
+  } catch (...) {
+    cerr << "Unknown error occurred during program execution." << endl;
+    exit(EXIT_FAILURE);
   }
 }
