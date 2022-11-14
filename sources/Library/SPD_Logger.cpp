@@ -19,14 +19,15 @@ SPD_Logger::SPD_Logger(const string& name,
     Logger::Deregistrator deregistrator,
     vector<shared_ptr<sinks::sink>> sinks)
     : Logger(name, deregistrator) {
+  auto logger_name = getName();
 #ifdef ASYNC_LOGGING
-  logger_ = make_shared<async_logger>(getName(),
+  logger_ = make_shared<async_logger>(logger_name,
       begin(sinks),
       end(sinks),
       thread_pool(),
       async_overflow_policy::block);
 #else
-  logger_ = create(getName(), begin(sinks), end(sinks));
+  logger_ = create(logger_name, begin(sinks), end(sinks));
 #endif
   try {
     register_logger(logger_);
