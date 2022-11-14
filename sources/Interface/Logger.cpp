@@ -32,6 +32,7 @@ string HaSLI::toString(SeverityLevel level) {
   }
 }
 
+// NOLINTNEXTLINE(modernize-pass-by-value)
 Logger::Logger(const string& name, Deregistrator deregistrator)
     : name_(name), deregistrate_(deregistrator) {}
 
