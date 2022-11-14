@@ -18,7 +18,7 @@ using namespace HaSLI;
 SPD_Logger::SPD_Logger(const string& name,
     Logger::Deregistrator deregistrator,
     vector<shared_ptr<sinks::sink>> sinks)
-    : Logger(name, move(deregistrator)) {
+    : Logger(name, deregistrator) {
 #ifdef ASYNC_LOGGING
   logger_ = make_shared<async_logger>(getName(),
       begin(sinks),

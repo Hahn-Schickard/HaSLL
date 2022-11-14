@@ -33,7 +33,7 @@ string HaSLI::toString(SeverityLevel level) {
 }
 
 Logger::Logger(string name, Deregistrator deregistrator)
-    : name_(move(name)), deregistrate_(move(deregistrator)) {}
+    : name_(move(name)), deregistrate_(deregistrator) {}
 
 Logger::~Logger() { deregister(); }
 
