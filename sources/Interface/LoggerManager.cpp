@@ -28,8 +28,7 @@ void LoggerManager::terminate() { repo_.reset(); }
 
 LoggerPtr LoggerManager::registerLogger(const string& name) {
   if (repo_) {
-    return repo_->registerLogger(name,
-        [](const string& name) { LoggerManager::deregisterLogger(name); });
+    return repo_->registerLogger(name, &LoggerManager::deregisterLogger);
   } else {
     throw RepoNotSet("Could not register Logger " + name);
   }

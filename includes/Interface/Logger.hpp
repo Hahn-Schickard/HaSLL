@@ -50,7 +50,7 @@ std::string toString(SeverityLevel level);
  *
  */
 struct Logger {
-  using Deregistrator = std::function<void(std::string)>;
+  typedef void (*Deregistrator)(const std::string&);
 
   Logger(std::string name, Deregistrator deregistrator);
   ~Logger();
