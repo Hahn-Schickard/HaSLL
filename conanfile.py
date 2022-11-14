@@ -2,7 +2,6 @@ from conans import ConanFile, CMake, tools
 from conans.tools import load
 import re
 import os
-import shutil
 
 
 class PackageConan(ConanFile):
@@ -10,7 +9,7 @@ class PackageConan(ConanFile):
     url = "https://git.hahn-schickard.de/software-sollutions/application-enginnering/internal/hasll/"
     description = "A Logging library based on SPD Log."
     topics = ("conan", "spdlog", "logging")
-    build_requires = "gtest/1.10.0"
+    build_requires = "gtest/[~1.11]"
     requires = "spdlog/1.8.5", "nlohmann_json/3.11.1", "fmt/7.1.3"
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
@@ -37,7 +36,7 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         if self.options.async_logging:
-            self.requires("Threadsafe_Containers/0.6.0@hahn-schickard/stable")
+            self.requires("Threadsafe_Containers/[~0.6]@hahn-schickard/stable")
 
     @property
     def cwd(self):
