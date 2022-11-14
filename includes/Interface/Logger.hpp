@@ -53,7 +53,7 @@ struct Logger {
   typedef void (*Deregistrator)(const std::string&);
 
   Logger(const std::string& name, Deregistrator deregistrator);
-  ~Logger();
+  virtual ~Logger();
 
   /**
    * @brief Returns the name of this logger
