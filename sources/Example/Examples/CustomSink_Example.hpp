@@ -32,8 +32,8 @@ struct CustomSink_Example : ExampleInterface {
         std::bind(&flushIt));
 #else
     custom_sink = std::make_shared<SPD_SinkInterface_st>(formatting_pattern,
-        std::bind(&sinkOutput, std::placeholders::_1, std::placeholders::_2),
-        std::bind(&flushStream));
+        std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
+        std::bind(&flushIt));
 #endif
   }
 

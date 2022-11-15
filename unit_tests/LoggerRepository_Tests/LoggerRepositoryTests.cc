@@ -7,10 +7,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <iostream>
-
-#ifdef ASYNC_LOGGING
 #include <thread>
-#endif
 
 using namespace std;
 using namespace HaSLL;
@@ -37,11 +34,8 @@ TEST(LoggerRepositoryTests, canChangePattern) {
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   LoggerManager::configure("%v");
   logger->log(SeverityLevel::CRITICAL, "Hello world!");
-#ifdef ASYNC_LOGGING
-  // sleep for atleast twice the standard flush period to make sure msg is
-  // flushed
+  logger->flush();
   this_thread::sleep_for(2s);
-#endif
   auto logfile_loc = filesystem::current_path().append("testing/test.log");
   EXPECT_TRUE(filesystem::exists(logfile_loc));
   ifstream logfile(logfile_loc.string());
@@ -94,7 +88,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
           placeholders::_2),
       bind(&MockSink::flushStream, &mock_sink));
 #else
-  custom_sink = make_shared<SPD_SinkInterface>(formatting_pattern,
+  custom_sink = make_shared<SPD_SinkInterface_st>(formatting_pattern,
       bind(&MockSink::sinkOutput,
           &mock_sink,
           placeholders::_1,
