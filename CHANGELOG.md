@@ -1,4 +1,21 @@
 # Changelog
+## [0.3.3] -2022.11.15
+### Changed
+ - `Logger::Logger()` to use `const string&` instead of `string` 
+ - added **virtual** specifier to `~Logger()`
+ - `Dergistrator` definition into a simple C callback
+ - `Dergistrator` lambda into C callback in `LoggerManager::registerLogger()`
+ - `LoggerRepositoryTests.canChangePattern` unit test to always wait after explicit flush call
+ - Integration test so it focuses on testing instead of example showcase
+ - Integration test to always print success/failure messages
+
+### Fixed
+ - single threaded logger instantiation in `SPD_Logger::SPD_Logger()`
+ - single threaded sink instantiation in `LoggerRepositoryTests.canChangePattern` unit test
+
+### Added
+ - `void printException()` in *example.c* to showcase nested exception handling
+
 ## [0.3.2] - 2022.11.02
 ### Changed
  - `~SPD_LoggerRepository()` to be explicitly defined
