@@ -40,6 +40,7 @@ SPD_Logger::~SPD_Logger() {
   try {
     logger_->info("Logger is deregistering");
     logger_->flush();
+    spdlog::drop(getName());
   } catch (...) {
     // do not let any errors propagate out of the dtor
   }
