@@ -1,5 +1,9 @@
 # Changelog
-## [0.3.3] -2022.11.15
+## [0.3.4] - 2022.11.30
+### Changed
+ - `~SPD_Logger()` to call `spdlog::drop()` to remove logger registry reference
+  
+## [0.3.3] - 2022.11.15
 ### Changed
  - `Logger::Logger()` to use `const string&` instead of `string` 
  - added **virtual** specifier to `~Logger()`
