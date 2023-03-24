@@ -1,4 +1,8 @@
 # Changelog
+## [0.3.5] - 2022.03.24
+### Changed
+ - Threadsafe_Containers dependency to 0.7
+
 ## [0.3.4] - 2022.11.30
 ### Changed
  - `~SPD_Logger()` to call `spdlog::drop()` to remove logger registry reference
