@@ -36,7 +36,7 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         if self.options.async_logging:
-            self.requires("Threadsafe_Containers/[~0.7]@hahn-schickard/stable")
+            self.requires("Threadsafe_Containers/[~0.8]@hahn-schickard/stable")
 
     @property
     def cwd(self):
