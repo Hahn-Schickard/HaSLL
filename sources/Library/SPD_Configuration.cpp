@@ -8,7 +8,7 @@ using namespace HaSLI;
 namespace HaSLL {
 
 static constexpr auto DEFAULT_LOGFILE_LOC = ".";
-static constexpr auto DEFAULT_LOGFILE_NAME = "logfile";
+static constexpr auto DEFAULT_LOGFILE_NAME = "logfile.log";
 static constexpr auto DEFAULT_LOGGING_PATTERN = "";
 static constexpr auto DEFAULT_LOGGING_LEVEL = SeverityLevel::TRACE;
 static constexpr auto DEFAULT_LOG_TO_CONSOLE = true;
