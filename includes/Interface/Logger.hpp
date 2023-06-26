@@ -60,7 +60,7 @@ struct Logger {
    *
    * @return std::string
    */
-  std::string getName();
+  std::string getName() const;
 
   /**
    * @brief Removes this logger from the global logger registry
@@ -93,7 +93,7 @@ struct Logger {
    * @param level
    * @param message
    */
-  virtual void log(SeverityLevel, const std::string&);
+  virtual void log(SeverityLevel, const std::string&) const;
 
   /**
    * @brief Immediately prints out all of the messages to a given sink, in async
@@ -104,7 +104,7 @@ struct Logger {
    * exception
    *
    */
-  virtual void flush();
+  virtual void flush() const;
 
   /**
    * @brief Logs a message to SeverityLevel with variadic arguments.
@@ -132,7 +132,8 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void log(SeverityLevel level, const std::string& base, const Args&... args) {
+  void log(
+      SeverityLevel level, const std::string& base, const Args&... args) const {
     auto message = fmt::format(base, args...);
     log(level, message);
   }
@@ -149,7 +150,7 @@ struct Logger {
    *
    * @param message
    */
-  void critical(const std::string& message);
+  void critical(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::ERROR, message). Logs the
@@ -163,7 +164,7 @@ struct Logger {
    *
    * @param message
    */
-  void error(const std::string& message);
+  void error(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::WARNING, message). Logs the
@@ -177,7 +178,7 @@ struct Logger {
    *
    * @param message
    */
-  void warning(const std::string& message);
+  void warning(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::INFO, message). Logs the
@@ -191,7 +192,7 @@ struct Logger {
    *
    * @param message
    */
-  void info(const std::string& message);
+  void info(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::DEBUG, message). Logs the
@@ -205,7 +206,7 @@ struct Logger {
    *
    * @param message
    */
-  void debug(const std::string& message);
+  void debug(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::TRACE, message). Logs the
@@ -219,7 +220,7 @@ struct Logger {
    *
    * @param message
    */
-  void trace(const std::string& message);
+  void trace(const std::string& message) const;
 
   /**
    * @brief Decorated call to log(SeverityLevel::CRITICAL, message, ...args).
@@ -237,7 +238,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void critical(const std::string& message, const Args&... args) {
+  void critical(const std::string& message, const Args&... args) const {
     log(SeverityLevel::CRITICAL, message, args...);
   }
 
@@ -257,7 +258,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void error(const std::string& message, const Args&... args) {
+  void error(const std::string& message, const Args&... args) const {
     log(SeverityLevel::ERROR, message, args...);
   }
 
@@ -277,7 +278,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void warning(const std::string& message, const Args&... args) {
+  void warning(const std::string& message, const Args&... args) const {
     log(SeverityLevel::WARNING, message, args...);
   }
 
@@ -297,7 +298,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void info(const std::string& message, const Args&... args) {
+  void info(const std::string& message, const Args&... args) const {
     log(SeverityLevel::INFO, message, args...);
   }
 
@@ -317,7 +318,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void debug(const std::string& message, const Args&... args) {
+  void debug(const std::string& message, const Args&... args) const {
     log(SeverityLevel::DEBUG, message, args...);
   }
 
@@ -337,7 +338,7 @@ struct Logger {
    * @param args
    */
   template <typename... Args>
-  void trace(const std::string& message, const Args&... args) {
+  void trace(const std::string& message, const Args&... args) const {
     log(SeverityLevel::TRACE, message, args...);
   }
 

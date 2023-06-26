@@ -38,7 +38,7 @@ Logger::Logger(const string& name, Deregistrator deregistrator)
 
 Logger::~Logger() { deregister(); }
 
-string Logger::getName() { return name_; }
+string Logger::getName() const { return name_; }
 
 void Logger::deregister() { deregistrate_(name_); }
 
@@ -46,32 +46,34 @@ void Logger::configure(SeverityLevel) {
   throw runtime_error("Called base implementation of Logger::configure");
 }
 
-void Logger::log(SeverityLevel, const string&) {
+void Logger::log(SeverityLevel, const string&) const {
   throw runtime_error("Called base implementation of Logger::log");
 }
 
-void Logger::flush() {
+void Logger::flush() const {
   throw runtime_error("Called base implementation of Logger::flush");
 }
 
-void Logger::critical(const string& message) {
+void Logger::critical(const string& message) const {
   log(SeverityLevel::CRITICAL, message);
 }
 
-void Logger::error(const string& message) {
+void Logger::error(const string& message) const {
   log(SeverityLevel::ERROR, message);
 }
 
-void Logger::warning(const string& message) {
+void Logger::warning(const string& message) const {
   log(SeverityLevel::WARNING, message);
 }
 
-void Logger::info(const string& message) { log(SeverityLevel::INFO, message); }
+void Logger::info(const string& message) const {
+  log(SeverityLevel::INFO, message);
+}
 
-void Logger::debug(const string& message) {
+void Logger::debug(const string& message) const {
   log(SeverityLevel::DEBUG, message);
 }
 
-void Logger::trace(const string& message) {
+void Logger::trace(const string& message) const {
   log(SeverityLevel::TRACE, message);
 }

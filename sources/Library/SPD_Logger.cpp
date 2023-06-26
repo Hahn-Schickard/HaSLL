@@ -55,7 +55,7 @@ void SPD_Logger::configure(SeverityLevel level) {
   }
 }
 
-void SPD_Logger::log(SeverityLevel level, const string& message) {
+void SPD_Logger::log(SeverityLevel level, const string& message) const {
   try {
     logger_->log(getLoggingLevel(level), message);
   } catch (...) {
@@ -64,7 +64,7 @@ void SPD_Logger::log(SeverityLevel level, const string& message) {
   }
 }
 
-void SPD_Logger::flush() {
+void SPD_Logger::flush() const {
   try {
     logger_->flush();
   } catch (...) {

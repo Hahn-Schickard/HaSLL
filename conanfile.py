@@ -36,12 +36,11 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         if self.options.async_logging:
-            self.requires("Threadsafe_Containers/[~0.7]@hahn-schickard/stable")
+            self.requires("Threadsafe_Containers/[~0.8]@hahn-schickard/stable")
 
     @property
     def cwd(self):
         return os.path.dirname(os.path.realpath(__file__))
-        return os.path.join(current_file_loc, "..")
 
     def set_name(self):
         content = load(os.path.join(self.cwd, 'CMakeLists.txt'))

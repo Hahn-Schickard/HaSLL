@@ -59,7 +59,7 @@ struct SPD_Logger : Logger {
    * @param level
    * @param message
    */
-  void log(SeverityLevel level, const std::string& message) override;
+  void log(SeverityLevel level, const std::string& message) const override;
 
   /**
    * @brief Logger::flush() implementation. Immediately prints out all of the
@@ -67,7 +67,7 @@ struct SPD_Logger : Logger {
    * a flush
    *
    */
-  void flush() override;
+  void flush() const override;
 
   /**
    * @brief Adds a new sink to this logger
