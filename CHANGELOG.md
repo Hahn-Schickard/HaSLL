@@ -1,4 +1,19 @@
 # Changelog
+## [0.3.6] - 2023.06.26
+### Changed
+ - `Logger::getName()` to be const
+ - `Logger::log()` to be const
+ - `Logger::flush()` to be const
+ - `Logger::critical()` to be const
+ - `Logger::error()` to be const
+ - `Logger::warning()` to be const
+ - `Logger::info()` to be const
+ - `Logger::debug()` to be const
+ - `Logger::trace()` to be const
+ - `DEFAULT_LOGFILE_NAME` to be `logfile.log`
+ - `createDirectoryTree()` function in **SPD_LoggerRepository.cpp** to use relative paths based of executable location
+ - Threadsafe_Containers dependency to 0.8
+
 ## [0.3.5] - 2022.03.24
 ### Changed
  - Threadsafe_Containers dependency to 0.7
