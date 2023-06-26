@@ -67,9 +67,8 @@ filesystem::path createDirectoryTree(const string& path_string) {
     path = executableLocation() / path;
   }
 
-  error_code error_code;
-  if (!is_directory(path, error_code)) {
-    checkErrorCode("Checking directory " + path.string(), error_code);
+  if (!is_directory(path)) {
+    error_code error_code;
     if (create_directory(path, error_code)) {
       checkErrorCode("Creating directory " + path.string(), error_code);
       permissions(path, filesystem::perms::all, error_code);
