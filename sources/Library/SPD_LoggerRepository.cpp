@@ -5,6 +5,7 @@
 #include "spdlog/sinks/rotating_file_sink.h"
 #include "spdlog/sinks/stdout_color_sinks.h"
 
+#include <filesystem>
 #include <iostream>
 #include <stdexcept>
 
@@ -42,56 +43,56 @@ string formatPath(const char* file_path) {
 #endif
 }
 
-bool isFile(const string& name) {
+filesystem::path executableLocation() {
+  string path_string;
 #ifdef __unix__
-  struct stat buffer;
-  return (stat(name.c_str(), &buffer) == 0);
+  path_string = "/proc/self/exe";
 #elif defined(_WIN32) || defined(WIN32)
-  if (FILE* file = fopen(name.c_str(), "r")) {
-    fclose(file);
-    return true;
-  } else {
-    return false;
-  }
+  wchar_t exe_path[MAX_PATH];
+  GetModuleFileNameA(NULL, exe_path, MAX_PATH);
+  path_string = string(exe_path);
 #endif
+  return filesystem::canonical(path_string).parent_path();
 }
 
-static constexpr auto DIR_PERMISSIONS = 0755;
-
-void createDirectory(const string& dir_path) {
-  if (!isFile(dir_path) && dir_path != "." && dir_path.length() != 0) {
-#ifdef __unix__
-    if (mkdir(dir_path.c_str(), DIR_PERMISSIONS) == -1) {
-      throw runtime_error("Failed creating directory: " + string(dir_path));
-    }
-#elif defined(_WIN32) || defined(WIN32)
-    if (!CreateDirectory(dir_path.c_str(), NULL)) {
-      throw runtime_error("Failed creating directory: " + string(dir_path));
-    }
-#endif
+void checkErrorCode(const string& action, const error_code& error_code) {
+  if (error_code) {
+    throw runtime_error(action + " returned an error: " + error_code.message());
   }
 }
 
-void createDirectoryTree(const string& full_path) {
-  size_t current_position = 0;
-
-  while (current_position != string::npos) {
-    current_position = full_path.find('/', current_position + 1);
-    createDirectory(full_path.substr(0, current_position));
+filesystem::path createDirectoryTree(const string& path_string) {
+  filesystem::path path(path_string);
+  if (path.is_relative()) {
+    path = executableLocation() / path;
   }
+
+  error_code error_code;
+  if (!is_directory(path, error_code)) {
+    checkErrorCode("Checking directory " + path.string(), error_code);
+    if (create_directory(path, error_code)) {
+      checkErrorCode("Creating directory " + path.string(), error_code);
+      permissions(path, filesystem::perms::all, error_code);
+      checkErrorCode("Setting permissions for " + path.string(), error_code);
+    } else {
+      throw runtime_error("Could not create directory " + path.string());
+    }
+  }
+  return path;
 }
 
 SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
   try {
-    string directory_path = config.getLogfilePath();
-    createDirectoryTree(formatPath(directory_path.c_str()));
-    string filename = formatPath(directory_path.c_str()) + DIR_SPECIFIER +
-        config.getLogfileName();
+    auto logdir_location = createDirectoryTree(config.getLogfilePath());
+    auto logfile_location = logdir_location / config.getLogfileName();
 
 #ifdef ASYNC_LOGGING
     spdlog::init_thread_pool(config.getQueueSize(), config.getThreadCount());
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_mt>(
-        filename, config.getFileSize(), config.getFileCount(), true));
+    sinks_.push_back(
+        make_shared<sinks::rotating_file_sink_mt>(logfile_location.string(),
+            config.getFileSize(),
+            config.getFileCount(),
+            true));
     if (config.logToSTD()) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
     }
@@ -99,8 +100,11 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
       spdlog::flush_every(chrono::seconds(config.getFlushPeriod()));
     }
 #else
-    sinks_.push_back(make_shared<sinks::rotating_file_sink_st>(
-        filename, config.getFileSize(), config.getFileCount(), true));
+    sinks_.push_back(
+        make_shared<sinks::rotating_file_sink_st>(logfile_location.string(),
+            config.getFileSize(),
+            config.getFileCount(),
+            true));
     if (config.logToSTD()) {
       sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
     }

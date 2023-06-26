@@ -22,6 +22,7 @@ target_link_libraries(${MODULE_NAME} PUBLIC
                               spdlog::spdlog
                               nlohmann_json::nlohmann_json
                               ${PROJECT_NAME}_Interface
+                              stdc++fs
 )
 
 if(ENABLE_ASYNC_LOGGING)
