@@ -17,7 +17,7 @@ target_sources(${THIS} PRIVATE
 )
 
 target_link_libraries(${THIS} PRIVATE 
-                              ${PROJECT_NAME}_Library
+                              ${PROJECT_NAME}_SPD_Repo
                               fmt::fmt
 )
 
