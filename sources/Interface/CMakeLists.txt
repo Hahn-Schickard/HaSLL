@@ -19,7 +19,7 @@ target_sources(${MODULE_NAME} PRIVATE
 )
 
 target_link_libraries(${MODULE_NAME} PUBLIC 
-                              fmt::fmt
+                                     fmt::fmt
 )
 
 if(ENABLE_ASYNC_LOGGING)
