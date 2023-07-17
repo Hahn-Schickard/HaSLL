@@ -89,12 +89,11 @@ class PackageConan(ConanFile):
         copy(self, pattern='AUTHORS', dst='licenses', src=self.cwd)
 
     def package_info(self):
-        self.cpp_info.set_property("cmake_file_name", to_camel_case(self.name))
-        cmake_target_name = to_camel_case(
-            self.name) + "::" + to_camel_case(self.name)
-        self.cpp_info.set_property("cmake_target_name", cmake_target_name)
-        self.cpp_info.libdirs = collect_libs(self)
+        self.cpp_info.libs = collect_libs(self)
+        self.cpp_info.set_property("cmake_find_mode", "both")
         # @+ START USER DEFINES
+        self.cpp_info.set_property("cmake_file_name", 'HaSLL')
+        self.cpp_info.set_property("cmake_target_name", 'HaSLL::HaSLL')
         if self.options.async_logging:
             self.cpp_info.defines.append("ASYNC_LOGGING")
         # @- END USER DEFINES
