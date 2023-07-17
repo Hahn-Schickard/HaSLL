@@ -31,7 +31,8 @@ class PackageConan(ConanFile):
         "includes*",
         "sources*",
         "CMakeLists.txt",
-        "conanfile.py"
+        "conanfile.py",
+        "exampleConfig.json"
     ]
     generators = "CMakeDeps"
     short_paths = True
