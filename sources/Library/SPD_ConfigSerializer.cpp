@@ -26,7 +26,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel,
 )
 // clang-format on
 
-//NOLINTNEXTLINE(readability-identifier-naming)
+// NOLINTNEXTLINE(readability-identifier-naming)
 void from_json(const json& j, SPD_Configuration& config) {
   string logfile_path = j.at("logfile_path").get<string>();
   string logfile_name = j.at("logfile_name").get<string>();
