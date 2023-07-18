@@ -32,7 +32,9 @@ class PackageConan(ConanFile):
         "sources*",
         "CMakeLists.txt",
         "conanfile.py",
+        # @+ START USER EXPORTS
         "exampleConfig.json"
+        # @- END USER EXPORTS
     ]
     generators = "CMakeDeps"
     short_paths = True
