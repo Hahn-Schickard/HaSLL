@@ -15,8 +15,9 @@ target_sources(${THIS} PRIVATE
 )
 
 target_link_libraries(${THIS} PUBLIC
-                              GTest::GTest
-                              ${PROJECT_NAME}_Library
+                              GTest::gtest
+                              GTest::gmock
+                              ${PROJECT_NAME}_SPD_Repo
                               stdc++fs
 )
 

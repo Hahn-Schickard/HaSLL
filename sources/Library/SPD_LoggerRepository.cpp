@@ -30,7 +30,7 @@ using namespace HaSLI;
 
 #include <mutex>
 
-mutex logger_Mx;
+mutex logger_mx;
 #endif
 
 string formatPath(const char* file_path) {
@@ -181,7 +181,7 @@ void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
 
 LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_mx);
 #endif
   if (loggers_.find(logger_name) != loggers_.end()) {
     if (auto logger = loggers_.at(logger_name).lock()) {
@@ -200,7 +200,7 @@ LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
 
 SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_mx);
 #endif
   SPD_LoggerRepository::LoggerMap result;
   for (const auto& logger_pair : loggers_) {
@@ -211,7 +211,7 @@ SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
 
 void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_mx);
 #endif
   sinks_.push_back(sink);
 
@@ -224,7 +224,7 @@ void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
 
 void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_Mx);
+  lock_guard<mutex> guard(logger_mx);
 #endif
   auto index = find(sinks_.begin(), sinks_.end(), sink);
   if (index != sinks_.end()) {

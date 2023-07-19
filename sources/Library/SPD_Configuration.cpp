@@ -53,16 +53,16 @@ SPD_Configuration::SPD_Configuration(string logfile_path,
     string logging_pattern,
     SeverityLevel logging_level,
     bool log_to_std,
-    size_t queue_size,
+    size_t queue_size, // NOLINT(bugprone-easily-swappable-parameters)
     size_t thread_count,
     size_t file_count,
-    size_t file_size_in_MB,
+    size_t file_size_in_mb,
     int64_t flush_period)
     : logfile_path_(move(logfile_path)), logfile_name_(move(logfile_name)),
       message_pattern_(move(logging_pattern)), logging_level_(logging_level),
       log_to_std_(log_to_std), queue_size_(queue_size),
       thread_count_(thread_count), file_count_(file_count),
-      file_size_(MEGABYTE_MULTIPLIER * file_size_in_MB),
+      file_size_(MEGABYTE_MULTIPLIER * file_size_in_mb),
       flush_period_(flush_period) {}
 
 string SPD_Configuration::getLogfilePath() const { return logfile_path_; }
