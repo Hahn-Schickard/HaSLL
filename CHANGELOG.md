@@ -1,4 +1,10 @@
 # Changelog
+## [0.3.7] - 2023.07.19
+### Changed
+ - conan recipe to use conan v2 syntax
+ - CMake requirement to 3.24
+ - conan cmake integration to use conan v2 engine
+
 ## [0.3.6] - 2023.06.26
 ### Changed
  - `Logger::getName()` to be const
