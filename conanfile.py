@@ -55,8 +55,8 @@ class PackageConan(ConanFile):
     def requirements(self):
         # @+ START USER REQUIREMENTS
         if self.options.async_logging:
-            self.requires(
-                "threadsafe_containers/[~0.8]@hahn-schickard/stable", headers=True, transitive_headers=True)
+            self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
+                          headers=True, transitive_headers=True)
         self.requires("spdlog/1.8.5", headers=True,
                       libs=True, transitive_headers=True)
         self.requires("fmt/7.1.3", headers=True,
