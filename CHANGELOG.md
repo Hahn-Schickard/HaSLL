@@ -1,4 +1,9 @@
 # Changelog
+## [0.3.8] - 2023.07.28
+### Removed 
+ - code coverage hooks from conan package 
+ - `nlohmann_json` **headers** and **libs** requires
+
 ## [0.3.7] - 2023.07.19
 ### Changed
  - conan recipe to use conan v2 syntax
