@@ -160,8 +160,6 @@ if __name__ == "__main__":
                         type=str)
     parser.add_argument("runnable", help="set to True if a given target is runnable",
                         type=str)
-    parser.add_argument("target", help="full path to the binary target that will be analyzed",
-                        type=str)
     parser.add_argument("--target", default="",
                         help="full path to the binary target that will be analyzed")
     parser.add_argument('--args', nargs='*', default=[],
