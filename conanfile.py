@@ -55,13 +55,20 @@ class PackageConan(ConanFile):
     def requirements(self):
         # @+ START USER REQUIREMENTS
         if self.options.async_logging:
-            self.requires(
-                "threadsafe_containers/[~0.8]@hahn-schickard/stable", headers=True, transitive_headers=True)
-        self.requires("spdlog/1.8.5", headers=True, libs=True, transitive_headers=True)
-        self.requires("fmt/7.1.3", headers=True, libs=True, transitive_headers=True)
-        self.requires("nlohmann_json/3.11.1", headers=True, libs=True)
+            self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
+                          headers=True, transitive_headers=True)
+        self.requires("spdlog/1.8.5", headers=True,
+                      libs=True, transitive_headers=True)
+        self.requires("fmt/7.1.3", headers=True,
+                      libs=True, transitive_headers=True)
+        self.requires("nlohmann_json/3.11.1")
         self.test_requires("gtest/[~1.11]")
         # @- END USER REQUIREMENTS
+
+    def configure(self):
+        # @+ START USER REQUIREMENTS OPTION CONFIGURATION
+        pass
+        # @- END USER REQUIREMENTS OPTION CONFIGURATION
 
     def layout(self):
         cmake_layout(self)
@@ -94,8 +101,10 @@ class PackageConan(ConanFile):
         self.cpp_info.libs = collect_libs(self)
         self.cpp_info.set_property("cmake_find_mode", "both")
         # @+ START USER DEFINES
-        self.cpp_info.set_property("cmake_file_name", 'HaSLL')
-        self.cpp_info.set_property("cmake_target_name", 'HaSLL::HaSLL')
+        project_name = 'HaSLL'
         if self.options.async_logging:
             self.cpp_info.defines.append("ASYNC_LOGGING")
         # @- END USER DEFINES
+        self.cpp_info.set_property("cmake_file_name", project_name)
+        cmake_target_name = project_name + "::" + project_name
+        self.cpp_info.set_property("cmake_target_name", cmake_target_name)
