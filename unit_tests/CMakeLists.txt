@@ -5,20 +5,32 @@ set(THIS Unit_Tests_Runner)
 file(GLOB Serializer_Tests "${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/*")
 file(GLOB LoggerRepository_Tests "${CMAKE_CURRENT_LIST_DIR}/LoggerRepository_Tests/*")
 
+#@+ ====================== User TEST_SUITES configuration ==========================
+list(APPEND TEST_SUITES
+                       ${Serializer_Tests}
+                       ${LoggerRepository_Tests}
+)
+#@- ========================= END OF USER CONFIGURATION ============================
+
 find_package(GTest REQUIRED)
 
 add_executable(${THIS})
 target_sources(${THIS} PRIVATE
                        "testRunner.cpp"
-                       ${Serializer_Tests}
-                       ${LoggerRepository_Tests}
+                       ${TEST_SUITES}
 )
 
-target_link_libraries(${THIS} PUBLIC
-                              GTest::gtest
-                              GTest::gmock
+#@+ ==================== User TEST_DEPENDCIES configuration =======================
+list(APPEND TEST_DEPENDCIES
                               ${PROJECT_NAME}_SPD_Repo
                               stdc++fs
+)
+#@- ========================= END OF USER CONFIGURATION ===========================
+
+target_link_libraries(${THIS} PUBLIC
+                              ${TEST_DEPENDCIES}
+                              GTest::gtest
+                              GTest::gmock
 )
 
 add_test(
