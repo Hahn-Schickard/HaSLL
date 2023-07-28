@@ -61,7 +61,7 @@ class PackageConan(ConanFile):
                       libs=True, transitive_headers=True)
         self.requires("fmt/7.1.3", headers=True,
                       libs=True, transitive_headers=True)
-        self.requires("nlohmann_json/3.11.1", headers=True, libs=True)
+        self.requires("nlohmann_json/3.11.1")
         self.test_requires("gtest/[~1.11]")
         # @- END USER REQUIREMENTS
 
