@@ -26,10 +26,10 @@ def run_process(executable: str, arguments: [str] = [], encoding='utf-8', throw_
         stderr = str()
         if live_print:
             while True:
-                line = process.stdout.readline().encode(encoding)
+                line = process.stdout.readline()
                 e_line = str()
                 if live_print_errors:
-                    e_line = process.stderr.readline().encode(encoding)
+                    e_line = process.stderr.readline()
                 if process.poll() is not None:
                     break
                 if line:
