@@ -41,20 +41,14 @@ set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the pat
 #@- ======================== END OF USER CONFIGURATION ============================
 
 #@+ ======================== User PACKAGES configuration ===========================
-list(APPEND DEPENDENCIES_LIST
-            spdlog
-            nlohmann_json
-            fmt
-)
+find_package(fmt REQUIRED)
+find_package(spdlog REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
 if(ENABLE_ASYNC_LOGGING)
-        list(APPEND DEPENDENCIES_LIST
-                Threadsafe_Containers
-        )
+        find_package(Threadsafe_Containers REQUIRED)
 endif()
 #@- ========================= END OF USER CONFIGURATION ============================
-
-FIND_INSTALLED_DEPENDENCIES("${DEPENDENCIES_LIST}")
 
 add_subdirectory(sources)
 if(RUN_TESTS)
