@@ -57,17 +57,18 @@ class PackageConan(ConanFile):
         if self.options.async_logging:
             self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
                           headers=True, transitive_headers=True)
-        self.requires("spdlog/1.8.5", headers=True,
-                      libs=True, transitive_headers=True)
-        self.requires("fmt/7.1.3", headers=True,
-                      libs=True, transitive_headers=True)
+        self.requires("fmt/10.1.0",
+                      headers=True, transitive_headers=True)
+        self.requires("spdlog/1.12.0",
+                      headers=True, transitive_headers=True)
         self.requires("nlohmann_json/3.11.1")
         self.test_requires("gtest/[~1.11]")
         # @- END USER REQUIREMENTS
 
     def configure(self):
         # @+ START USER REQUIREMENTS OPTION CONFIGURATION
-        pass
+        self.options["fmt"].header_only = True
+        self.options["spdlog"].header_only = True
         # @- END USER REQUIREMENTS OPTION CONFIGURATION
 
     def layout(self):
