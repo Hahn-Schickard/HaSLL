@@ -57,7 +57,7 @@ class PackageConan(ConanFile):
         if self.options.async_logging:
             self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
                           headers=True, transitive_headers=True)
-        self.requires("fmt/10.1.1",
+        self.requires("fmt/10.2.0",
                       headers=True, transitive_headers=True)
         self.requires("spdlog/1.12.0",
                       headers=True, transitive_headers=True)
