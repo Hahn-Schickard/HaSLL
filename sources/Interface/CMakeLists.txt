@@ -19,7 +19,7 @@ target_sources(${MODULE_NAME} PRIVATE
 )
 
 target_link_libraries(${MODULE_NAME} PUBLIC 
-                                     fmt::fmt
+                                     fmt::fmt-header-only
 )
 
 if(ENABLE_ASYNC_LOGGING)
@@ -40,7 +40,6 @@ PRINT_TARGET_PROPERTIES(${MODULE_NAME})
 
 install(
     TARGETS ${MODULE_NAME}
-    EXPORT ${PROJECT_NAME}Targets
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )

@@ -19,10 +19,12 @@ target_sources(${MODULE_NAME} PRIVATE
 )
 
 target_link_libraries(${MODULE_NAME} PUBLIC 
-                              spdlog::spdlog
-                              nlohmann_json::nlohmann_json
+                              spdlog::spdlog_header_only                             
                               ${PROJECT_NAME}_Interface
+                              PRIVATE
+                              nlohmann_json::nlohmann_json
                               stdc++fs
+
 )
 
 if(ENABLE_ASYNC_LOGGING)
@@ -44,7 +46,6 @@ PRINT_TARGET_PROPERTIES(${MODULE_NAME})
 
 install(
     TARGETS ${MODULE_NAME}
-    EXPORT ${PROJECT_NAME}Targets
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )

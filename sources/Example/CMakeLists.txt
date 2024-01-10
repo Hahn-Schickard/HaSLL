@@ -18,7 +18,6 @@ target_sources(${THIS} PRIVATE
 
 target_link_libraries(${THIS} PRIVATE 
                               ${PROJECT_NAME}_SPD_Repo
-                              fmt::fmt
 )
 
 if(ENABLE_ASYNC_LOGGING)
