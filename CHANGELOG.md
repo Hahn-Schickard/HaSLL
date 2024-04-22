@@ -1,4 +1,12 @@
 # Changelog
+## [0.3.9] - 2024.04.22
+### Changed
+ - spdlog to v1.13
+ - spdlog libs and deps to be transparent
+
+### Removed
+ - explicit fmt dependency
+
 ## [0.3.8] - 2023.07.28
 ### Removed 
  - code coverage hooks from conan package 
