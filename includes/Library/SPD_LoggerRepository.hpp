@@ -29,7 +29,7 @@
 /**
  * @brief Enables asynchronous logging.
  *
- * Defaults to OFF
+ * Defaults to Off
  *
  * Defined at compile time with -DASYNC_LOGGING or
  * add_compile_definitions(ASYNC_LOGGING) from CMakeLists.txt
@@ -58,7 +58,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * Logfile location = ".";
    * Logfile name = "logfile";
    * Logging pattern = "";
-   * Logging Level = SeverityLevel::TRACE;
+   * Logging Level = SeverityLevel::Trace;
    * Log to console = false;
    * Queue size = 1192;
    * Thread count = 1;

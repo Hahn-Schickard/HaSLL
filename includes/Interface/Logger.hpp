@@ -28,18 +28,18 @@ namespace HaSLI {
  * @brief Severity logging levels in hierarchical order.
  *
  * Highest order takes president. For example, if logging level is set to
- * INFO, DEBUG and TRACE messages will not be show, whereas INFO, WARNING,
- * ERROR and CRITICAL will be.
+ * Info, Debug and Trace messages will not be show, whereas Info, Warning,
+ * Error and Critical will be.
  *
  */
 enum class SeverityLevel {
-  TRACE, /*!< Severity level 0 */
-  DEBUG, /*!< Severity level 1 */
-  INFO, /*!< Severity level 2 */
-  WARNING, /*!< Severity level 3 */
-  ERROR, /*!< Severity level 4 */
-  CRITICAL, /*!< Severity level 5 */
-  OFF /*!< Disables logging */
+  Trace, /*!< Severity level 0 */
+  Debug, /*!< Severity level 1 */
+  Info, /*!< Severity level 2 */
+  Warning, /*!< Severity level 3 */
+  Error, /*!< Severity level 4 */
+  Critical, /*!< Severity level 5 */
+  Off /*!< Disables logging */
 };
 
 std::string toString(SeverityLevel level);
@@ -83,7 +83,7 @@ struct Logger {
    * @brief Logs a message to SeverityLevel.
    * Example use:
    * @code
-   * logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
+   * logger->log(SeverityLevel::Trace, "Welcome to a frontend for spdlog!");
    * @endcode
    *
    * @throws std::runtime_error if base implementation is called
@@ -110,16 +110,16 @@ struct Logger {
    * @brief Logs a message to SeverityLevel with variadic arguments.
    * Example use:
    * @code
-   * logger->log(SeverityLevel::ERROR, "Some error message with arg: {}", 1);
-   * logger->log(SeverityLevel::WARNING, "Easy padding in numbers like {:08d}",
+   * logger->log(SeverityLevel::Error, "Some error message with arg: {}", 1);
+   * logger->log(SeverityLevel::Warning, "Easy padding in numbers like {:08d}",
    *             12);
-   * logger->log(SeverityLevel::CRITICAL,
+   * logger->log(SeverityLevel::Critical,
    *             "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}",
    *             42);
-   * logger->log(SeverityLevel::INFO, "Support for floats {:03.2f}", 1.23456);
-   * logger->log(SeverityLevel::INFO, "Positional args are {1} {0}..", "too",
+   * logger->log(SeverityLevel::Info, "Support for floats {:03.2f}", 1.23456);
+   * logger->log(SeverityLevel::Info, "Positional args are {1} {0}..", "too",
    *             "supported");
-   * logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
+   * logger->log(SeverityLevel::Debug, "{:<30}", "left aligned");
    * @endcode
    *
    * @throws std::runtime_error if base implementation is called
@@ -139,7 +139,7 @@ struct Logger {
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::CRITICAL, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Critical, message). Logs the
    * given message as a critical message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -153,7 +153,7 @@ struct Logger {
   void critical(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::ERROR, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Error, message). Logs the
    * given message as an error message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -167,7 +167,7 @@ struct Logger {
   void error(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::WARNING, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Warning, message). Logs the
    * given message as a warning message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -181,7 +181,7 @@ struct Logger {
   void warning(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::INFO, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Info, message). Logs the
    * given message as an informational message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -195,7 +195,7 @@ struct Logger {
   void info(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::DEBUG, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Debug, message). Logs the
    * given message as a debug message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -209,7 +209,7 @@ struct Logger {
   void debug(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::TRACE, message). Logs the
+   * @brief Decorated call to log(SeverityLevel::Trace, message). Logs the
    * given message as a trace message.
    *
    * @see log(SeverityLevel, const std::string&)
@@ -223,7 +223,7 @@ struct Logger {
   void trace(const std::string& message) const;
 
   /**
-   * @brief Decorated call to log(SeverityLevel::CRITICAL, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Critical, message, ...args).
    * Formats the given message with the given arguments and logs it as a
    * critical message
    *
@@ -239,11 +239,11 @@ struct Logger {
    */
   template <typename... Args>
   void critical(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::CRITICAL, message, args...);
+    log(SeverityLevel::Critical, message, args...);
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::ERROR, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Error, message, ...args).
    * Formats the given message with the given arguments and logs it as an
    * error message
    *
@@ -259,11 +259,11 @@ struct Logger {
    */
   template <typename... Args>
   void error(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::ERROR, message, args...);
+    log(SeverityLevel::Error, message, args...);
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::WARNING, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Warning, message, ...args).
    * Formats the given message with the given arguments and logs it as a
    * warning message
    *
@@ -279,11 +279,11 @@ struct Logger {
    */
   template <typename... Args>
   void warning(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::WARNING, message, args...);
+    log(SeverityLevel::Warning, message, args...);
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::INFO, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Info, message, ...args).
    * Formats the given message with the given arguments and logs it as an
    * informational message
    *
@@ -299,11 +299,11 @@ struct Logger {
    */
   template <typename... Args>
   void info(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::INFO, message, args...);
+    log(SeverityLevel::Info, message, args...);
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::DEBUG, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Debug, message, ...args).
    * Formats the given message with the given arguments and logs it as a
    * debug message
    *
@@ -319,11 +319,11 @@ struct Logger {
    */
   template <typename... Args>
   void debug(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::DEBUG, message, args...);
+    log(SeverityLevel::Debug, message, args...);
   }
 
   /**
-   * @brief Decorated call to log(SeverityLevel::TRACE, message, ...args).
+   * @brief Decorated call to log(SeverityLevel::Trace, message, ...args).
    * Formats the given message with the given arguments and logs it as a
    * trace message
    *
@@ -339,7 +339,7 @@ struct Logger {
    */
   template <typename... Args>
   void trace(const std::string& message, const Args&... args) const {
-    log(SeverityLevel::TRACE, message, args...);
+    log(SeverityLevel::Trace, message, args...);
   }
 
 private:

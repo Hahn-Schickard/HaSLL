@@ -10,7 +10,7 @@
 namespace HaSLL {
 
 void sinkIt(SeverityLevel level, std::string msg) {
-  if (level == SeverityLevel::ERROR || level == SeverityLevel::CRITICAL) {
+  if (level == SeverityLevel::Error || level == SeverityLevel::Critical) {
     // @attention It is not a good idea to use a cout/cerr stream in Custom sink
     // implementations, since these streams are used when Log to Standard Output
     // is activated, but for simplicities sake, we use it here as an example.

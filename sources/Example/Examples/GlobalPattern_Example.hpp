@@ -17,22 +17,22 @@ struct GlobalPattern_Example : ExampleInterface {
   ~GlobalPattern_Example() { logger->deregister(); }
 
   void run() {
-    logger->log(SeverityLevel::INFO,
+    logger->log(SeverityLevel::Info,
         "We can even change global logging pattern at runtime!");
 
     external_logger->log(
-        SeverityLevel::INFO, "Some logging before pattern change!");
+        SeverityLevel::Info, "Some logging before pattern change!");
 
-    logger->log(SeverityLevel::INFO, "Changing the pattern now!");
+    logger->log(SeverityLevel::Info, "Changing the pattern now!");
 #ifdef ASYNC_LOGGING
     // Sleep for some time to give enought time for other examples and flushing
     // to do their stuff.
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
 #endif
     LoggerManager::configure(">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
-    logger->log(SeverityLevel::INFO, "This is how the new pattern looks like!");
+    logger->log(SeverityLevel::Info, "This is how the new pattern looks like!");
     external_logger->log(
-        SeverityLevel::INFO, "It affects external things too!");
+        SeverityLevel::Info, "It affects external things too!");
   }
 
 private:

@@ -22,7 +22,7 @@ struct MockSink {
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterLogger) {
   // set global severity level to warning so info messages are not logged
-  LoggerManager::configure(SeverityLevel::WARNING);
+  LoggerManager::configure(SeverityLevel::Warning);
   auto logger = LoggerManager::registerLogger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
@@ -33,7 +33,7 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
 TEST(LoggerRepositoryTests, canChangePattern) {
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   LoggerManager::configure("%v");
-  logger->log(SeverityLevel::CRITICAL, "Hello world!");
+  logger->log(SeverityLevel::Critical, "Hello world!");
   logger->flush();
   this_thread::sleep_for(2s);
   auto logfile_loc = filesystem::current_path().append("testing/test.log");
@@ -101,7 +101,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
 
   EXPECT_CALL(mock_sink, sinkOutput(::testing::_, ::testing::_)).Times(1);
   auto logger = LoggerManager::registerLogger("Test Logger");
-  logger->log(SeverityLevel::CRITICAL, "Scary log info");
+  logger->log(SeverityLevel::Critical, "Scary log info");
 #ifdef ASYNC_LOGGING
   EXPECT_CALL(mock_sink, flushStream()).Times(::testing::AtLeast(1));
   logger->flush();
@@ -110,6 +110,6 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   this_thread::sleep_for(2s);
 #endif
   logger_repo->deregisterSink(custom_sink);
-  logger->log(SeverityLevel::CRITICAL, "More scary log info");
+  logger->log(SeverityLevel::Critical, "More scary log info");
 }
 // NOLINTEND

@@ -82,13 +82,13 @@ Various examples can be found under [Examples](sources/Example/Examples) directo
 LoggerManager::initialise("exampleConfig.json");
 auto logger = LoggerManager::registerLogger("YOUR_NEW_LOGER_NAME");
 
-logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
-logger->log(SeverityLevel::ERROR, "Some error message with arg: {}", 1);
-logger->log(SeverityLevel::WARNING, "Easy padding in numbers like {:08d}", 12);
-logger->log(SeverityLevel::CRITICAL, "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}", 42);
-logger->log(SeverityLevel::INFO, "Support for floats {:03.2f}", 1.23456);
-logger->log(SeverityLevel::INFO, "Positional args are {1} {0}..", "too", "supported");
-logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
+logger->log(SeverityLevel::Trace, "Welcome to a frontend for spdlog!");
+logger->log(SeverityLevel::Error, "Some error message with arg: {}", 1);
+logger->log(SeverityLevel::Warning, "Easy padding in numbers like {:08d}", 12);
+logger->log(SeverityLevel::Critical, "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}", 42);
+logger->log(SeverityLevel::Info, "Support for floats {:03.2f}", 1.23456);
+logger->log(SeverityLevel::Info, "Positional args are {1} {0}..", "too", "supported");
+logger->log(SeverityLevel::Debug, "{:<30}", "left aligned");
 ```
 
 ## Logging pattern format - SPD Logger Repository

@@ -11,7 +11,7 @@ class TestRAIIClass {
 public:
   TestRAIIClass(int variable)
       : logger_(LoggerManager::registerTypedLogger(this)), variable_(variable) {
-    logger_->log(SeverityLevel::INFO,
+    logger_->log(SeverityLevel::Info,
         "You can also use templated "
         "LoggerManager::registerTypedLogger(this) "
         "method to get the name!");
@@ -22,7 +22,7 @@ public:
 
   void doStuff() {
     logger_->log(
-        SeverityLevel::INFO, "Some stuff was done {} times!", variable_);
+        SeverityLevel::Info, "Some stuff was done {} times!", variable_);
   }
 
 private:

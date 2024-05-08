@@ -2,7 +2,7 @@
     "log_to_standard_output": false,
     "logfile_name": "passing1.log",
     "logfile_path": "./passing",
-    "logging_level": "ERROR",
+    "logging_level": "Error",
     "item_queue_size": 8192,
     "thread_count": 2,
     "maximum_file_count": 30,

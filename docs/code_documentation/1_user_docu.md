@@ -28,7 +28,7 @@ To start logging, you first need to obtain a logger. There are two options to ge
 
 If your requested logger already exists within the %Logger Repository, you will get that instance, instead of creating a new logger with duplicate name.  If you want to create a new instance, you will first have to call the `HaSLI::Logger::deregister()` method before trying to register it again.
 
-Once you have a logger instance, you can log messages in two different ways: by using the generic method and specifying the SeverityLevel as well as your message, or by using a specialized method name (like `HaSLI::Logger::trace()` to log to HaSLI::SeverityLevel::TRACE) to indicate which SeverityLevel to log to.
+Once you have a logger instance, you can log messages in two different ways: by using the generic method and specifying the SeverityLevel as well as your message, or by using a specialized method name (like `HaSLI::Logger::trace()` to log to HaSLI::SeverityLevel::Trace) to indicate which SeverityLevel to log to.
 
 If you use LoggerPtr as a class field, and you know that only one instance of said class exists and owns the only LoggerPtr, you do not need to explicitly call the `HaSLI::Logger::deregister()` method to cleanup logger resources. This will be done automatically, once the last LoggerPtr has been destroyed.
 
@@ -60,13 +60,13 @@ struct Example : public {
     }
 
     ~Example() {
-        // You can log to HaSLI::SeverityLevel::TRACE level by using trace() method
+        // You can log to HaSLI::SeverityLevel::Trace level by using trace() method
         logger_->trace("~Example()");
     }
 
     void operator() (){
         // Or you can use the generic method
-        logger_->log(HaSLI::SeverityLevel::INFO, "Log some informational message");
+        logger_->log(HaSLI::SeverityLevel::Info, "Log some informational message");
     }
 
 private:
@@ -106,7 +106,7 @@ Definition::~Definition() {
 }
 
 void Definition::operator() (){
-    logger_->log(HaSLI::SeverityLevel::DEBUG, "Log some debug message");
+    logger_->log(HaSLI::SeverityLevel::Debug, "Log some debug message");
 }
 ```
 
@@ -122,11 +122,11 @@ void changeLoggingPattern() {
 }
 
 void changeLoggingLevel() {
-    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::CRITICAL);
+    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::Critical);
 }
 
 void changeLoggingLevelAndPattern() {
-    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::CRITICAL,
+    HaSLI::LoggerManager::configure(HaSLI::SeverityLevel::Critical,
         "[%H:%M:%S:%e] %v");
 }
 ```
@@ -201,8 +201,8 @@ When creating aliases or instances of HaSLL::SPD_SinkInterface class do not forg
 #include <functional>
 
 void sinkIt(SeverityLevel level, string msg) {
-  if (level == SeverityLevel::ERROR ||
-      level == SeverityLevel::CRITICAL) {
+  if (level == SeverityLevel::Error ||
+      level == SeverityLevel::Critical) {
         std::cerr << msg;
     }
 }

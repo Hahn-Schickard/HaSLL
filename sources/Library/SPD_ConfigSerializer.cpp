@@ -16,12 +16,12 @@ namespace nlohmann {
 // NOLINTNEXTLINE
 NLOHMANN_JSON_SERIALIZE_ENUM(SeverityLevel, 
   {
-    {SeverityLevel::TRACE, "trace"}, 
-    {SeverityLevel::DEBUG, "debug"},
-    {SeverityLevel::INFO, "info"}, 
-    {SeverityLevel::WARNING, "warning"},
-    {SeverityLevel::ERROR, "error"}, 
-    {SeverityLevel::CRITICAL, "critical"}
+    {SeverityLevel::Trace, "trace"}, 
+    {SeverityLevel::Debug, "debug"},
+    {SeverityLevel::Info, "info"}, 
+    {SeverityLevel::Warning, "warning"},
+    {SeverityLevel::Error, "error"}, 
+    {SeverityLevel::Critical, "critical"}
   }
 )
 // clang-format on

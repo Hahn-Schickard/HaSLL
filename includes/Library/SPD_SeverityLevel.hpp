@@ -25,19 +25,19 @@ using namespace HaSLI;
  */
 inline spdlog::level::level_enum getLoggingLevel(SeverityLevel level) {
   switch (level) {
-  case SeverityLevel::CRITICAL:
+  case SeverityLevel::Critical:
     return spdlog::level::critical;
-  case SeverityLevel::DEBUG:
+  case SeverityLevel::Debug:
     return spdlog::level::debug;
-  case SeverityLevel::ERROR:
+  case SeverityLevel::Error:
     return spdlog::level::err;
-  case SeverityLevel::INFO:
+  case SeverityLevel::Info:
     return spdlog::level::info;
-  case SeverityLevel::TRACE:
+  case SeverityLevel::Trace:
     return spdlog::level::trace;
-  case SeverityLevel::WARNING:
+  case SeverityLevel::Warning:
     return spdlog::level::warn;
-  case SeverityLevel::OFF:
+  case SeverityLevel::Off:
   default:
     return spdlog::level::off;
   }
@@ -52,20 +52,20 @@ inline spdlog::level::level_enum getLoggingLevel(SeverityLevel level) {
 inline SeverityLevel getSeverityLevel(spdlog::level::level_enum level) {
   switch (level) {
   case spdlog::level::critical:
-    return SeverityLevel::CRITICAL;
+    return SeverityLevel::Critical;
   case spdlog::level::debug:
-    return SeverityLevel::DEBUG;
+    return SeverityLevel::Debug;
   case spdlog::level::err:
-    return SeverityLevel::ERROR;
+    return SeverityLevel::Error;
   case spdlog::level::info:
-    return SeverityLevel::INFO;
+    return SeverityLevel::Info;
   case spdlog::level::trace:
-    return SeverityLevel::TRACE;
+    return SeverityLevel::Trace;
   case spdlog::level::warn:
-    return SeverityLevel::WARNING;
+    return SeverityLevel::Warning;
   case spdlog::level::off:
   default:
-    return SeverityLevel::OFF;
+    return SeverityLevel::Off;
   }
 }
 

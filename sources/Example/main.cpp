@@ -64,14 +64,14 @@ int main() {
       examples_queue.push(
           make_shared<CustomSink_Example>(logger_repo, "[%H:%M:%S:%e] %v"));
 
-      logger->log(SeverityLevel::CRITICAL,
+      logger->log(SeverityLevel::Critical,
           "Welcome to a frontend library for the spdlog! Logging library "
           "for most of your needs (^-°)");
-      logger->log(SeverityLevel::INFO,
+      logger->log(SeverityLevel::Info,
           "This binary showcases various uses for this library. Each "
           "example is separated into its own unit to provide a simple to "
           "understand and structured explanation.");
-      logger->log(SeverityLevel::DEBUG,
+      logger->log(SeverityLevel::Debug,
           "This showcase uses a configuration file at: {} with the "
           "following settings: \n {}",
           CONFIG_PATH,

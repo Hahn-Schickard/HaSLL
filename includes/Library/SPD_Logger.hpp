@@ -51,7 +51,7 @@ struct SPD_Logger : Logger {
    *
    * @param level
    */
-  void configure(SeverityLevel level = SeverityLevel::DEBUG) override;
+  void configure(SeverityLevel level = SeverityLevel::Debug) override;
 
   /**
    * @brief Logger::log(SeverityLevel, const std::string&) implementation

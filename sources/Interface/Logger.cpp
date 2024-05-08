@@ -7,25 +7,25 @@ using namespace std;
 
 string HaSLI::toString(SeverityLevel level) {
   switch (level) {
-  case SeverityLevel::TRACE: {
+  case SeverityLevel::Trace: {
     return "trace";
   }
-  case SeverityLevel::DEBUG: {
+  case SeverityLevel::Debug: {
     return "debug";
   }
-  case SeverityLevel::INFO: {
+  case SeverityLevel::Info: {
     return "info";
   }
-  case SeverityLevel::WARNING: {
+  case SeverityLevel::Warning: {
     return "warning";
   }
-  case SeverityLevel::ERROR: {
+  case SeverityLevel::Error: {
     return "error";
   }
-  case SeverityLevel::CRITICAL: {
+  case SeverityLevel::Critical: {
     return "critical";
   }
-  case SeverityLevel::OFF:
+  case SeverityLevel::Off:
   default: {
     return "off";
   }
@@ -55,25 +55,25 @@ void Logger::flush() const {
 }
 
 void Logger::critical(const string& message) const {
-  log(SeverityLevel::CRITICAL, message);
+  log(SeverityLevel::Critical, message);
 }
 
 void Logger::error(const string& message) const {
-  log(SeverityLevel::ERROR, message);
+  log(SeverityLevel::Error, message);
 }
 
 void Logger::warning(const string& message) const {
-  log(SeverityLevel::WARNING, message);
+  log(SeverityLevel::Warning, message);
 }
 
 void Logger::info(const string& message) const {
-  log(SeverityLevel::INFO, message);
+  log(SeverityLevel::Info, message);
 }
 
 void Logger::debug(const string& message) const {
-  log(SeverityLevel::DEBUG, message);
+  log(SeverityLevel::Debug, message);
 }
 
 void Logger::trace(const string& message) const {
-  log(SeverityLevel::TRACE, message);
+  log(SeverityLevel::Trace, message);
 }
