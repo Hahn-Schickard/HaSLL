@@ -48,7 +48,7 @@ filesystem::path executableLocation() {
 #ifdef __unix__
   path_string = "/proc/self/exe";
 #elif defined(_WIN32) || defined(WIN32)
-  wchar_t exe_path[MAX_PATH];
+  char exe_path[MAX_PATH];
   GetModuleFileNameA(NULL, exe_path, MAX_PATH);
   path_string = string(exe_path);
 #endif
