@@ -57,7 +57,7 @@ class PackageConan(ConanFile):
         if self.options.async_logging:
             self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
                           headers=True, transitive_headers=True)
-        self.requires("spdlog/[~1.13]",
+        self.requires("spdlog/[~1.14]",
                       headers=True, libs=True, transitive_headers=True, transitive_libs=True)
         self.requires("nlohmann_json/3.11.1")
         # @- END USER REQUIREMENTS
