@@ -87,6 +87,7 @@ int main() {
     }
 
     LoggerManager::terminate();
+    cout << "Logger Repository destroyed" << endl;
     exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     printException(ex);
