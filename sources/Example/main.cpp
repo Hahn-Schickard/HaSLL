@@ -75,11 +75,10 @@ int main() {
           CONFIG_PATH,
           getConfigAsString());
 
-      while (!examples_queue.empty()) {
+       for (; !examples_queue.empty(); examples_queue.pop()) {
         auto example = examples_queue.front();
-        examples_queue.pop();
         example->run();
-      }
+      } 
 
       logger->info("No more examples left!");
       logger->critical("Time to say Goodbye!");
