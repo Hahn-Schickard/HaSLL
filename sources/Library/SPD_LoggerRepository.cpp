@@ -210,7 +210,7 @@ SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
   return result;
 }
 
-void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
+void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) const {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_mx);
 #endif
@@ -223,7 +223,7 @@ void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
   }
 }
 
-void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
+void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) const {
 #ifdef ASYNC_LOGGING
   lock_guard<mutex> guard(logger_mx);
 #endif

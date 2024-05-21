@@ -96,14 +96,14 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    *
    * @param sink
    */
-  void registerSink(const SPD_Logger::SinkPtr& sink);
+  void registerSink(const SPD_Logger::SinkPtr& sink) const;
 
   /**
    * @brief Removes a sink from the repository
    *
    * @param sink
    */
-  void deregisterSink(const SPD_Logger::SinkPtr& sink);
+  void deregisterSink(const SPD_Logger::SinkPtr& sink) const;
 
   /* LoggerRepositoryInterface method implementation definitions */
 
@@ -124,7 +124,7 @@ private:
   SPD_LoggerPtr makeLogger(
       const std::string& name, Logger::Deregistrator deregistrator);
 
-  std::vector<SPD_Logger::SinkPtr> sinks_;
+  mutable std::vector<SPD_Logger::SinkPtr> sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
 };
