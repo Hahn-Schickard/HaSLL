@@ -2,6 +2,7 @@
 #define __HASSL_LOGGER_CUSTOM_SINK_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
+#include "LoggerManager.hpp"
 #include "SPD_SinkInterface.hpp"
 
 #include <functional>
@@ -23,9 +24,7 @@ void sinkIt(SeverityLevel level, std::string msg) {
 void flushIt() { std::cerr << std::flush; }
 
 struct CustomSink_Example : ExampleInterface {
-  CustomSink_Example(
-      SPD_LoggerRepositoryPtr registry, std::string formatting_pattern)
-      : logger_registry_(registry) {
+  CustomSink_Example(std::string formatting_pattern) {
 #ifdef ASYNC_LOGGING
     custom_sink = std::make_shared<SPD_SinkInterface_mt>(formatting_pattern,
         std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
@@ -37,10 +36,11 @@ struct CustomSink_Example : ExampleInterface {
 #endif
   }
 
-  void run() { logger_registry_->registerSink(custom_sink); }
+  void run() { 
+    SPD_LoggerRepositoryPtr logger_registry = std::dynamic_pointer_cast<SPD_LoggerRepository>(LoggerManager::getRepo());
+    logger_registry->registerSink(custom_sink); }
 
 private:
-  SPD_LoggerRepositoryPtr logger_registry_;
   SPD_Logger::SinkPtr custom_sink;
 };
 } // namespace HaSLL
