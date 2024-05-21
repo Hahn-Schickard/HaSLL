@@ -14,6 +14,7 @@
 #include "SPD_SeverityLevel.hpp"
 
 #include <string>
+#include <cstdint>
 
 namespace HaSLL {
 /**
@@ -62,7 +63,7 @@ struct SPD_Configuration {
       size_t thread_count,
       size_t file_count,
       size_t file_size_in_MB,
-      int64_t flush_period);
+      uint16_t flush_period);
 
   /**
    * @brief Get the path to the logging life
