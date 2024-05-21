@@ -22,6 +22,9 @@ target_link_libraries(${THIS} PRIVATE
 
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
+    target_link_libraries(${THIS} PRIVATE 
+                                  Threads::Threads
+    )
 endif()
 
 if(NOT SET_CONFIG_FILEPATH STREQUAL "")
