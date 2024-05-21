@@ -129,6 +129,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
   } catch (...) {
     // do not let any error propagate out of the dtor
   }
+  spdlog::shutdown();
 }
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
