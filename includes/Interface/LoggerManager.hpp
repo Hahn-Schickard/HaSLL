@@ -165,9 +165,9 @@ struct LoggerManager {
    *
    * @throws RepoNotSet if no logger repository has been set
    *
-   * @return LoggerRepoPtr
+   * @return const LoggerRepoInterface*
    */
-  static LoggerRepoPtr getRepo();
+  static const LoggerRepoInterface* getRepo();
 
 private:
   LoggerManager();

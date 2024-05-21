@@ -37,7 +37,7 @@ struct CustomSink_Example : ExampleInterface {
   }
 
   void run() { 
-    SPD_LoggerRepositoryPtr logger_registry = std::dynamic_pointer_cast<SPD_LoggerRepository>(LoggerManager::getRepo());
+    const auto* logger_registry = dynamic_cast<const SPD_LoggerRepository*>(LoggerManager::getRepo());
     logger_registry->registerSink(custom_sink); }
 
 private:

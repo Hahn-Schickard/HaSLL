@@ -95,8 +95,7 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
           placeholders::_2),
       bind(&MockSink::flushStream, &mock_sink));
 #endif
-  auto logger_repo =
-      static_pointer_cast<SPD_LoggerRepository>(LoggerManager::getRepo());
+  auto logger_repo = dynamic_cast<const SPD_LoggerRepository*>(LoggerManager::getRepo());
   logger_repo->registerSink(custom_sink);
 
   EXPECT_CALL(mock_sink, sinkOutput(::testing::_, ::testing::_)).Times(1);

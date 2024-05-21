@@ -88,9 +88,9 @@ void LoggerManager::configure(
   }
 }
 
-LoggerRepoPtr LoggerManager::getRepo() {
+const LoggerRepoInterface* LoggerManager::getRepo() {
   if (repo_) {
-    return repo_;
+    return repo_.get();
   } else {
     throw RepoNotSet();
   }
