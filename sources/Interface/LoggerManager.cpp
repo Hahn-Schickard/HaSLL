@@ -1,7 +1,9 @@
 #include "LoggerManager.hpp"
 
 #include <algorithm>
+#ifdef __GNUG__
 #include <cxxabi.h>
+#endif 
 
 using namespace HaSLI;
 using namespace std;
@@ -96,6 +98,7 @@ LoggerRepoPtr LoggerManager::getRepo() {
 
 string LoggerManager::demangle(const type_info& type) {
   string type_name = type.name();
+  #ifdef __GNUG__
   int status;
   char* demangled_name =
       abi::__cxa_demangle(type_name.c_str(), nullptr, nullptr, &status);
@@ -115,6 +118,7 @@ string LoggerManager::demangle(const type_info& type) {
     throw logic_error(
         "__cxa_demangle returned an unknown error code: " + to_string(status));
   }
+  #endif
   return type_name;
 }
 
