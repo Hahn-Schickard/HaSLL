@@ -49,8 +49,7 @@ string getConfigAsString() {
 
 int main() {
   try {
-    auto logger_repo = make_shared<SPD_LoggerRepository>("exampleConfig.json");
-    LoggerManager::initialise(logger_repo);
+    LoggerManager::initialise(make_shared<SPD_LoggerRepository>("exampleConfig.json"));
     auto logger = LoggerManager::registerLogger("Main");
     queue<ExampleInterfacePtr> examples_queue;
 
@@ -61,8 +60,7 @@ int main() {
       examples_queue.push(make_shared<LoggedInClass_Example>());
       examples_queue.push(make_shared<RAII_Example>());
       examples_queue.push(make_shared<GlobalPattern_Example>(logger));
-      examples_queue.push(
-          make_shared<CustomSink_Example>(logger_repo, "[%H:%M:%S:%e] %v"));
+      examples_queue.push(make_shared<CustomSink_Example>("[%H:%M:%S:%e] %v")); 
 
       logger->log(SeverityLevel::Critical,
           "Welcome to a frontend library for the spdlog! Logging library "
