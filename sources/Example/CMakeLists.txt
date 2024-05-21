@@ -37,3 +37,12 @@ add_custom_command(TARGET ${THIS} POST_BUILD
                     COMMENT "Copying Logger Configuration."
                         VERBATIM
 )
+
+if(WIN32)
+    add_custom_command(TARGET ${THIS} POST_BUILD
+                        COMMAND ${CMAKE_COMMAND} -E copy 
+                        -t $<TARGET_FILE_DIR:${THIS}> 
+                        $<TARGET_RUNTIME_DLLS:${THIS}>
+                        COMMAND_EXPAND_LISTS
+    )
+endif()
