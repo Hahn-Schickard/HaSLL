@@ -7,6 +7,17 @@
 using namespace std;
 using namespace HaSLL;
 
+struct Loggable  {
+  Loggable() : logger_(LoggerManager::registerTypedLogger(this)) {}
+
+  void run() {
+    logger_->log(SeverityLevel::Debug, "Test class logging");
+  }
+
+private:
+  LoggerPtr logger_;
+};
+
 int main() {
   try {
     LoggerManager::initialise(make_shared<SPD_LoggerRepository>());
@@ -20,6 +31,11 @@ int main() {
 
     LoggerManager::configure(">>>>>>>>> %H:%M:%S %z %n %^ %v %$ <<<<<<<<<");
     logger->log(SeverityLevel::Info, "Test configuration change");
+
+    {
+      auto logged_class = make_shared<Loggable>();
+      logged_class->run();
+    }
 
     LoggerManager::terminate();
 
