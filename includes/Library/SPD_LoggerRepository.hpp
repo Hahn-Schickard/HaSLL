@@ -21,6 +21,7 @@
 #endif
 
 #include <memory>
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -91,21 +92,9 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    */
   ~SPD_LoggerRepository();
 
-  /**
-   * @brief Adds a new sink to the repository for all loggers to use.
-   *
-   * @param sink
-   */
-  void registerSink(const SPD_Logger::SinkPtr& sink) const;
+  size_t addSink(SinkInterfacePtr&& sink) override;
 
-  /**
-   * @brief Removes a sink from the repository
-   *
-   * @param sink
-   */
-  void deregisterSink(const SPD_Logger::SinkPtr& sink) const;
-
-  /* LoggerRepositoryInterface method implementation definitions */
+  void removeSink(size_t sink_id) override;
 
   LoggerPtr registerLogger(const std::string& logger_name,
       Logger::Deregistrator deregistrator) override;
@@ -124,9 +113,11 @@ private:
   SPD_LoggerPtr makeLogger(
       const std::string& name, Logger::Deregistrator deregistrator);
 
-  mutable std::vector<SPD_Logger::SinkPtr> sinks_;
+  std::unordered_map<size_t, SPD_Logger::SinkPtr> sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
+  std::mutex mx_;
+  std::mutex sink_mx_;
 };
 
 using SPD_LoggerRepositoryPtr = std::shared_ptr<SPD_LoggerRepository>;

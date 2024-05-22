@@ -15,6 +15,16 @@ void LoggerRepoInterface::deregisterLogger(const string&) {
   // @attention This method MUST never throw since it is used in Logger dtor
 }
 
+size_t LoggerRepoInterface::addSink(SinkInterfacePtr&&) {
+  throw runtime_error(
+      "Called base implementation of LoggerRepoInterface::addSink");
+}
+
+void LoggerRepoInterface::removeSink(size_t) {
+  throw runtime_error(
+      "Called base implementation of LoggerRepoInterface::removeSink");
+}
+
 LoggerPtr LoggerRepoInterface::getLogger(const string&) {
   throw runtime_error(
       "Called base implementation of LoggerRepoInterface::getLogger");

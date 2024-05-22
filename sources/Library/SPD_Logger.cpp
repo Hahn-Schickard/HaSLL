@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
+#include <vector>
 
 #ifdef ASYNC_LOGGING
 #include "spdlog/async.h"
@@ -15,11 +16,22 @@ using namespace spdlog;
 using namespace HaSLL;
 using namespace HaSLI;
 
+vector<SPD_Logger::SinkPtr> mapToVector(
+    unordered_map<size_t, SPD_Logger::SinkPtr> sinks_map) {
+  vector<SPD_Logger::SinkPtr> result;
+  transform(sinks_map.begin(),
+      sinks_map.end(),
+      std::back_inserter(result),
+      [](const auto& iter) { return iter.second; });
+  return result;
+}
+
 SPD_Logger::SPD_Logger(const string& name,
     Logger::Deregistrator deregistrator,
-    vector<shared_ptr<sinks::sink>> sinks)
+    unordered_map<size_t, SinkPtr> sinks_map)
     : Logger(name, deregistrator) {
   auto logger_name = getName();
+  auto sinks = mapToVector(sinks_map);
 #ifdef ASYNC_LOGGING
   logger_ = make_shared<async_logger>(logger_name,
       begin(sinks),

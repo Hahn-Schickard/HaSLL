@@ -23,27 +23,25 @@ void sinkIt(SeverityLevel level, std::string msg) {
 
 void flushIt() { std::cerr << std::flush; }
 
-struct CustomSink_Example : ExampleInterface {
-  CustomSink_Example(std::string formatting_pattern) {
+SinkInterfacePtr makeSink(const std::string& pattern) {
 #ifdef ASYNC_LOGGING
-    custom_sink = std::make_shared<SPD_SinkInterface_mt>(formatting_pattern,
-        std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
-        std::bind(&flushIt));
+  return std::make_unique<SPD_Sink_mt>(pattern,
+      std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
+      std::bind(&flushIt));
 #else
-    custom_sink = std::make_shared<SPD_SinkInterface_st>(formatting_pattern,
-        std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
-        std::bind(&flushIt));
+  return std::make_unique<SPD_Sink_st>(pattern,
+      std::bind(&sinkIt, std::placeholders::_1, std::placeholders::_2),
+      std::bind(&flushIt));
 #endif
-  }
+}
 
-  void run() {
-    const auto* logger_registry =
-        dynamic_cast<const SPD_LoggerRepository*>(LoggerManager::getRepo());
-    logger_registry->registerSink(custom_sink);
-  }
+struct CustomSink_Example : ExampleInterface {
+  CustomSink_Example(const std::string& pattern) : pattern_(pattern) {}
+
+  void run() { LoggerManager::addSink(makeSink(pattern_)); }
 
 private:
-  SPD_Logger::SinkPtr custom_sink;
+  std::string pattern_;
 };
 } // namespace HaSLL
 

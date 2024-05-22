@@ -12,6 +12,7 @@
 #define __LOGGER_REPOSITORY_INTERFACE_HPP
 
 #include "Logger.hpp"
+#include "SinkInterface.hpp"
 
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"
@@ -57,6 +58,24 @@ struct LoggerRepoInterface {
    *
    */
   virtual void deregisterLogger(const std::string&);
+
+  /**
+   * @brief Adds a given sink to the repository
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   * @return size_t - sink id
+   */
+  virtual size_t addSink(SinkInterfacePtr&&);
+
+  /**
+   * @brief Removes a sink from the repository
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::out_of_range if no logger with the given name is found
+   *
+   */
+  virtual void removeSink(size_t);
 
   /**
    * @brief Look for a Logger with a given name and return it if found.

@@ -158,6 +158,26 @@ struct LoggerManager {
       SeverityLevel level, const std::string& logging_pattern);
 
   /**
+   * @brief Add a new output sink to the internal logger repository
+   *
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @param sink
+   * @return size_t - id of the added sink, used to remove it
+   */
+  static size_t addSink(SinkInterfacePtr&& sink);
+
+  /**
+   * @brief Searches for a given sink and removes it from logger repository if
+   * it exists
+   *
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @param id
+   */
+  static void removeSink(size_t id);
+
+  /**
    * @brief Get the hosted LoggerRepoInterface implementation
    *
    * Use dynamic_cast<const IMPLEMENTATION_TYPE*>(const LoggerRepoInterface)

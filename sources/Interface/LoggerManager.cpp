@@ -88,6 +88,22 @@ void LoggerManager::configure(
   }
 }
 
+size_t LoggerManager::addSink(SinkInterfacePtr&& sink) {
+  if (repo_) {
+    return repo_->addSink(move(sink));
+  } else {
+    throw RepoNotSet();
+  }
+}
+
+void LoggerManager::removeSink(size_t id) {
+  if (repo_) {
+    return repo_->removeSink(id);
+  } else {
+    throw RepoNotSet();
+  }
+}
+
 const LoggerRepoInterface* LoggerManager::getRepo() {
   if (repo_) {
     return repo_.get();

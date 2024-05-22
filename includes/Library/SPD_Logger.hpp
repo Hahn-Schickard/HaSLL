@@ -21,7 +21,7 @@
 
 #include <memory>
 #include <string>
-#include <vector>
+#include <unordered_map>
 
 namespace HaSLL {
 
@@ -42,7 +42,7 @@ struct SPD_Logger : Logger {
    */
   SPD_Logger(const std::string& logger_name,
       Deregistrator deregistrator,
-      std::vector<SinkPtr> sinks);
+      std::unordered_map<size_t, SinkPtr> sinks_map);
 
   ~SPD_Logger();
 
