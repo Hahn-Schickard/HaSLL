@@ -160,7 +160,7 @@ struct LoggerManager {
   /**
    * @brief Get the hosted LoggerRepoInterface implementation
    *
-   * Use dynamic_cast<const IMPLEMENTATION_TYPE*>(const LoggerRepoInterface) 
+   * Use dynamic_cast<const IMPLEMENTATION_TYPE*>(const LoggerRepoInterface)
    * to resolve the implementation
    *
    * @throws RepoNotSet if no logger repository has been set

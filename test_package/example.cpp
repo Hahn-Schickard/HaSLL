@@ -7,12 +7,10 @@
 using namespace std;
 using namespace HaSLL;
 
-struct Loggable  {
+struct Loggable {
   Loggable() : logger_(LoggerManager::registerTypedLogger(this)) {}
 
-  void run() {
-    logger_->log(SeverityLevel::Debug, "Test class logging");
-  }
+  void run() { logger_->log(SeverityLevel::Debug, "Test class logging"); }
 
 private:
   LoggerPtr logger_;

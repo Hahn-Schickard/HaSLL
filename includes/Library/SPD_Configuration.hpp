@@ -13,8 +13,9 @@
 
 #include "SPD_SeverityLevel.hpp"
 
-#include <string>
 #include <cstdint>
+#include <string>
+
 
 namespace HaSLL {
 /**

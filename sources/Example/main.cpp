@@ -49,7 +49,8 @@ string getConfigAsString() {
 
 int main() {
   try {
-    LoggerManager::initialise(make_unique<SPD_LoggerRepository>("exampleConfig.json"));
+    LoggerManager::initialise(
+        make_unique<SPD_LoggerRepository>("exampleConfig.json"));
     auto logger = LoggerManager::registerLogger("Main");
     queue<ExampleInterfacePtr> examples_queue;
 
@@ -60,7 +61,7 @@ int main() {
       examples_queue.push(make_shared<LoggedInClass_Example>());
       examples_queue.push(make_shared<RAII_Example>());
       examples_queue.push(make_shared<GlobalPattern_Example>(logger));
-      examples_queue.push(make_shared<CustomSink_Example>("[%H:%M:%S:%e] %v")); 
+      examples_queue.push(make_shared<CustomSink_Example>("[%H:%M:%S:%e] %v"));
 
       logger->log(SeverityLevel::Critical,
           "Welcome to a frontend library for the spdlog! Logging library "
@@ -75,10 +76,10 @@ int main() {
           CONFIG_PATH,
           getConfigAsString());
 
-       for (; !examples_queue.empty(); examples_queue.pop()) {
+      for (; !examples_queue.empty(); examples_queue.pop()) {
         auto example = examples_queue.front();
         example->run();
-      } 
+      }
 
       logger->info("No more examples left!");
       logger->critical("Time to say Goodbye!");
