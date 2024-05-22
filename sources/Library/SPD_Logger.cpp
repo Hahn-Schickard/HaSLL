@@ -16,8 +16,8 @@ using namespace spdlog;
 using namespace HaSLL;
 using namespace HaSLI;
 
+// NOLINTNEXTLINE(performance-unnecessary-value-param)
 vector<SPD_Logger::SinkPtr> mapToVector(
-    // NOLINTNEXTLINE(performance-unnecessary-value-param)
     const unordered_map<size_t, SPD_Logger::SinkPtr>& sinks_map) {
   vector<SPD_Logger::SinkPtr> result;
   transform(sinks_map.begin(),
