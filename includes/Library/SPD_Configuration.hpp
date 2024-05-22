@@ -16,7 +16,6 @@
 #include <cstdint>
 #include <string>
 
-
 namespace HaSLL {
 /**
  * @brief SPD Logger Repo %Configuration Container
