@@ -26,7 +26,19 @@ void LoggerManager::initialise(LoggerRepoPtr&& repo) {
   }
 }
 
-void LoggerManager::terminate() { repo_.reset(); }
+void LoggerManager::terminate() {
+  try {
+    repo_.reset();
+  } catch (...) {
+    // something bad happened, most likely a segfault
+    // It usually occurs on windows machines for spdlog library
+    // Possible cause for this might be that
+    // std::condition_variable::notify_one() does not exist for threads that are
+    // already joined as mention in https://github.com/gabime/spdlog/issues/2406
+    // This issue should not happen, because spdlog::shutdown() is called inside
+    // repo_ destructor, but windows is weird and this still happens
+  }
+}
 
 LoggerPtr LoggerManager::registerLogger(const string& name) {
   if (repo_) {
