@@ -44,7 +44,7 @@ int main() {
           "This binary showcases various uses for this library. Each "
           "example is separated into its own unit to provide a simple to "
           "understand and structured explanation.");
-  
+
       for (; !examples_queue.empty(); examples_queue.pop()) {
         auto example = examples_queue.front();
         example->run();
