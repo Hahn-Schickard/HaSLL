@@ -1,5 +1,5 @@
-#ifndef __LOGGER_SINK_INTERFACE_HPP
-#define __LOGGER_SINK_INTERFACE_HPP
+#ifndef __HASLL_LOGGER_SINK_INTERFACE_HPP
+#define __HASLL_LOGGER_SINK_INTERFACE_HPP
 
 namespace HaSLI {
 struct SinkInterface {
@@ -13,4 +13,4 @@ struct SinkInterface {
 using SinkInterfacePtr = std::unique_ptr<SinkInterface>;
 } // namespace HaSLI
 
-#endif //__LOGGER_SINK_INTERFACE_HPP
+#endif //__HASLL_LOGGER_SINK_INTERFACE_HPP

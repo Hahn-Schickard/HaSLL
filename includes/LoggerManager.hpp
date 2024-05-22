@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_MANAGER_HPP
-#define __LOGGER_MANAGER_HPP
+#ifndef __HASLL_LOGGER_MANAGER_HPP
+#define __HASLL_LOGGER_MANAGER_HPP
 
 #include "LoggerRepoInterface.hpp"
 
@@ -203,4 +203,4 @@ private:
 };
 } // namespace HaSLI
 
-#endif //__LOGGER_MANAGER_HPP
+#endif //__HASLL_LOGGER_MANAGER_HPP

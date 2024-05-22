@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __SPD_LOGGER_UTILITY_FUNCTIONS_
-#define __SPD_LOGGER_UTILITY_FUNCTIONS_
+#ifndef __HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_
+#define __HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_
 
 #include "Logger.hpp"
 #include "spdlog/common.h"
@@ -71,4 +71,4 @@ inline SeverityLevel getSeverityLevel(spdlog::level::level_enum level) {
 
 } // namespace HaSLL
 
-#endif //__SPD_LOGGER_UTILITY_FUNCTIONS_
+#endif //__HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_

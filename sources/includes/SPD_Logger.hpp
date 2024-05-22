@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __SPD_LOGGER_HPP
-#define __SPD_LOGGER_HPP
+#ifndef __HASLL_SPD_LOGGER_HPP
+#define __HASLL_SPD_LOGGER_HPP
 
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
@@ -94,4 +94,4 @@ using SPD_LoggerPtr = std::shared_ptr<SPD_Logger>;
 #endif
 } // namespace HaSLL
 
-#endif //__SPD_LOGGER_HPP
+#endif //__HASLL_SPD_LOGGER_HPP

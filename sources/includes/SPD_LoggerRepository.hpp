@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __SPD_LOGGER_REPOSITORY_HPP
-#define __SPD_LOGGER_REPOSITORY_HPP
+#ifndef __HASLL_SPD_LOGGER_REPOSITORY_HPP
+#define __HASLL_SPD_LOGGER_REPOSITORY_HPP
 
 #include "LoggerRepoInterface.hpp"
 #include "SPD_Configuration.hpp"
@@ -123,4 +123,4 @@ private:
 using SPD_LoggerRepositoryPtr = std::shared_ptr<SPD_LoggerRepository>;
 } // namespace HaSLL
 
-#endif //__SPD_LOGGER_REPOSITORY_HPP
+#endif //__HASLL_SPD_LOGGER_REPOSITORY_HPP

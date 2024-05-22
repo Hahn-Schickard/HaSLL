@@ -1,5 +1,5 @@
-#ifndef __HASSL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
-#define __HASSL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
+#ifndef __HASLL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
+#define __HASLL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
 #include "LoggerManager.hpp"
@@ -71,4 +71,4 @@ private:
 };
 } // namespace HaSLL
 
-#endif //__HASSL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP
+#endif //__HASLL_LOGGER_LOGED_IN_CLASS_EXAMPLE_HPP

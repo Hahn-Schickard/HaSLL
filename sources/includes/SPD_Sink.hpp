@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __HASLL_SINK_INTERFACE_HPP
-#define __HASLL_SINK_INTERFACE_HPP
+#ifndef __HASLL_SPD_SINK_HPP
+#define __HASLL_SPD_SINK_HPP
 
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/sinks/base_sink.h"
@@ -68,4 +68,4 @@ private:
 using SPD_Sink_mt = SPD_Sink<std::mutex>;
 using SPD_Sink_st = SPD_Sink<spdlog::details::null_mutex>;
 } // namespace HaSLL
-#endif //__HASLL_SINK_INTERFACE_HPP
+#endif //__HASLL_SPD_SINK_HPP

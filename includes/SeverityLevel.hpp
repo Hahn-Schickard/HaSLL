@@ -1,5 +1,5 @@
-#ifndef __LOGGER_SEVERITY_LEVEL_HPP
-#define __LOGGER_SEVERITY_LEVEL_HPP
+#ifndef __HASLL_LOGGER_SEVERITY_LEVEL_HPP
+#define __HASLL_LOGGER_SEVERITY_LEVEL_HPP
 
 #include <string>
 
@@ -26,4 +26,4 @@ enum class SeverityLevel {
 std::string toString(SeverityLevel level);
 } // namespace HaSLI
 
-#endif // __LOGGER_SEVERITY_LEVEL_HPP
+#endif // __HASLL_LOGGER_SEVERITY_LEVEL_HPP

@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_INTERFACE_HPP
-#define __LOGGER_INTERFACE_HPP
+#ifndef __HASLL_LOGGER_INTERFACE_HPP
+#define __HASLL_LOGGER_INTERFACE_HPP
 
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"
@@ -335,4 +335,4 @@ using LoggerPtr = std::shared_ptr<Logger>;
 #endif
 } // namespace HaSLI
 
-#endif //__LOGGER_INTERFACE_HPP
+#endif //__HASLL_LOGGER_INTERFACE_HPP

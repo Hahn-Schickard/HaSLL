@@ -1,5 +1,5 @@
-#ifndef __HASSL_LOGGER_SIMPLE_EXAMPLE_HPP
-#define __HASSL_LOGGER_SIMPLE_EXAMPLE_HPP
+#ifndef __HASLL_LOGGER_SIMPLE_EXAMPLE_HPP
+#define __HASLL_LOGGER_SIMPLE_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
 #include "LoggerManager.hpp"
@@ -46,4 +46,4 @@ private:
   LoggerPtr logger;
 };
 } // namespace HaSLL
-#endif //__HASSL_LOGGER_SIMPLE_EXAMPLE_HPP
+#endif //__HASLL_LOGGER_SIMPLE_EXAMPLE_HPP

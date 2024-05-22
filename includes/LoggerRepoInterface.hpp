@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_REPOSITORY_INTERFACE_HPP
-#define __LOGGER_REPOSITORY_INTERFACE_HPP
+#ifndef __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
+#define __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
 
 #include "Logger.hpp"
 #include "SinkInterface.hpp"
@@ -129,4 +129,4 @@ LoggerRepoPtr makeDefaultRepository();
 LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
 } // namespace HaSLI
 
-#endif //__LOGGER_REPOSITORY_INTERFACE_HPP
+#endif //__HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
