@@ -42,8 +42,8 @@ string Logger::getName() const { return name_; }
 
 void Logger::deregister() { deregistrate_(name_); }
 
-void Logger::configure(SeverityLevel) {
-  throw runtime_error("Called base implementation of Logger::configure");
+void Logger::setLevel(SeverityLevel) {
+  throw runtime_error("Called base implementation of Logger::setLevel");
 }
 
 void Logger::log(SeverityLevel, const string&) const {

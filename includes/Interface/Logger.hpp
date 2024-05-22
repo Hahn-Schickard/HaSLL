@@ -77,7 +77,7 @@ struct Logger {
    *
    * @param level
    */
-  virtual void configure(SeverityLevel);
+  virtual void setLevel(SeverityLevel);
 
   /**
    * @brief Logs a message to SeverityLevel.

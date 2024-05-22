@@ -22,7 +22,7 @@ struct Simple_Example : ExampleInterface {
         "Take note! Severity level defaults to Debug level, thus lower "
         "levels will not be logged!");
     logger->log(SeverityLevel::Trace, "This message will not be logged!");
-    logger->configure(SeverityLevel::Trace);
+    logger->setLevel(SeverityLevel::Trace);
 
     logger->log(SeverityLevel::Trace,
         "However, you can change logging level at runtime!");

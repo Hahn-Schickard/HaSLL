@@ -147,7 +147,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
   auto it = loggers_.find(logger_name);
   if (it == loggers_.end()) {
     auto logger = makeLogger(logger_name, deregistrator);
-    logger->configure(global_level_);
+    logger->setLevel(global_level_);
     loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
     return logger;
   } else {
@@ -156,7 +156,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
     } else {
       // for some reason previous logger ptr has expired, rebuild it
       auto logger = makeLogger(logger_name, deregistrator);
-      logger->configure(global_level_);
+      logger->setLevel(global_level_);
       loggers_.erase(logger_name);
       loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
       /*

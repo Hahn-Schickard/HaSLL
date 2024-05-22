@@ -46,12 +46,12 @@ SPD_Logger::~SPD_Logger() {
   }
 }
 
-void SPD_Logger::configure(SeverityLevel level) {
+void SPD_Logger::setLevel(SeverityLevel level) {
   try {
     logger_->set_level(getLoggingLevel(level));
   } catch (...) {
     throw_with_nested(
-        runtime_error("Could not configure Logger implementation"));
+        runtime_error("Could not set logging level for spd logger"));
   }
 }
 
