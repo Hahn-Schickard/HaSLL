@@ -55,7 +55,7 @@ struct LoggerManager {
    *
    * @param repo
    */
-  static void initialise(LoggerRepoPtr repo);
+  static void initialise(LoggerRepoPtr&& repo);
 
   /**
    * @brief Destroys the internal logger repository. This call does not destroy
@@ -160,8 +160,8 @@ struct LoggerManager {
   /**
    * @brief Get the hosted LoggerRepoInterface implementation
    *
-   * Use dynamic_pointer_cast<IMPLEMENTATION_TYPE>(LoggerRepoPtr) to resolve the
-   * implementation
+   * Use dynamic_cast<const IMPLEMENTATION_TYPE*>(const LoggerRepoInterface) 
+   * to resolve the implementation
    *
    * @throws RepoNotSet if no logger repository has been set
    *

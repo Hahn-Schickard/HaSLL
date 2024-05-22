@@ -12,8 +12,7 @@ using namespace HaSLI;
 int main(int argc, char** argv) {
   auto test_config =
       filesystem::current_path().append("testConfig.json").string();
-  auto logger_repo = make_shared<SPD_LoggerRepository>(test_config);
-  LoggerManager::initialise(logger_repo);
+    LoggerManager::initialise(make_unique<SPD_LoggerRepository>(test_config));
 
   testing::InitGoogleTest(&argc, argv);
   auto status = RUN_ALL_TESTS();

@@ -104,7 +104,7 @@ struct LoggerRepoInterface {
   void configure(SeverityLevel level, const std::string& format);
 };
 
-using LoggerRepoPtr = std::shared_ptr<LoggerRepoInterface>;
+using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;
 } // namespace HaSLI
 
 #endif //__LOGGER_REPOSITORY_INTERFACE_HPP

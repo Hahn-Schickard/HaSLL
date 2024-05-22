@@ -14,7 +14,7 @@ RepoNotSet::RepoNotSet()
 RepoNotSet::RepoNotSet(const string& message)
     : runtime_error(message + ". No logger repository initialized.") {}
 
-void LoggerManager::initialise(LoggerRepoPtr repo) {
+void LoggerManager::initialise(LoggerRepoPtr&& repo) {
   if (!repo_) {
     if (repo) {
       repo_ = move(repo);

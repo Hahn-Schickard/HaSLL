@@ -49,7 +49,7 @@ string getConfigAsString() {
 
 int main() {
   try {
-    LoggerManager::initialise(make_shared<SPD_LoggerRepository>("exampleConfig.json"));
+    LoggerManager::initialise(make_unique<SPD_LoggerRepository>("exampleConfig.json"));
     auto logger = LoggerManager::registerLogger("Main");
     queue<ExampleInterfacePtr> examples_queue;
 

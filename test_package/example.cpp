@@ -20,7 +20,7 @@ private:
 
 int main() {
   try {
-    LoggerManager::initialise(make_shared<SPD_LoggerRepository>());
+    LoggerManager::initialise(make_unique<SPD_LoggerRepository>());
     auto logger = LoggerManager::registerLogger("Main");
 
     logger->log(SeverityLevel::Info, "Test simple logger");
