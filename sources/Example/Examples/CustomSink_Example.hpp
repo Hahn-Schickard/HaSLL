@@ -3,7 +3,7 @@
 
 #include "ExampleInterface.hpp"
 #include "LoggerManager.hpp"
-#include "SPD_SinkInterface.hpp"
+#include "SPD_Sink.hpp"
 
 #include <functional>
 #include <iostream>

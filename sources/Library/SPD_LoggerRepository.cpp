@@ -1,5 +1,6 @@
 #include "SPD_LoggerRepository.hpp"
 #include "SPD_ConfigSerializer.hpp"
+#include "SPD_Sink.hpp"
 
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"

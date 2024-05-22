@@ -28,7 +28,7 @@ namespace HaSLL {
  * @tparam Mutex
  */
 template <typename Mutex>
-class SPD_SinkInterface : public spdlog::sinks::base_sink<Mutex> {
+class SPD_Sink : public SinkInterface, public spdlog::sinks::base_sink<Mutex> {
 public:
   /**
    * @brief Constructs a new Sink Interface
@@ -42,7 +42,7 @@ public:
    * @param flush_callback - function pointer to stream flushing function (for
    * example std::cout << std::flush();)
    */
-  SPD_SinkInterface(const std::string& formatting_pattern,
+  SPD_Sink(const std::string& formatting_pattern,
       std::function<void(SeverityLevel, std::string)> output_callback,
       std::function<void()> flush_callback)
       : sink_it_CB(output_callback), flush_CB(flush_callback) {
@@ -65,7 +65,7 @@ private:
 
 #include "spdlog/details/null_mutex.h"
 #include <mutex>
-using SPD_SinkInterface_mt = SPD_SinkInterface<std::mutex>;
-using SPD_SinkInterface_st = SPD_SinkInterface<spdlog::details::null_mutex>;
+using SPD_Sink_mt = SPD_Sink<std::mutex>;
+using SPD_Sink_st = SPD_Sink<spdlog::details::null_mutex>;
 } // namespace HaSLL
 #endif //__HASLL_SINK_INTERFACE_HPP

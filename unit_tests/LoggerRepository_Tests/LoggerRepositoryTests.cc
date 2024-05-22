@@ -1,6 +1,6 @@
 #include "LoggerManager.hpp"
 #include "SPD_LoggerRepository.hpp"
-#include "SPD_SinkInterface.hpp"
+#include "SPD_Sink.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -81,14 +81,14 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   shared_ptr<spdlog::sinks::sink> custom_sink;
   string formatting_pattern = "[%H:%M:%S:%e] %v";
 #ifdef ASYNC_LOGGING
-  custom_sink = make_shared<SPD_SinkInterface_mt>(formatting_pattern,
+  custom_sink = make_unique<SPD_Sink_mt>(formatting_pattern,
       bind(&MockSink::sinkOutput,
           &mock_sink,
           placeholders::_1,
           placeholders::_2),
       bind(&MockSink::flushStream, &mock_sink));
 #else
-  custom_sink = make_shared<SPD_SinkInterface_st>(formatting_pattern,
+  custom_sink = make_unique<SPD_Sink_st>(formatting_pattern,
       bind(&MockSink::sinkOutput,
           &mock_sink,
           placeholders::_1,
