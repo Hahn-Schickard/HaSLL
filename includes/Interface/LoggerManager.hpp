@@ -170,8 +170,8 @@ struct LoggerManager {
   static const LoggerRepoInterface* getRepo();
 
 private:
-  LoggerManager();
-  ~LoggerManager();
+  LoggerManager() = default;
+  ~LoggerManager() = default;
 
   template <typename T> static std::string getTypeName(const T& type) {
     return demangle(typeid(type));
