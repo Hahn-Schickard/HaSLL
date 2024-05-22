@@ -124,6 +124,9 @@ struct LoggerRepoInterface {
 };
 
 using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;
+
+extern LoggerRepoPtr makeDefaultRepository();
+extern LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
 } // namespace HaSLI
 
 #endif //__LOGGER_REPOSITORY_INTERFACE_HPP

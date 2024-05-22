@@ -4,7 +4,8 @@ set(THIS SPD_Repo)
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND THIS_INCLUDES_DIRS
-    ${INCLUDES_DIR}/Library
+    ${INCLUDES_DIR}/
+    ${CMAKE_CURRENT_SOURCE_DIR}/../includes
 )
 
 file(GLOB sources_list "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
@@ -37,7 +38,8 @@ endif()
 target_compile_features(${MODULE_NAME} PUBLIC cxx_std_17)
 
 target_include_directories(${MODULE_NAME} PUBLIC
-                           $<BUILD_INTERFACE:${INCLUDES_DIR}/Library>
+                           $<BUILD_INTERFACE:${INCLUDES_DIR}>
+                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../includes>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/>
 )

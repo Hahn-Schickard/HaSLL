@@ -1,7 +1,3 @@
-#include "SPD_LoggerRepository.hpp"
-
-#include "SPD_ConfigSerializer.hpp"
-
 #include "CustomSink_Example.hpp"
 #include "GlobalPattern_Example.hpp"
 #include "LogedInClass_Example.hpp"
@@ -26,31 +22,9 @@ void printException(const exception& e, int level = 0) {
   }
 }
 
-string getConfigAsString() {
-  auto config = deserializeConfig("exampleConfig.json");
-  return fmt::format(
-      "logfile name: {}\n logfile path: {}\n message pattern : {}\n logging "
-      "level : {}\n Log to "
-      "standard output : {}\n Message queue size : {}\n Thread count : {}\n "
-      "Max "
-      "logfile count : {}\n Max logfile size : {}\n Message flush period : "
-      "{}",
-      config.getLogfileName(),
-      config.getLogfilePath(),
-      config.getLoggingPattern(),
-      toString(config.getLoggingLevel()),
-      config.logToSTD() ? "true" : "false",
-      config.getQueueSize(),
-      config.getThreadCount(),
-      config.getFileCount(),
-      config.getFileSize(),
-      config.getFlushPeriod());
-}
-
 int main() {
   try {
-    LoggerManager::initialise(
-        make_unique<SPD_LoggerRepository>("exampleConfig.json"));
+    LoggerManager::initialise(makeDefaultRepository("exampleConfig.json"));
     auto logger = LoggerManager::registerLogger("Main");
     queue<ExampleInterfacePtr> examples_queue;
 
@@ -70,12 +44,7 @@ int main() {
           "This binary showcases various uses for this library. Each "
           "example is separated into its own unit to provide a simple to "
           "understand and structured explanation.");
-      logger->log(SeverityLevel::Debug,
-          "This showcase uses a configuration file at: {} with the "
-          "following settings: \n {}",
-          CONFIG_PATH,
-          getConfigAsString());
-
+  
       for (; !examples_queue.empty(); examples_queue.pop()) {
         auto example = examples_queue.front();
         example->run();
