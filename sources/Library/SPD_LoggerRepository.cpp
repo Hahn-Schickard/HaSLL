@@ -265,10 +265,10 @@ void SPD_LoggerRepository::configure(const string& logging_pattern) {
   spdlog::set_pattern(logging_pattern);
 }
 
-LoggerRepoPtr makeDefaultRepository() {
+LoggerRepoPtr HaSLL::makeDefaultRepository() {
   return make_unique<SPD_LoggerRepository>();
 }
 
-LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath) {
+LoggerRepoPtr HaSLL::makeDefaultRepository(const std::string& config_filepath) {
   return make_unique<SPD_LoggerRepository>(config_filepath);
 }
