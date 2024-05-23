@@ -2,6 +2,7 @@
 
 #include <exception>
 #include <iostream>
+#include <thread>
 
 using namespace std;
 using namespace HaSLL;
