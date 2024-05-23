@@ -1,7 +1,6 @@
 #include "SPD_Logger.hpp"
 
 #include <algorithm>
-#include <iostream>
 #include <stdexcept>
 #include <vector>
 
@@ -36,11 +35,7 @@ SPD_Logger::SPD_Logger(const string& name,
 #else
   logger_ = make_shared<logger>(logger_name, begin(sinks), end(sinks));
 #endif
-  try {
-    register_logger(logger_);
-  } catch (spdlog_ex const& e) {
-    cerr << e.what() << endl;
-  }
+  register_logger(logger_);
 }
 
 SPD_Logger::~SPD_Logger() {
