@@ -1,4 +1,4 @@
-#include "SPD_ConfigSerializer.hpp"
+#include "../../sources/Library/SPD_ConfigSerializer.hpp"
 
 #include <filesystem>
 #include <gtest/gtest.h>
@@ -9,7 +9,7 @@ using namespace HaSLL;
 // NOLINTBEGIN
 
 // NOLINTNEXTLINE
-TEST(ConfigParserTests, throwsAnExceptionOnNonExostantConfig) {
+TEST(ConfigParserTests, throwsAnExceptionOnNonExistantConfig) {
   EXPECT_THROW(deserializeConfig("nonExistant.json"), system_error);
 }
 
