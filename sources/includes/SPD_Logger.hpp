@@ -17,6 +17,7 @@
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"
 #include "spdlog/async.h"
+#include <mutex>
 #endif
 
 #include <memory>
@@ -84,6 +85,7 @@ struct SPD_Logger : Logger {
   void removeSink(const SinkPtr& sink);
 
 private:
+  std::mutex mx_;
   std::shared_ptr<spdlog::logger> logger_;
 };
 

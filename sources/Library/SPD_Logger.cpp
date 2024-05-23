@@ -5,12 +5,6 @@
 #include <stdexcept>
 #include <vector>
 
-#ifdef ASYNC_LOGGING
-#include "spdlog/async.h"
-#include <mutex>
-std::mutex logger_mutex;
-#endif
-
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
@@ -88,14 +82,14 @@ void SPD_Logger::flush() const {
 
 void SPD_Logger::addSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mutex);
+  lock_guard<mutex> guard(mx_);
 #endif
   logger_->sinks().push_back(sink);
 }
 
 void SPD_Logger::removeSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mutex);
+  lock_guard<mutex> guard(mx_);
 #endif
   auto index = find(logger_->sinks().begin(), logger_->sinks().end(), sink);
   if (index != logger_->sinks().end()) {
