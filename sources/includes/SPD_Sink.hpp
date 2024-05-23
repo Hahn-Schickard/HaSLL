@@ -52,7 +52,7 @@ public:
 protected:
   void sink_it_(const spdlog::details::log_msg& msg) override {
     spdlog::memory_buf_t formatted;
-    this->formatter_->format(msg, formatted);
+    spdlog::sinks::base_sink<Mutex>::formatter_->format(msg, formatted);
     sink_it_CB(getSeverityLevel(msg.level), fmt::to_string(formatted));
   }
 
