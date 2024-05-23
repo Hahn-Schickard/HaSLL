@@ -30,7 +30,12 @@ struct CustomSink : public SinkInterface {
 struct CustomSink_Example : ExampleInterface {
   CustomSink_Example(const std::string& pattern) : pattern_(pattern) {}
 
-  void run() { LoggerManager::addSink(std::make_unique<CustomSink>(pattern_)); }
+  void run() {
+    LoggerManager::addSink(std::make_unique<CustomSink>(pattern_));
+    auto logger = LoggerManager::registerLogger("CustomSink_Example");
+    logger->error("Log something on error level");
+    logger->flush();
+  }
 
 private:
   std::string pattern_;
