@@ -130,8 +130,9 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
     // Possible cause for this might be that
     // std::condition_variable::notify_one() does not exist for threads that are
     // already joined as mention in https://github.com/gabime/spdlog/issues/2406
-    // This issue should not happen, because spdlog::shutdown() is called inside
-    // repo_ destructor, but windows is weird and this still happens
+    // This issue should not happen, because spdlog::shutdown() is called by
+    // LoggerManager::terminate() which is done before exiting main(), but
+    // windows is weird and this still happens
   }
 }
 
