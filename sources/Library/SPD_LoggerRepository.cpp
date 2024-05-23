@@ -122,8 +122,8 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
   try {
     loggers_.clear();
     sinks_.clear();
-    custom_sinks_.clear();
     spdlog::shutdown();
+    custom_sinks_.clear();
   } catch (...) {
     // something bad happened, most likely a segfault
     // It usually occurs on windows machines for spdlog library
