@@ -1,5 +1,4 @@
 #include "HaSLL/LoggerManager.hpp"
-#include "HaSLL/SPD_LoggerRepository.hpp"
 
 #include <exception>
 #include <iostream>
@@ -18,7 +17,7 @@ private:
 
 int main() {
   try {
-    LoggerManager::initialise(make_unique<SPD_LoggerRepository>());
+    LoggerManager::initialise(makeDefaultRepository());
     auto logger = LoggerManager::registerLogger("Main");
 
     logger->log(SeverityLevel::Info, "Test simple logger");
