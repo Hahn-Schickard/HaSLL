@@ -11,11 +11,10 @@
 #ifndef __HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_
 #define __HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_
 
-#include "Logger.hpp"
+#include "SeverityLevel.hpp"
 #include "spdlog/common.h"
 
 namespace HaSLL {
-using namespace HaSLI;
 
 /**
  * @brief converts the generic SeverityLevel into spdlog specific enum value

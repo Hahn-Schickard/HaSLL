@@ -12,6 +12,7 @@
 #define __HASLL_SPD_LOGGER_HPP
 
 #include "SPD_SeverityLevel.hpp"
+#include "Logger.hpp"
 #include "spdlog/spdlog.h"
 
 #ifdef ASYNC_LOGGING
