@@ -5,7 +5,7 @@
 #include <memory>
 
 using namespace std;
-using namespace HaSLI;
+using namespace HaSLL;
 
 int main(int argc, char** argv) {
   auto test_config =
