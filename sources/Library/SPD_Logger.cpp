@@ -57,6 +57,9 @@ void SPD_Logger::setLevel(SeverityLevel level) {
 }
 
 void SPD_Logger::log(SeverityLevel level, const string& message) const {
+#ifdef ASYNC_LOGGING
+  ReadLock guard(mx_);
+#endif
   try {
     logger_->log(getLoggingLevel(level), message);
   } catch (...) {
@@ -66,6 +69,9 @@ void SPD_Logger::log(SeverityLevel level, const string& message) const {
 }
 
 void SPD_Logger::flush() const {
+#ifdef ASYNC_LOGGING
+  ReadLock guard(mx_);
+#endif
   try {
     logger_->flush();
   } catch (...) {
@@ -76,14 +82,14 @@ void SPD_Logger::flush() const {
 
 void SPD_Logger::addSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(mx_);
+  WriteLock guard(mx_);
 #endif
   logger_->sinks().push_back(sink);
 }
 
 void SPD_Logger::removeSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(mx_);
+  WriteLock guard(mx_);
 #endif
   auto index = find(logger_->sinks().begin(), logger_->sinks().end(), sink);
   if (index != logger_->sinks().end()) {
