@@ -91,7 +91,7 @@ private:
 
   mutable std::shared_mutex mx_;
 #endif
-  std::shared_ptr<spdlog::logger> logger_;
+  std::weak_ptr<spdlog::logger> logger_;
 };
 
 #ifdef ASYNC_LOGGING
