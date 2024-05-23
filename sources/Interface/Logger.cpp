@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-using namespace HaSLI;
+using namespace HaSLL;
 using namespace std;
 
 // NOLINTNEXTLINE(modernize-pass-by-value)

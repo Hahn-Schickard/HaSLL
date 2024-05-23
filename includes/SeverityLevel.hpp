@@ -3,7 +3,7 @@
 
 #include <string>
 
-namespace HaSLI {
+namespace HaSLL {
 /**
  * @enum SeverityLevelEnum
  * @brief Severity logging levels in hierarchical order.
@@ -24,6 +24,6 @@ enum class SeverityLevel {
 };
 
 std::string toString(SeverityLevel level);
-} // namespace HaSLI
+} // namespace HaSLL
 
 #endif // __HASLL_LOGGER_SEVERITY_LEVEL_HPP

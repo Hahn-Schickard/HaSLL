@@ -1,8 +1,8 @@
 #include "SeverityLevel.hpp"
 
 using namespace std;
+using namespace HaSLL;
 
-namespace HaSLI {
 string toString(SeverityLevel level) {
   switch (level) {
   case SeverityLevel::Trace: {
@@ -29,4 +29,3 @@ string toString(SeverityLevel level) {
   }
   }
 }
-} // namespace HaSLI

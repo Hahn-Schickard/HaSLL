@@ -24,7 +24,6 @@
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
-using namespace HaSLI;
 
 #ifdef ASYNC_LOGGING
 #include "spdlog/async.h"
@@ -256,10 +255,10 @@ void SPD_LoggerRepository::configure(const string& logging_pattern) {
   spdlog::set_pattern(logging_pattern);
 }
 
-LoggerRepoPtr HaSLI::makeDefaultRepository() {
+LoggerRepoPtr makeDefaultRepository() {
   return make_unique<SPD_LoggerRepository>();
 }
 
-LoggerRepoPtr HaSLI::makeDefaultRepository(const std::string& config_filepath) {
+LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath) {
   return make_unique<SPD_LoggerRepository>(config_filepath);
 }

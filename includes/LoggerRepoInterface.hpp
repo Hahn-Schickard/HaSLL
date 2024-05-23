@@ -21,7 +21,7 @@
 #include <memory>
 #include <unordered_map>
 
-namespace HaSLI {
+namespace HaSLL {
 
 /**
  * @brief %Logger Repository Interface definition for custom logging mechanism
@@ -127,6 +127,6 @@ using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;
 
 LoggerRepoPtr makeDefaultRepository();
 LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
-} // namespace HaSLI
+} // namespace HaSLL
 
 #endif //__HASLL_LOGGER_REPOSITORY_INTERFACE_HPP

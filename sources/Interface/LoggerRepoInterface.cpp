@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-using namespace HaSLI;
+using namespace HaSLL;
 using namespace std;
 
 LoggerPtr LoggerRepoInterface::registerLogger(

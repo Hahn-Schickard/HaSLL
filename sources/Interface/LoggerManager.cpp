@@ -5,7 +5,7 @@
 #include <cxxabi.h>
 #endif
 
-using namespace HaSLI;
+using namespace HaSLL;
 using namespace std;
 
 RepoNotSet::RepoNotSet()

@@ -6,7 +6,7 @@ To implement a custom logging mechanism you need to implement your custom Logger
 
 ### Implementing the Logger class
 
-When implementing HaSLI::Logger, you need to take care of three things: logging level changes, message logging and stream flushing. The default Logger destructor already handles the cleanup calls, logger name assignment, log message formatting as well as various `log(SeverityLevel, string)` decorations. Besides these methods, you can add anything else that you may desired, just remember, that these additions MUST be called by your custom Logger Repository Implementation, since LoggerManager only uses the methods defined in HaSLI::Logger interface. A good example of a specialized method, would be the SPD_Logger::addSink() method. This method is called only by SPD_LoggerRepository::registerSink() and not by LoggerManager. Bellow are some considerations you might want to look at before implementing your Custom Logger.
+When implementing HaSLL::Logger, you need to take care of three things: logging level changes, message logging and stream flushing. The default Logger destructor already handles the cleanup calls, logger name assignment, log message formatting as well as various `log(SeverityLevel, string)` decorations. Besides these methods, you can add anything else that you may desired, just remember, that these additions MUST be called by your custom Logger Repository Implementation, since LoggerManager only uses the methods defined in HaSLL::Logger interface. A good example of a specialized method, would be the SPD_Logger::addSink() method. This method is called only by SPD_LoggerRepository::registerSink() and not by LoggerManager. Bellow are some considerations you might want to look at before implementing your Custom Logger.
 
 ```cpp
 void Logger::configure(SeverityLevel){
@@ -43,7 +43,7 @@ void Logger::flush(){
 
 ### Implementing the Logger Repository
 
-When implementing your custom HaSLI::LoggerRepoInterface you need to consider thread-safety a lot more. This class will be responsible for creating and managing your loggers, so if it breaks, everything will break. Each method of LoggerRepoInterface will most likely not be called as often as HaSLI::Logger methods, so it's probably better to be a bit over zealous with edge case handling here than have your entire program crash. The most important part of this class will probably be the data container you use to store your HaSL::Logger implementations. You will need to consider, how easy it is to add, remove and search for elements. If you should allow duplicate elements, or only allow unique ones. How thread-safe addition/removal operations are and so on. Bellow are some considerations you might want to look at before implementing your Custom Logger Repository.
+When implementing your custom HaSLL::LoggerRepoInterface you need to consider thread-safety a lot more. This class will be responsible for creating and managing your loggers, so if it breaks, everything will break. Each method of LoggerRepoInterface will most likely not be called as often as HaSLL::Logger methods, so it's probably better to be a bit over zealous with edge case handling here than have your entire program crash. The most important part of this class will probably be the data container you use to store your HaSL::Logger implementations. You will need to consider, how easy it is to add, remove and search for elements. If you should allow duplicate elements, or only allow unique ones. How thread-safe addition/removal operations are and so on. Bellow are some considerations you might want to look at before implementing your Custom Logger Repository.
 
 ```cpp
 LoggerPtr LoggerRepoInterface::registerLogger(const std::string&,
@@ -53,7 +53,7 @@ LoggerPtr LoggerRepoInterface::registerLogger(const std::string&,
      * and save them as weak_ptrs in your logger containers
      *
      * Logger::Deregistrator functor is set by the LoggerManager,
-     * all you need to do is pass it to HaSLI::Logger constructor.
+     * all you need to do is pass it to HaSLL::Logger constructor.
      * This functor binds to your Custom Logger Repository
      * deregisterLogger(string) method.
      *
@@ -77,7 +77,7 @@ LoggerPtr LoggerRepoInterface::registerLogger(const std::string&,
 
 void LoggerRepoInterface::deregisterLogger(const std::string&){
     /*
-     * This method will be called when HaSLI::Logger instances are
+     * This method will be called when HaSLL::Logger instances are
      * destroyed. You may want to do some resource cleanup if you
      * use shared resources between your Logger Implementation
      * instances
@@ -92,7 +92,7 @@ void LoggerRepoInterface::deregisterLogger(const std::string&){
      * execution.
      *
      * Finally, just like the registerLogger, this method can be called
-     * simultaneously by different HaSLI::Logger instances. Do you need
+     * simultaneously by different HaSLL::Logger instances. Do you need
      * to ensure thread-safe access to this call?
      */
 }
@@ -100,7 +100,7 @@ void LoggerRepoInterface::deregisterLogger(const std::string&){
 LoggerPtr LoggerRepoInterface::getLogger(const std::string&){
     /*
      * This method will let LoggerManager search and obtain specific
-     * HaSLI::Logger instances.
+     * HaSLL::Logger instances.
      *
      * You should consider, what to do, when logger instance is not
      * found. What if you found it, but weak_ptr does not lock?
@@ -109,9 +109,9 @@ LoggerPtr LoggerRepoInterface::getLogger(const std::string&){
 
 LoggerMap LoggerRepoInterface::getLoggers(){
     /*
-     * Return all of the managed HaSLI::Logger instances to the user
+     * Return all of the managed HaSLL::Logger instances to the user
      *
-     * You will have to resolve type conversions between HaSLI::Logger
+     * You will have to resolve type conversions between HaSLL::Logger
      * and your Custom Logger Implementation. Does your chosen Logger
      * container support this? Or will you need to iterate over it and
      * build the unordered_map from scratch?
@@ -154,7 +154,7 @@ Units test make sure than the functionality you develop behaves the way you are 
 
 ### Integration tests
 
-Integration tests make sure that the entire project is usable by external projects. Are all the symbols properly defined in your headers? Does dynamic type resolution work? Are the namespace member reachable? This library uses conan to both run integration tests and create packages for external projects. **conan/test_package/example.cpp** contains the main entry point for integration tests as well as the base SPD_LoggerRepository integration test. You can add your custom integration tests after the HaSLI::LoggerManager::terminate() call by setting your Custom Logger Repository via HaSLI::LoggerManager::initialise() method.
+Integration tests make sure that the entire project is usable by external projects. Are all the symbols properly defined in your headers? Does dynamic type resolution work? Are the namespace member reachable? This library uses conan to both run integration tests and create packages for external projects. **conan/test_package/example.cpp** contains the main entry point for integration tests as well as the base SPD_LoggerRepository integration test. You can add your custom integration tests after the HaSLL::LoggerManager::terminate() call by setting your Custom Logger Repository via HaSLL::LoggerManager::initialise() method.
 
 ## Code sanitization
 

@@ -7,7 +7,6 @@
 
 using namespace std;
 using namespace HaSLL;
-using namespace HaSLI;
 using json = nlohmann::json;
 
 namespace nlohmann {

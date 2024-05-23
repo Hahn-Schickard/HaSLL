@@ -7,7 +7,6 @@
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
-using namespace HaSLI;
 
 vector<SPD_Logger::SinkPtr> mapToVector(
     const unordered_map<size_t, SPD_Logger::SinkPtr>& sinks_map) {

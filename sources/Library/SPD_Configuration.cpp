@@ -3,9 +3,7 @@
 #include <algorithm>
 
 using namespace std;
-using namespace HaSLI;
-
-namespace HaSLL {
+using namespace HaSLL;
 
 static constexpr auto DEFAULT_LOGFILE_LOC = ".";
 static constexpr auto DEFAULT_LOGFILE_NAME = "logfile.log";
@@ -86,4 +84,3 @@ size_t SPD_Configuration::getFileCount() const { return file_count_; }
 size_t SPD_Configuration::getFileSize() const { return file_size_; }
 
 int64_t SPD_Configuration::getFlushPeriod() const { return flush_period_; }
-} // namespace HaSLL

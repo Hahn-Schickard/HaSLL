@@ -17,7 +17,7 @@
 #include <stdexcept>
 #include <unordered_map>
 
-namespace HaSLI {
+namespace HaSLL {
 
 /**
  * @brief %Logger Repository Interface Not Set exception.
@@ -201,6 +201,6 @@ private:
 
   static LoggerRepoPtr repo_;
 };
-} // namespace HaSLI
+} // namespace HaSLL
 
 #endif //__HASLL_LOGGER_MANAGER_HPP

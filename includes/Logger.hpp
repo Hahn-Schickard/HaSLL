@@ -24,7 +24,7 @@
 #include <string>
 #include <typeinfo>
 
-namespace HaSLI {
+namespace HaSLL {
 /**
  * @brief A named logging class interface that allows the user to log various
  * messages in a generic way
@@ -333,6 +333,6 @@ using LoggerPtr = Threadsafe::MutexSharedPtr<Logger>;
 #else
 using LoggerPtr = std::shared_ptr<Logger>;
 #endif
-} // namespace HaSLI
+} // namespace HaSLL
 
 #endif //__HASLL_LOGGER_INTERFACE_HPP
