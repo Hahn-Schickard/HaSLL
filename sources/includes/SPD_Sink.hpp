@@ -28,8 +28,10 @@ namespace HaSLL {
  * @tparam Mutex
  */
 template <typename Mutex>
-class SPD_Sink : public SinkInterface, public spdlog::sinks::base_sink<Mutex> {
-public:
+struct SPD_Sink : public spdlog::sinks::base_sink<Mutex> {
+  using Sinker = std::function<void(const std::string&, SeverityLevel)>;
+  using Flusher = std::function<void()>;
+
   /**
    * @brief Constructs a new Sink Interface
    *
@@ -37,15 +39,15 @@ public:
    * Provide an empty string if no custom formatting is required. (Global
    * pattern will be used). This pattern is overriden by setting a new global
    * pattern.
-   * @param output_callback - function pointer to message printing function (for
+   * @param sinker - function pointer to message printing function (for
    * example std::cout << msg;)
-   * @param flush_callback - function pointer to stream flushing function (for
+   * @param flusher - function pointer to stream flushing function (for
    * example std::cout << std::flush();)
    */
   SPD_Sink(const std::string& formatting_pattern,
-      std::function<void(SeverityLevel, std::string)> output_callback,
-      std::function<void()> flush_callback)
-      : sink_it_CB(output_callback), flush_CB(flush_callback) {
+      Sinker sinker,
+      Flusher flusher)
+      : sinker_(sinker), flusher_(flusher) {
     this->set_pattern(formatting_pattern);
   }
 
@@ -53,14 +55,14 @@ protected:
   void sink_it_(const spdlog::details::log_msg& msg) override {
     spdlog::memory_buf_t formatted;
     spdlog::sinks::base_sink<Mutex>::formatter_->format(msg, formatted);
-    sink_it_CB(getSeverityLevel(msg.level), fmt::to_string(formatted));
+    sinker_(fmt::to_string(formatted), getSeverityLevel(msg.level));
   }
 
-  void flush_() override { flush_CB(); }
+  void flush_() override { flusher_(); }
 
 private:
-  std::function<void(SeverityLevel, std::string)> sink_it_CB;
-  std::function<void()> flush_CB;
+  Sinker sinker_;
+  Flusher flusher_;
 };
 
 #include "spdlog/details/null_mutex.h"

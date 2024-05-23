@@ -1,6 +1,4 @@
 #include "LoggerManager.hpp"
-#include "SPD_LoggerRepository.hpp"
-#include "SPD_Sink.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -14,9 +12,11 @@ using namespace HaSLL;
 
 // NOLINTBEGIN
 
-struct MockSink {
-  MOCK_METHOD(void, sinkOutput, (SeverityLevel, string));
-  MOCK_METHOD(void, flushStream, ());
+struct MockSink : public SinkInterface {
+  MockSink(const string& pattern) : SinkInterface(pattern) {}
+
+  MOCK_METHOD(void, sink_it, (const string&, SeverityLevel), (override));
+  MOCK_METHOD(void, flush_it, (), (override));
 };
 
 // NOLINTNEXTLINE
@@ -77,31 +77,15 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
-  MockSink mock_sink;
-  unique_ptr<SinkInterface> custom_sink;
-  string formatting_pattern = "[%H:%M:%S:%e] %v";
-#ifdef ASYNC_LOGGING
-  custom_sink = make_unique<SPD_Sink_mt>(formatting_pattern,
-      bind(&MockSink::sinkOutput,
-          &mock_sink,
-          placeholders::_1,
-          placeholders::_2),
-      bind(&MockSink::flushStream, &mock_sink));
-#else
-  custom_sink = make_unique<SPD_Sink_st>(formatting_pattern,
-      bind(&MockSink::sinkOutput,
-          &mock_sink,
-          placeholders::_1,
-          placeholders::_2),
-      bind(&MockSink::flushStream, &mock_sink));
-#endif
-  auto sink_id = LoggerManager::addSink(move(custom_sink));
+  auto mock_sink = make_unique<MockSink>("[%H:%M:%S:%e] %v");
+  auto raw_ptr = mock_sink.get();
+  auto sink_id = LoggerManager::addSink(move(mock_sink));
 
-  EXPECT_CALL(mock_sink, sinkOutput(::testing::_, ::testing::_)).Times(1);
+  EXPECT_CALL(*raw_ptr, sink_it(::testing::_, ::testing::_)).Times(1);
   auto logger = LoggerManager::registerLogger("Test Logger");
   logger->log(SeverityLevel::Critical, "Scary log info");
 #ifdef ASYNC_LOGGING
-  EXPECT_CALL(mock_sink, flushStream()).Times(::testing::AtLeast(1));
+  EXPECT_CALL(*raw_ptr, flush_it()).Times(::testing::AtLeast(1));
   logger->flush();
   // sleep for atleast twice the standard flush period to make sure msg is
   // flushed

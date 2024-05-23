@@ -122,6 +122,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
   try {
     loggers_.clear();
     sinks_.clear();
+    custom_sinks_.clear();
     spdlog::shutdown();
   } catch (...) {
     // something bad happened, most likely a segfault
@@ -184,14 +185,23 @@ void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
 
 size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
   lock_guard<mutex> guard(sink_mx_);
-  shared_ptr<SinkInterface> shared_sink = move(sink);
+  
 #ifdef ASYNC_LOGGING
-  auto spd_sink = std::dynamic_pointer_cast<SPD_Sink_mt>(shared_sink);
+  auto spd_sink = std::make_shared<SPD_Sink_mt>(
+    sink->pattern(),
+    bind(&SinkInterface::sink_it, *sink, placeholders::_1, placeholders::_2),
+    bind(&SinkInterface::flush_it, *sink)
+  );
 #else
-  auto spd_sink = std::dynamic_pointer_cast<SPD_Sink_st>(shared_sink);
+  auto spd_sink = std::make_shared<SPD_Sink_st>(
+    sink->pattern(),
+    bind(&SinkInterface::sink_it, *sink, placeholders::_1, placeholders::_2),
+    bind(&SinkInterface::flush_it, *sink)
+  );
 #endif
   auto index = sinks_.size();
   sinks_.emplace(index, spd_sink);
+  custom_sinks_.emplace(index, move(sink));
 
   for (const auto& logger_pair : loggers_) {
     if (auto logger = logger_pair.second.lock()) {
