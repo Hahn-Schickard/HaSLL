@@ -188,12 +188,18 @@ size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
 
 #ifdef ASYNC_LOGGING
   auto spd_sink = std::make_shared<SPD_Sink_mt>(sink->pattern(),
-      bind(&SinkInterface::sink_it, *sink, placeholders::_1, placeholders::_2),
-      bind(&SinkInterface::flush_it, *sink));
+      bind(&SinkInterface::sink_it,
+          sink.get(),
+          placeholders::_1,
+          placeholders::_2),
+      bind(&SinkInterface::flush_it, sink.get()));
 #else
   auto spd_sink = std::make_shared<SPD_Sink_st>(sink->pattern(),
-      bind(&SinkInterface::sink_it, *sink, placeholders::_1, placeholders::_2),
-      bind(&SinkInterface::flush_it, *sink));
+      bind(&SinkInterface::sink_it,
+          sink.get(),
+          placeholders::_1,
+          placeholders::_2),
+      bind(&SinkInterface::flush_it, sink.get()));
 #endif
   auto index = sinks_.size();
   sinks_.emplace(index, spd_sink);
