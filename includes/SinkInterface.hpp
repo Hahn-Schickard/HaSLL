@@ -3,8 +3,9 @@
 
 #include "SeverityLevel.hpp"
 
-#include <string>
 #include <stdexcept>
+#include <string>
+
 
 namespace HaSLL {
 struct SinkInterface {
@@ -19,18 +20,18 @@ struct SinkInterface {
   virtual ~SinkInterface() = default;
 
   virtual void sink_it(const std::string&, SeverityLevel) {
-    throw std::runtime_error("Called base implementation for SinkInterface::sink_it");
+    throw std::runtime_error(
+        "Called base implementation for SinkInterface::sink_it");
   }
 
   virtual void flush_it() {
-    throw std::runtime_error("Called base implementation for SinkInterface::flush_it");
+    throw std::runtime_error(
+        "Called base implementation for SinkInterface::flush_it");
   }
 
-  std::string pattern() const {
-    return pattern_;
-  }
+  std::string pattern() const { return pattern_; }
 
-  private:
+private:
   std::string pattern_;
 };
 

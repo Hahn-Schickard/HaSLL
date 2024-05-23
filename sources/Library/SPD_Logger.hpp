@@ -11,9 +11,10 @@
 #ifndef __HASLL_SPD_LOGGER_HPP
 #define __HASLL_SPD_LOGGER_HPP
 
-#include "SPD_SeverityLevel.hpp"
 #include "Logger.hpp"
+#include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
+
 
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"

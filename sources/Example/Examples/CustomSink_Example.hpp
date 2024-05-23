@@ -11,22 +11,20 @@
 namespace HaSLL {
 
 struct CustomSink : public SinkInterface {
-  CustomSink(const std::string& pattern) : SinkInterface(pattern){}
+  CustomSink(const std::string& pattern) : SinkInterface(pattern) {}
 
   void sink_it(const std::string& msg, SeverityLevel level) override {
-      if (level == SeverityLevel::Error || level == SeverityLevel::Critical) {
-    // @attention It is not a good idea to use a cout/cerr stream in Custom sink
-    // implementations, since these streams are used when Log to Standard Output
-    // is activated, but for simplicities sake, we use it here as an example.
-    // Take note, it is even worse idea when using Async logging, since a data
-    // race could cause a seg fault
-    std::cerr << "Error Sink: " << msg;
-  }
+    if (level == SeverityLevel::Error || level == SeverityLevel::Critical) {
+      // @attention It is not a good idea to use a cout/cerr stream in Custom
+      // sink implementations, since these streams are used when Log to Standard
+      // Output is activated, but for simplicities sake, we use it here as an
+      // example. Take note, it is even worse idea when using Async logging,
+      // since a data race could cause a seg fault
+      std::cerr << "Error Sink: " << msg;
+    }
   }
 
-  void flush_it() override{
-    std::cerr << std::flush;
-  }
+  void flush_it() override { std::cerr << std::flush; }
 };
 
 struct CustomSink_Example : ExampleInterface {
