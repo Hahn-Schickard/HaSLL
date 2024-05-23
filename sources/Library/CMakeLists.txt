@@ -20,9 +20,9 @@ target_sources(${MODULE_NAME} PRIVATE
 )
 
 target_link_libraries(${MODULE_NAME} PUBLIC 
-                              spdlog::spdlog_header_only                             
                               ${PROJECT_NAME}_Interface
                               PRIVATE
+                              spdlog::spdlog_header_only
                               nlohmann_json::nlohmann_json
                               stdc++fs
 

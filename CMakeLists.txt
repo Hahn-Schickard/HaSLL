@@ -44,6 +44,7 @@ set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the pat
 #@- ======================== END OF USER CONFIGURATION ============================
 
 #@+ ======================== User PACKAGES configuration ===========================
+find_package(fmt REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(Threads REQUIRED)
