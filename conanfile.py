@@ -58,7 +58,7 @@ class PackageConan(ConanFile):
             self.requires("threadsafe_containers/[~0.8]@hahn-schickard/stable",
                           headers=True, transitive_headers=True)
         self.requires("fmt/[~10.2]",
-                      headers=True, transitive_headers=True)
+                      headers=True, libs=True, transitive_headers=True)
         self.requires("spdlog/[~1.14]")
         self.requires("nlohmann_json/3.11.1")
         # @- END USER REQUIREMENTS
