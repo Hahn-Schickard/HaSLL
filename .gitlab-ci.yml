@@ -3,11 +3,7 @@ include:
  - local: ".gitlab-ci-templates.yml"
 
 variables:
-  IMAGE_VER: "6.2.1"
-
-build:debian-buster:
-  extends: .build
-  image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:${IMAGE_VER}
+  IMAGE_VER: "6.2.2"
 
 build:debian-bullseye:
   extends: .build
@@ -16,10 +12,6 @@ build:debian-bullseye:
 build:debian-bookworm:
   extends: .build
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
-
-build:ubuntu-18.04:
-  extends: .build
-  image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-18.04:${IMAGE_VER}
 
 build:ubuntu-20.04:
   extends: .build
@@ -37,11 +29,12 @@ build:fedora-34:
     name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
 
-test:debian-buster:
-  extends: .test
-  image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:${IMAGE_VER}
-  dependencies:
-    - build:debian-buster
+build:windows-ltsc2019:
+  extends: .build
+  tags:
+    - windows-docker
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
 
 test:debian-bullseye:
   extends: .test
@@ -54,12 +47,6 @@ test:debian-bookworm:
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
   dependencies:
     - build:debian-bookworm
-
-test:ubuntu-18.04:
-  extends: .test
-  image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-18.04:${IMAGE_VER}
-  dependencies:
-    - build:ubuntu-18.04
 
 test:ubuntu-20.04:
   extends: .test
@@ -83,11 +70,14 @@ test:fedora-34:
   dependencies:
     - build:fedora-34
 
-analyze_exe_memory:debian-buster:
-  extends: .analyze_exe_memory
-  image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:${IMAGE_VER}
+test:windows-ltsc2019:
+  extends: .test
+  tags:
+    - windows-docker
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
   dependencies:
-    - build:debian-buster
+    - build:windows-ltsc2019
 
 analyze_exe_memory:debian-bullseye:
   extends: .analyze_exe_memory
@@ -100,12 +90,6 @@ analyze_exe_memory:debian-bookworm:
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
   dependencies:
     - build:debian-bookworm
-
-analyze_exe_memory:ubuntu-18.04:
-  extends: .analyze_exe_memory
-  image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-18.04:${IMAGE_VER}
-  dependencies:
-    - build:ubuntu-18.04
 
 analyze_exe_memory:ubuntu-20.04:
   extends: .analyze_exe_memory
@@ -128,12 +112,6 @@ analyze_exe_memory:fedora-34:
   dependencies:
     - build:fedora-34
 
-analyze_test_runner_memory:debian-buster:
-  extends: .analyze_test_runner_memory
-  image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:${IMAGE_VER}
-  dependencies:
-    - build:debian-buster
-
 analyze_test_runner_memory:debian-bullseye:
   extends: .analyze_test_runner_memory
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bullseye-slim:${IMAGE_VER}
@@ -145,12 +123,6 @@ analyze_test_runner_memory:debian-bookworm:
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
   dependencies:
     - build:debian-bookworm
-
-analyze_test_runner_memory:ubuntu-18.04:
-  extends: .analyze_test_runner_memory
-  image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-18.04:${IMAGE_VER}
-  dependencies:
-    - build:ubuntu-18.04
 
 analyze_test_runner_memory:ubuntu-20.04:
   extends: .analyze_test_runner_memory
@@ -197,10 +169,6 @@ document:
   extends: .document
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
 
-package:debian-buster:
-  extends: .package
-  image: ${DOCKER_REGISTRY}/hs-conan-debian-buster-slim:${IMAGE_VER}
-
 package:debian-bullseye:
   extends: .package
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bullseye-slim:${IMAGE_VER}
@@ -208,10 +176,6 @@ package:debian-bullseye:
 package:debian-bookworm:
   extends: .package
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
-
-package:ubuntu-18.04:
-  extends: .package
-  image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-18.04:${IMAGE_VER}
 
 package:ubuntu-20.04:
   extends: .package
@@ -228,6 +192,16 @@ package:fedora-34:
   image:
     name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
+
+package:windows-ltsc2019:
+  extends: .package
+  tags:
+    - windows-docker
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
+  before_script:
+    - $PROJECT_NAME=python3 ./utility/.getProjectName.py
+    - $VERSION=python3 ./utility/.getVersionFromTag.py
 
 pages:
   extends: .pages
