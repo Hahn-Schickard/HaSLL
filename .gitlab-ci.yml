@@ -3,7 +3,7 @@ include:
  - local: ".gitlab-ci-templates.yml"
 
 variables:
-  IMAGE_VER: "6.2.2"
+  IMAGE_VER: "6.3.0"
 
 build:debian-bullseye:
   extends: .build

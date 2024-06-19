@@ -137,10 +137,10 @@ variables:
   tags:
     - conan
   before_script:
-    - PROJECT_NAME=$(python3 ./utility/.getProjectName.py)
     - VERSION=$(python3 ./utility/.getVersionFromTag.py)
+    - PROJECT_NAME=$(python3 ./utility/.getProjectName.py)
   script:
-    - conan remote add --insecure upload_repo ${CONAN_REMOTE}
+    - conan remote add upload_repo ${CONAN_REMOTE}
     - conan profile detect --force
     - conan create . --version=${VERSION} --user=hahn-schickard --channel=stable --build=missing -s:h compiler.cppstd=17 -s:b compiler.cppstd=17
     - conan upload -r upload_repo --confirm ${PROJECT_NAME}/${VERSION}@hahn-schickard/stable
