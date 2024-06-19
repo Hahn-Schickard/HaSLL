@@ -17,16 +17,10 @@ build:ubuntu-20.04:
   extends: .build
   image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-20.04:${IMAGE_VER}
 
-build:fedora-32:
+build:fedora-latest:
   extends: .build
   image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-32:${IMAGE_VER}
-    entrypoint: ["/bin/sh", "-c"]
-
-build:fedora-34:
-  extends: .build
-  image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
 
 build:windows-ltsc2019:
@@ -54,21 +48,13 @@ test:ubuntu-20.04:
   dependencies:
     - build:ubuntu-20.04
 
-test:fedora-32:
+test:fedora-latest:
   extends: .test
   image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-32:${IMAGE_VER}
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
   dependencies:
-    - build:fedora-32
-
-test:fedora-34:
-  extends: .test
-  image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
-    entrypoint: ["/bin/sh", "-c"]
-  dependencies:
-    - build:fedora-34
+    - build:fedora-latest
 
 test:windows-ltsc2019:
   extends: .test
@@ -97,20 +83,13 @@ analyze_exe_memory:ubuntu-20.04:
   dependencies:
     - build:ubuntu-20.04
 
-analyze_exe_memory:fedora-32:
+analyze_exe_memory:fedora-latest:
   extends: .analyze_exe_memory
   image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-32:${IMAGE_VER}
-    entrypoint: ["/bin/sh", "-c"]
-  dependencies: ["build:fedora-32"]
-
-analyze_exe_memory:fedora-34:
-  extends: .analyze_exe_memory
-  image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
   dependencies:
-    - build:fedora-34
+    - build:fedora-latest
 
 analyze_test_runner_memory:debian-bullseye:
   extends: .analyze_test_runner_memory
@@ -130,21 +109,13 @@ analyze_test_runner_memory:ubuntu-20.04:
   dependencies:
     - build:ubuntu-20.04
 
-analyze_test_runner_memory:fedora-32:
+analyze_test_runner_memory:fedora-latest:
   extends: .analyze_test_runner_memory
   image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-32:${IMAGE_VER}
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
   dependencies:
-    - build:fedora-32
-
-analyze_test_runner_memory:fedora-34:
-  extends: .analyze_test_runner_memory
-  image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
-    entrypoint: ["/bin/sh", "-c"]
-  dependencies:
-    - build:fedora-34
+    - build:fedora-latest
 
 test_coverage:
   extends: .test_coverage
@@ -181,16 +152,10 @@ package:ubuntu-20.04:
   extends: .package
   image: ${DOCKER_REGISTRY}/hs-conan-ubuntu-20.04:${IMAGE_VER}
 
-package:fedora-32:
+package:fedora-latest:
   extends: .package
   image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-32:${IMAGE_VER}
-    entrypoint: ["/bin/sh", "-c"]
-
-package:fedora-34:
-  extends: .package
-  image:
-    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
 
 package:windows-ltsc2019:
