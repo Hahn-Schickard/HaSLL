@@ -124,6 +124,15 @@ test_coverage:
     - build:debian-bookworm
     - test:debian-bookworm
 
+static_analysis:
+  extends: .static_analysis
+  image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
+  dependencies:
+    - build:debian-bookworm
+    - test:debian-bookworm
+    - analyze_exe_memory:debian-bookworm
+    - test_coverage
+
 format:
   extends: .format
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
