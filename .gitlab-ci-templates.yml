@@ -3,7 +3,6 @@ stages:
   - test
   - analyze
   - check
-  - static_analysis
   - document
   - package
   - deploy
@@ -22,7 +21,7 @@ variables:
     - conan profile detect --force
     - sed -i 's/^compiler.cppstd=.*/compiler.cppstd=17/' $(conan profile path default)
   script:
-    - mkdir build
+    - mkdir build 
     - cd build
     - cmake ${CMAKE_VARIABLES} -DCMAKE_BUILD_TYPE=Release -DSTATIC_CODE_ANALYSIS=Off -G Ninja .. | tee cmake_config.log
     - cmake --build . --target all --config Release -- | tee cmake_build.log
