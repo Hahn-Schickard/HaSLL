@@ -179,11 +179,7 @@ This will generate html like documentation at `[PROJECT_ROOT]/docs/code_document
 * compiler with C++17 support
 * cmake 3.24.0 >= - build system generator, used by package generator as well
 * python3 - used by utilities and package generator
-* conan 2.0.10 - dependency handler/package generator, see [SSO Wiki](https://ssowiki.hsg.privat/en/Softwareentwicklung/Cpp/Conan_Package_Manager) for installation
-
-#### Windows
- * [msys2](https://www.msys2.org/) Software Distribution and Building Platform for Windows
- * MingW **64** bit **UCRT** runtime with **Posix** threads, available as [msys2 package](https://packages.msys2.org/groups/mingw-w64-ucrt-x86_64-toolchain)
+* conan 2.4.0 >= - dependency handler/package generator, see [SSO Wiki](https://ssowiki.hsg.privat/en/Softwareentwicklung/Cpp/Conan_Package_Manager) for installation
 
 ### Optional
 
@@ -192,9 +188,8 @@ This will generate html like documentation at `[PROJECT_ROOT]/docs/code_document
 * clang-tidy 15.0.7 - to use static code analysis
 * lcov - to generate code coverage reports
 * valgrind - to run memory analysis
-* doxygen 1.9.8 - to generate documentation from code
-* plantuml 1.2023.10 - to generate UML diagrams in doxygen
-* ninja - C/C++ build tool
+* doxygen 1.9.8 >= - to generate documentation from code
+* plantuml 1.2023.10 >= - to generate UML diagrams in doxygen
 
 ## Visual Studio Code Support
 

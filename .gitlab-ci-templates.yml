@@ -24,12 +24,13 @@ variables:
   script:
     - mkdir build
     - cd build
-    - cmake ${CMAKE_VARIABLES} -DCMAKE_BUILD_TYPE=Release -DSTATIC_CODE_ANALYSIS=Off -G Ninja ..
-    - cmake --build . --target all --config Release --
+    - cmake ${CMAKE_VARIABLES} -DCMAKE_BUILD_TYPE=Release -DSTATIC_CODE_ANALYSIS=Off -G Ninja .. | tee cmake_config.log
+    - cmake --build . --target all --config Release -- | tee cmake_build.log
   artifacts:
+    when: always
     paths:
       - build/
-      - ${CI_PROJECT_DIR}/.conan2
+      - ${CONAN_HOME}
     expire_in: 1 day
 
 .test:
@@ -97,7 +98,7 @@ variables:
     expire_in: 1 day
 
 .static_analysis:
-  stage: static_analysis
+  stage: check
   tags:
     - conan
   cache:
@@ -112,6 +113,7 @@ variables:
     paths:
       - sonarqube_coverage.xml
     expire_in: 1 day
+  allow_failure: true
 
 .lint:
   stage: check

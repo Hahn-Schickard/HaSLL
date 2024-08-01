@@ -3,7 +3,7 @@ include:
  - local: ".gitlab-ci-templates.yml"
 
 variables:
-  IMAGE_VER: "6.3.0"
+  IMAGE_VER: "6.4.0"
 
 build:debian-bullseye:
   extends: .build
@@ -21,6 +21,12 @@ build:fedora-latest:
   extends: .build
   image:
     name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
+    entrypoint: ["/bin/sh", "-c"]
+
+build:fedora-34:
+  extends: .build
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
 
 build:windows-ltsc2019:
@@ -56,6 +62,14 @@ test:fedora-latest:
   dependencies:
     - build:fedora-latest
 
+test:fedora-34:
+  extends: .test
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    entrypoint: ["/bin/sh", "-c"]
+  dependencies:
+    - build:fedora-34
+
 test:windows-ltsc2019:
   extends: .test
   tags:
@@ -88,6 +102,13 @@ analyze_exe_memory:fedora-latest:
   image:
     name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
+  dependencies: ["build:fedora-latest"]
+
+analyze_exe_memory:fedora-34:
+  extends: .analyze_exe_memory
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    entrypoint: ["/bin/sh", "-c"]
   dependencies:
     - build:fedora-latest
 
@@ -116,6 +137,14 @@ analyze_test_runner_memory:fedora-latest:
     entrypoint: ["/bin/sh", "-c"]
   dependencies:
     - build:fedora-latest
+
+analyze_test_runner_memory:fedora-34:
+  extends: .analyze_test_runner_memory
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
+    entrypoint: ["/bin/sh", "-c"]
+  dependencies:
+    - build:fedora-34
 
 test_coverage:
   extends: .test_coverage
@@ -165,6 +194,12 @@ package:fedora-latest:
   extends: .package
   image:
     name: ${DOCKER_REGISTRY}/hs-conan-fedora-latest:${IMAGE_VER}
+    entrypoint: ["/bin/sh", "-c"]
+
+package:fedora-34:
+  extends: .package
+  image:
+    name: ${DOCKER_REGISTRY}/hs-conan-fedora-34:${IMAGE_VER}
     entrypoint: ["/bin/sh", "-c"]
 
 package:windows-ltsc2019:
