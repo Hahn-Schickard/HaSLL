@@ -77,11 +77,11 @@ def print_xml(xml_file: str):
     root = ET.parse(xml_file).getroot()
     errors = root.findall("error")
     if errors:
-        for error in errors:
+        for error in errors: 
             print("Error:", error.find("kind").text)
             if error.find("xwhat") is not None:
                 print(" ", error.find("xwhat/text").text)
-            else:
+            else: 
                 print(" ", error.find("what").text)
             print(" Call stack:")
             offset_count = 1
@@ -94,7 +94,7 @@ def print_xml(xml_file: str):
                 if frame.find("dir") is not None:
                     dir_path = frame.find("dir").text
                     file_path = dir_path + "/" + frame.find("file").text
-                    line_nr = file_path + ":" + frame.find("line").text
+                    line_nr = file_path + ":" + frame.find("line").text 
                     print("  In file: ", line_nr)
                 offset_count += 1
     else:
