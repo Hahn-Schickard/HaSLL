@@ -1,4 +1,43 @@
 # Changelog
+# [0.4.0] - 2024.08.02
+### Added 
+ - windows support 
+ - `SeverityLevel.hpp` file
+ - `SinkInterface` class
+ - `SinkInterface .hpp` file
+ - `size_t LoggerManager::addSink(SinkInterfacePtr&& sink)` method
+ - `void LoggerManager::removeSink(size_t)` method 
+ - `SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink)` method
+ - `SPD_LoggerRepository::removeSink(size_t)` method
+ - `LoggerRepoPtr HaSLL::makeDefaultRepository()` function
+ - `LoggerRepoPtr HaSLL::makeDefaultRepository(const std::string& config_filepath)` function
+
+### Changed
+ - `SeverityLevel` enum values to camel case
+ - `SeverityLevel` enum to be in it's own file
+ - `void configure(SeverityLevel)` to `void setLevel(SeverityLevel)`
+ - `includes/Interface/Logger.hpp` to `includes/Logger.hpp`
+ - `LoggerManager::initialise(LoggerRepoPtr repo)` to `LoggerManager::initialise(LoggerRepoPtr&& repo)`
+ - `LoggerRepoPtr LoggerManager::getRepo()` to `const LoggerRepoInterface* LoggerManager::getRepo()`
+ - `SPD_Logger` to be private
+ - `SPD_Logger` to use `weak_ptr<HaSLL::Logger>` instead of `HaSLL::LoggerPtr`
+ - `SPD_Logger` ctor to use `const std::unordered_map<size_t, SinkPtr>&` instead of `std::vector<SinkPtr>`
+ - `SPD_LoggerRepository` to be private
+ - `SPD_LoggerRepository::deregisterLogger()` to use `lock_guard`
+ - `SPD_LoggerRepository::getLogger()` to use `lock_guard`
+ - `SPD_LoggerRepository::getLoggers()` to use `lock_guard`
+ - `SPD_Sink` to be private
+ - fmt dependency to be transient
+
+### Removed
+ - `HaSLI` namespace
+ - `includes/Interface` directory
+ - `includes/Library` directory
+
+### Fixed
+ - `LoggerManager::terminate()` not catching exceptions
+ - `~SPD_LoggerRepository()` not leaking sinks after shutdown
+
 ## [0.3.9] - 2024.04.22
 ### Changed
  - spdlog to v1.13
