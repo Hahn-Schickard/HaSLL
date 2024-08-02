@@ -3,20 +3,18 @@
 #include <algorithm>
 
 using namespace std;
-using namespace HaSLI;
-
-namespace HaSLL {
+using namespace HaSLL;
 
 static constexpr auto DEFAULT_LOGFILE_LOC = ".";
 static constexpr auto DEFAULT_LOGFILE_NAME = "logfile.log";
 static constexpr auto DEFAULT_LOGGING_PATTERN = "";
-static constexpr auto DEFAULT_LOGGING_LEVEL = SeverityLevel::TRACE;
+static constexpr auto DEFAULT_LOGGING_LEVEL = SeverityLevel::Trace;
 static constexpr auto DEFAULT_LOG_TO_CONSOLE = true;
 static constexpr auto DEFAULT_QUEUE_SIZE = 1192;
 static constexpr auto DEFAULT_THREAD_COUNT = 1;
 static constexpr auto DEFAULT_MAX_FILE_COUNT = 25;
 static constexpr auto DEFAULT_MAX_FILE_SIZE = 100;
-static constexpr auto DEFAULT_FLUSH_PERIOD = -1;
+static constexpr auto DEFAULT_FLUSH_PERIOD = 5;
 
 SPD_Configuration::SPD_Configuration()
     : SPD_Configuration(DEFAULT_LOGFILE_LOC,
@@ -57,7 +55,7 @@ SPD_Configuration::SPD_Configuration(string logfile_path,
     size_t thread_count,
     size_t file_count,
     size_t file_size_in_mb,
-    int64_t flush_period)
+    uint16_t flush_period)
     : logfile_path_(move(logfile_path)), logfile_name_(move(logfile_name)),
       message_pattern_(move(logging_pattern)), logging_level_(logging_level),
       log_to_std_(log_to_std), queue_size_(queue_size),
@@ -86,4 +84,3 @@ size_t SPD_Configuration::getFileCount() const { return file_count_; }
 size_t SPD_Configuration::getFileSize() const { return file_size_; }
 
 int64_t SPD_Configuration::getFlushPeriod() const { return flush_period_; }
-} // namespace HaSLL

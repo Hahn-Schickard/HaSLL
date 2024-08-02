@@ -1,7 +1,3 @@
-#include "SPD_LoggerRepository.hpp"
-
-#include "SPD_ConfigSerializer.hpp"
-
 #include "CustomSink_Example.hpp"
 #include "GlobalPattern_Example.hpp"
 #include "LogedInClass_Example.hpp"
@@ -26,31 +22,9 @@ void printException(const exception& e, int level = 0) {
   }
 }
 
-string getConfigAsString() {
-  auto config = deserializeConfig("exampleConfig.json");
-  return fmt::format(
-      "logfile name: {}\n logfile path: {}\n message pattern : {}\n logging "
-      "level : {}\n Log to "
-      "standard output : {}\n Message queue size : {}\n Thread count : {}\n "
-      "Max "
-      "logfile count : {}\n Max logfile size : {}\n Message flush period : "
-      "{}",
-      config.getLogfileName(),
-      config.getLogfilePath(),
-      config.getLoggingPattern(),
-      toString(config.getLoggingLevel()),
-      config.logToSTD() ? "true" : "false",
-      config.getQueueSize(),
-      config.getThreadCount(),
-      config.getFileCount(),
-      config.getFileSize(),
-      config.getFlushPeriod());
-}
-
 int main() {
   try {
-    auto logger_repo = make_shared<SPD_LoggerRepository>("exampleConfig.json");
-    LoggerManager::initialise(logger_repo);
+    LoggerManager::initialise(makeDefaultRepository("exampleConfig.json"));
     auto logger = LoggerManager::registerLogger("Main");
     queue<ExampleInterfacePtr> examples_queue;
 
@@ -61,25 +35,18 @@ int main() {
       examples_queue.push(make_shared<LoggedInClass_Example>());
       examples_queue.push(make_shared<RAII_Example>());
       examples_queue.push(make_shared<GlobalPattern_Example>(logger));
-      examples_queue.push(
-          make_shared<CustomSink_Example>(logger_repo, "[%H:%M:%S:%e] %v"));
+      examples_queue.push(make_shared<CustomSink_Example>("[%H:%M:%S:%e] %v"));
 
-      logger->log(SeverityLevel::CRITICAL,
+      logger->log(SeverityLevel::Critical,
           "Welcome to a frontend library for the spdlog! Logging library "
           "for most of your needs (^-°)");
-      logger->log(SeverityLevel::INFO,
+      logger->log(SeverityLevel::Info,
           "This binary showcases various uses for this library. Each "
           "example is separated into its own unit to provide a simple to "
           "understand and structured explanation.");
-      logger->log(SeverityLevel::DEBUG,
-          "This showcase uses a configuration file at: {} with the "
-          "following settings: \n {}",
-          CONFIG_PATH,
-          getConfigAsString());
 
-      while (!examples_queue.empty()) {
+      for (; !examples_queue.empty(); examples_queue.pop()) {
         auto example = examples_queue.front();
-        examples_queue.pop();
         example->run();
       }
 
@@ -90,6 +57,7 @@ int main() {
     }
 
     LoggerManager::terminate();
+    cout << "Logger Repository destroyed" << endl;
     exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     printException(ex);

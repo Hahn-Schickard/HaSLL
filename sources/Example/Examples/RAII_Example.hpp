@@ -1,5 +1,5 @@
-#ifndef __HASSL_LOGGER_RAII_EXAMPLE_HPP
-#define __HASSL_LOGGER_RAII_EXAMPLE_HPP
+#ifndef __HASLL_LOGGER_RAII_EXAMPLE_HPP
+#define __HASLL_LOGGER_RAII_EXAMPLE_HPP
 
 #include "ExampleInterface.hpp"
 #include "LoggerManager.hpp"
@@ -11,7 +11,7 @@ class TestRAIIClass {
 public:
   TestRAIIClass(int variable)
       : logger_(LoggerManager::registerTypedLogger(this)), variable_(variable) {
-    logger_->log(SeverityLevel::INFO,
+    logger_->log(SeverityLevel::Info,
         "You can also use templated "
         "LoggerManager::registerTypedLogger(this) "
         "method to get the name!");
@@ -22,7 +22,7 @@ public:
 
   void doStuff() {
     logger_->log(
-        SeverityLevel::INFO, "Some stuff was done {} times!", variable_);
+        SeverityLevel::Info, "Some stuff was done {} times!", variable_);
   }
 
 private:
@@ -38,4 +38,4 @@ struct RAII_Example : ExampleInterface {
 };
 } // namespace HaSLL
 
-#endif //__HASSL_LOGGER_RAII_EXAMPLE_HPP
+#endif //__HASLL_LOGGER_RAII_EXAMPLE_HPP

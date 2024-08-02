@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.6) 
+cmake_minimum_required(VERSION 3.21) 
 
 set(THIS EXAMPLE)
 
@@ -22,6 +22,9 @@ target_link_libraries(${THIS} PRIVATE
 
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
+    target_link_libraries(${THIS} PRIVATE 
+                                  Threads::Threads
+    )
 endif()
 
 if(NOT SET_CONFIG_FILEPATH STREQUAL "")
@@ -37,3 +40,12 @@ add_custom_command(TARGET ${THIS} POST_BUILD
                     COMMENT "Copying Logger Configuration."
                         VERBATIM
 )
+
+if(WIN32)
+    add_custom_command(TARGET ${THIS} POST_BUILD
+                        COMMAND ${CMAKE_COMMAND} -E copy 
+                        -t $<TARGET_FILE_DIR:${THIS}> 
+                        $<TARGET_RUNTIME_DLLS:${THIS}>
+                        COMMAND_EXPAND_LISTS
+    )
+endif()

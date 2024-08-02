@@ -21,9 +21,12 @@ set(DOCS_DIR "${PROJECT_SOURCE_DIR}/docs/code_documentation")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(VERBOSE_FILE_INCLUSION "Prints all included header files" ON)
-option(STATIC_CODE_ANALYSIS "Enable Code Linter" ON)
 option(RUN_TESTS "Enables Unit tests runner (Requires GTest framework)" ON)
 option(COVERAGE_TRACKING "Enable code test coverage tracking with gcov" ON)
+
+if(NOT WIN32)
+    option(STATIC_CODE_ANALYSIS "Enable Code Linter" ON)
+endif()
 
 include(GNUInstallDirs)
 include(macros)
@@ -41,8 +44,10 @@ set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the pat
 #@- ======================== END OF USER CONFIGURATION ============================
 
 #@+ ======================== User PACKAGES configuration ===========================
+find_package(fmt REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(nlohmann_json REQUIRED)
+find_package(Threads REQUIRED)
 
 if(ENABLE_ASYNC_LOGGING)
         find_package(Threadsafe_Containers REQUIRED)

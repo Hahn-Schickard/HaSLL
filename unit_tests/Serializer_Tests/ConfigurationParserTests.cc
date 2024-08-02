@@ -1,4 +1,4 @@
-#include "SPD_ConfigSerializer.hpp"
+#include "../../sources/Library/SPD_ConfigSerializer.hpp"
 
 #include <filesystem>
 #include <gtest/gtest.h>
@@ -9,7 +9,7 @@ using namespace HaSLL;
 // NOLINTBEGIN
 
 // NOLINTNEXTLINE
-TEST(ConfigParserTests, throwsAnExceptionOnNonExostantConfig) {
+TEST(ConfigParserTests, throwsAnExceptionOnNonExistantConfig) {
   EXPECT_THROW(deserializeConfig("nonExistant.json"), system_error);
 }
 
@@ -64,7 +64,7 @@ TEST(ConfigParserTests, fallsBackToTraceLevelOnTypo) {
                            .string();
   auto config = deserializeConfig(test_config);
 
-  EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::TRACE);
+  EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::Trace);
 }
 
 // NOLINTNEXTLINE
@@ -76,7 +76,7 @@ TEST(ConfigParserTests, canDeserializeConfig) {
   EXPECT_EQ(config.getLogfilePath(), "./passing");
   EXPECT_EQ(config.getLogfileName(), "passing1.log");
   EXPECT_EQ(config.getLoggingPattern(), "%v");
-  EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::ERROR);
+  EXPECT_EQ(config.getLoggingLevel(), SeverityLevel::Error);
   EXPECT_EQ(config.logToSTD(), true);
   EXPECT_EQ(config.getQueueSize(), 8192);
   EXPECT_EQ(config.getThreadCount(), 2);

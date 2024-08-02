@@ -1,6 +1,4 @@
 #include "LoggerManager.hpp"
-#include "SPD_LoggerRepository.hpp"
-#include "SPD_SinkInterface.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -14,15 +12,17 @@ using namespace HaSLL;
 
 // NOLINTBEGIN
 
-struct MockSink {
-  MOCK_METHOD(void, sinkOutput, (SeverityLevel, string));
-  MOCK_METHOD(void, flushStream, ());
+struct MockSink : public SinkInterface {
+  MockSink(const string& pattern) : SinkInterface(pattern) {}
+
+  MOCK_METHOD(void, sink_it, (const string&, SeverityLevel), (override));
+  MOCK_METHOD(void, flush_it, (), (override));
 };
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterLogger) {
   // set global severity level to warning so info messages are not logged
-  LoggerManager::configure(SeverityLevel::WARNING);
+  LoggerManager::configure(SeverityLevel::Warning);
   auto logger = LoggerManager::registerLogger("Test Logger 1");
 
   EXPECT_NE(logger, nullptr);
@@ -33,7 +33,7 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
 TEST(LoggerRepositoryTests, canChangePattern) {
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   LoggerManager::configure("%v");
-  logger->log(SeverityLevel::CRITICAL, "Hello world!");
+  logger->log(SeverityLevel::Critical, "Hello world!");
   logger->flush();
   this_thread::sleep_for(2s);
   auto logfile_loc = filesystem::current_path().append("testing/test.log");
@@ -77,39 +77,21 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
 
 // NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
-  MockSink mock_sink;
-  shared_ptr<spdlog::sinks::sink> custom_sink;
-  string formatting_pattern = "[%H:%M:%S:%e] %v";
-#ifdef ASYNC_LOGGING
-  custom_sink = make_shared<SPD_SinkInterface_mt>(formatting_pattern,
-      bind(&MockSink::sinkOutput,
-          &mock_sink,
-          placeholders::_1,
-          placeholders::_2),
-      bind(&MockSink::flushStream, &mock_sink));
-#else
-  custom_sink = make_shared<SPD_SinkInterface_st>(formatting_pattern,
-      bind(&MockSink::sinkOutput,
-          &mock_sink,
-          placeholders::_1,
-          placeholders::_2),
-      bind(&MockSink::flushStream, &mock_sink));
-#endif
-  auto logger_repo =
-      static_pointer_cast<SPD_LoggerRepository>(LoggerManager::getRepo());
-  logger_repo->registerSink(custom_sink);
+  auto mock_sink = make_unique<MockSink>("[%H:%M:%S:%e] %v");
+  auto raw_ptr = mock_sink.get();
+  auto sink_id = LoggerManager::addSink(move(mock_sink));
 
-  EXPECT_CALL(mock_sink, sinkOutput(::testing::_, ::testing::_)).Times(1);
+  EXPECT_CALL(*raw_ptr, sink_it(::testing::_, ::testing::_)).Times(1);
   auto logger = LoggerManager::registerLogger("Test Logger");
-  logger->log(SeverityLevel::CRITICAL, "Scary log info");
+  logger->log(SeverityLevel::Critical, "Scary log info");
 #ifdef ASYNC_LOGGING
-  EXPECT_CALL(mock_sink, flushStream()).Times(::testing::AtLeast(1));
+  EXPECT_CALL(*raw_ptr, flush_it()).Times(::testing::AtLeast(1));
   logger->flush();
   // sleep for atleast twice the standard flush period to make sure msg is
   // flushed
   this_thread::sleep_for(2s);
 #endif
-  logger_repo->deregisterSink(custom_sink);
-  logger->log(SeverityLevel::CRITICAL, "More scary log info");
+  LoggerManager::removeSink(sink_id);
+  logger->log(SeverityLevel::Critical, "More scary log info");
 }
 // NOLINTEND

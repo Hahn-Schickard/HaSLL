@@ -4,7 +4,7 @@ set(THIS Interface)
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND THIS_INCLUDES_DIRS
-            ${INCLUDES_DIR}/Interface
+            ${INCLUDES_DIR}
 )
 
 file(GLOB sources_list "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
@@ -29,7 +29,7 @@ if(ENABLE_ASYNC_LOGGING)
 endif()
 
 target_include_directories(${MODULE_NAME} INTERFACE
-                           $<BUILD_INTERFACE:${INCLUDES_DIR}/Interface>
+                           $<BUILD_INTERFACE:${INCLUDES_DIR}>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>
 )
@@ -42,6 +42,7 @@ install(
     TARGETS ${MODULE_NAME}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 install(

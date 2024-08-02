@@ -8,11 +8,12 @@
  *
  */
 
-#ifndef __HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP
-#define __HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP
+#ifndef __HASLL_SPD_CONFIGURATION_HPP
+#define __HASLL_SPD_CONFIGURATION_HPP
 
 #include "SPD_SeverityLevel.hpp"
 
+#include <cstdint>
 #include <string>
 
 namespace HaSLL {
@@ -62,7 +63,7 @@ struct SPD_Configuration {
       size_t thread_count,
       size_t file_count,
       size_t file_size_in_MB,
-      int64_t flush_period);
+      uint16_t flush_period);
 
   /**
    * @brief Get the path to the logging life
@@ -146,4 +147,4 @@ private:
 };
 } // namespace HaSLL
 
-#endif //__HASLL_LOGGER_REPOSITORY_SPD_CONFIGURATION_HPP
+#endif //__HASLL_SPD_CONFIGURATION_HPP

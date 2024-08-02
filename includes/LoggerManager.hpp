@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_MANAGER_HPP
-#define __LOGGER_MANAGER_HPP
+#ifndef __HASLL_LOGGER_MANAGER_HPP
+#define __HASLL_LOGGER_MANAGER_HPP
 
 #include "LoggerRepoInterface.hpp"
 
@@ -17,7 +17,7 @@
 #include <stdexcept>
 #include <unordered_map>
 
-namespace HaSLI {
+namespace HaSLL {
 
 /**
  * @brief %Logger Repository Interface Not Set exception.
@@ -55,7 +55,7 @@ struct LoggerManager {
    *
    * @param repo
    */
-  static void initialise(LoggerRepoPtr repo);
+  static void initialise(LoggerRepoPtr&& repo);
 
   /**
    * @brief Destroys the internal logger repository. This call does not destroy
@@ -158,20 +158,40 @@ struct LoggerManager {
       SeverityLevel level, const std::string& logging_pattern);
 
   /**
-   * @brief Get the hosted LoggerRepoInterface implementation
-   *
-   * Use dynamic_pointer_cast<IMPLEMENTATION_TYPE>(LoggerRepoPtr) to resolve the
-   * implementation
+   * @brief Add a new output sink to the internal logger repository
    *
    * @throws RepoNotSet if no logger repository has been set
    *
-   * @return LoggerRepoPtr
+   * @param sink
+   * @return size_t - id of the added sink, used to remove it
    */
-  static LoggerRepoPtr getRepo();
+  static size_t addSink(SinkInterfacePtr&& sink);
+
+  /**
+   * @brief Searches for a given sink and removes it from logger repository if
+   * it exists
+   *
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @param id
+   */
+  static void removeSink(size_t id);
+
+  /**
+   * @brief Get the hosted LoggerRepoInterface implementation
+   *
+   * Use dynamic_cast<const IMPLEMENTATION_TYPE*>(const LoggerRepoInterface)
+   * to resolve the implementation
+   *
+   * @throws RepoNotSet if no logger repository has been set
+   *
+   * @return const LoggerRepoInterface*
+   */
+  static const LoggerRepoInterface* getRepo();
 
 private:
-  LoggerManager();
-  ~LoggerManager();
+  LoggerManager() = default;
+  ~LoggerManager() = default;
 
   template <typename T> static std::string getTypeName(const T& type) {
     return demangle(typeid(type));
@@ -181,6 +201,6 @@ private:
 
   static LoggerRepoPtr repo_;
 };
-} // namespace HaSLI
+} // namespace HaSLL
 
-#endif //__LOGGER_MANAGER_HPP
+#endif //__HASLL_LOGGER_MANAGER_HPP

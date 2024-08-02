@@ -8,20 +8,22 @@
  *
  */
 
-#ifndef __SPD_LOGGER_HPP
-#define __SPD_LOGGER_HPP
+#ifndef __HASLL_SPD_LOGGER_HPP
+#define __HASLL_SPD_LOGGER_HPP
 
+#include "Logger.hpp"
 #include "SPD_SeverityLevel.hpp"
 #include "spdlog/spdlog.h"
 
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"
 #include "spdlog/async.h"
+#include <shared_mutex>
 #endif
 
 #include <memory>
 #include <string>
-#include <vector>
+#include <unordered_map>
 
 namespace HaSLL {
 
@@ -42,16 +44,16 @@ struct SPD_Logger : Logger {
    */
   SPD_Logger(const std::string& logger_name,
       Deregistrator deregistrator,
-      std::vector<SinkPtr> sinks);
+      const std::unordered_map<size_t, SinkPtr>& sinks_map);
 
   ~SPD_Logger();
 
   /**
-   * @brief Logger::configure(SeverityLevel) implementation
+   * @brief Logger::setLevel(SeverityLevel) implementation
    *
    * @param level
    */
-  void configure(SeverityLevel level = SeverityLevel::DEBUG) override;
+  void setLevel(SeverityLevel level = SeverityLevel::Debug) override;
 
   /**
    * @brief Logger::log(SeverityLevel, const std::string&) implementation
@@ -84,7 +86,13 @@ struct SPD_Logger : Logger {
   void removeSink(const SinkPtr& sink);
 
 private:
-  std::shared_ptr<spdlog::logger> logger_;
+#ifdef ASYNC_LOGGING
+  using ReadLock = std::shared_lock<std::shared_mutex>;
+  using WriteLock = std::unique_lock<std::shared_mutex>;
+
+  mutable std::shared_mutex mx_;
+#endif
+  std::weak_ptr<spdlog::logger> logger_;
 };
 
 #ifdef ASYNC_LOGGING
@@ -94,4 +102,4 @@ using SPD_LoggerPtr = std::shared_ptr<SPD_Logger>;
 #endif
 } // namespace HaSLL
 
-#endif //__SPD_LOGGER_HPP
+#endif //__HASLL_SPD_LOGGER_HPP

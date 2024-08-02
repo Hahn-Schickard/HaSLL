@@ -4,7 +4,7 @@ set(THIS SPD_Repo)
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND THIS_INCLUDES_DIRS
-    ${INCLUDES_DIR}/Library
+            ${INCLUDES_DIR}
 )
 
 file(GLOB sources_list "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
@@ -18,10 +18,10 @@ target_sources(${MODULE_NAME} PRIVATE
                        ${sources_list}
 )
 
-target_link_libraries(${MODULE_NAME} PUBLIC 
-                              spdlog::spdlog_header_only                             
+target_link_libraries(${MODULE_NAME} PUBLIC                                                        
                               ${PROJECT_NAME}_Interface
                               PRIVATE
+                              spdlog::spdlog_header_only
                               nlohmann_json::nlohmann_json
                               stdc++fs
 
@@ -37,7 +37,7 @@ endif()
 target_compile_features(${MODULE_NAME} PUBLIC cxx_std_17)
 
 target_include_directories(${MODULE_NAME} PUBLIC
-                           $<BUILD_INTERFACE:${INCLUDES_DIR}/Library>
+                           $<BUILD_INTERFACE:${INCLUDES_DIR}>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/>
 )
@@ -48,6 +48,7 @@ install(
     TARGETS ${MODULE_NAME}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 install(

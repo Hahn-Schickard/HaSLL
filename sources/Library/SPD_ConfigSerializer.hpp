@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __LOGGER_CONFIG_JSON_SERIALIZER_
-#define __LOGGER_CONFIG_JSON_SERIALIZER_
+#ifndef __HASLL_SPD_CONFIG_JSON_SERIALIZER_HPP
+#define __HASLL_SPD_CONFIG_JSON_SERIALIZER_HPP
 
 #include "SPD_Configuration.hpp"
 
@@ -25,4 +25,4 @@ namespace HaSLL {
 SPD_Configuration deserializeConfig(const std::string& file_path);
 } // namespace HaSLL
 
-#endif //__LOGGER_CONFIG_JSON_SERIALIZER_
+#endif //__HASLL_SPD_CONFIG_JSON_SERIALIZER_HPP

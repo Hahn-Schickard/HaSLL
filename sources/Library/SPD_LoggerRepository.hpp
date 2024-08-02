@@ -8,8 +8,8 @@
  *
  */
 
-#ifndef __SPD_LOGGER_REPOSITORY_HPP
-#define __SPD_LOGGER_REPOSITORY_HPP
+#ifndef __HASLL_SPD_LOGGER_REPOSITORY_HPP
+#define __HASLL_SPD_LOGGER_REPOSITORY_HPP
 
 #include "LoggerRepoInterface.hpp"
 #include "SPD_Configuration.hpp"
@@ -21,6 +21,7 @@
 #endif
 
 #include <memory>
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -29,7 +30,7 @@
 /**
  * @brief Enables asynchronous logging.
  *
- * Defaults to OFF
+ * Defaults to Off
  *
  * Defined at compile time with -DASYNC_LOGGING or
  * add_compile_definitions(ASYNC_LOGGING) from CMakeLists.txt
@@ -58,7 +59,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * Logfile location = ".";
    * Logfile name = "logfile";
    * Logging pattern = "";
-   * Logging Level = SeverityLevel::TRACE;
+   * Logging Level = SeverityLevel::Trace;
    * Log to console = false;
    * Queue size = 1192;
    * Thread count = 1;
@@ -91,21 +92,9 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    */
   ~SPD_LoggerRepository();
 
-  /**
-   * @brief Adds a new sink to the repository for all loggers to use.
-   *
-   * @param sink
-   */
-  void registerSink(const SPD_Logger::SinkPtr& sink);
+  size_t addSink(SinkInterfacePtr&& sink) override;
 
-  /**
-   * @brief Removes a sink from the repository
-   *
-   * @param sink
-   */
-  void deregisterSink(const SPD_Logger::SinkPtr& sink);
-
-  /* LoggerRepositoryInterface method implementation definitions */
+  void removeSink(size_t sink_id) override;
 
   LoggerPtr registerLogger(const std::string& logger_name,
       Logger::Deregistrator deregistrator) override;
@@ -124,12 +113,15 @@ private:
   SPD_LoggerPtr makeLogger(
       const std::string& name, Logger::Deregistrator deregistrator);
 
-  std::vector<SPD_Logger::SinkPtr> sinks_;
+  std::unordered_map<size_t, SPD_Logger::SinkPtr> sinks_;
+  std::unordered_map<size_t, SinkInterfacePtr> custom_sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
+  std::mutex mx_;
+  std::mutex sink_mx_;
 };
 
 using SPD_LoggerRepositoryPtr = std::shared_ptr<SPD_LoggerRepository>;
 } // namespace HaSLL
 
-#endif //__SPD_LOGGER_REPOSITORY_HPP
+#endif //__HASLL_SPD_LOGGER_REPOSITORY_HPP

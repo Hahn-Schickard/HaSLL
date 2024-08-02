@@ -1,5 +1,6 @@
 #include "SPD_LoggerRepository.hpp"
 #include "SPD_ConfigSerializer.hpp"
+#include "SPD_Sink.hpp"
 
 #include "spdlog/sinks/null_sink.h"
 #include "spdlog/sinks/rotating_file_sink.h"
@@ -23,14 +24,9 @@
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
-using namespace HaSLI;
 
 #ifdef ASYNC_LOGGING
 #include "spdlog/async.h"
-
-#include <mutex>
-
-mutex logger_mx;
 #endif
 
 string formatPath(const char* file_path) {
@@ -87,25 +83,25 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
 
 #ifdef ASYNC_LOGGING
     spdlog::init_thread_pool(config.getQueueSize(), config.getThreadCount());
-    sinks_.push_back(
+    sinks_.emplace(sinks_.size(),
         make_shared<sinks::rotating_file_sink_mt>(logfile_location.string(),
             config.getFileSize(),
             config.getFileCount(),
             true));
     if (config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_mt>());
+      sinks_.emplace(sinks_.size(), make_shared<sinks::stdout_color_sink_mt>());
     }
     if (config.getFlushPeriod() != -1) {
       spdlog::flush_every(chrono::seconds(config.getFlushPeriod()));
     }
 #else
-    sinks_.push_back(
+    sinks_.emplace(sinks_.size(),
         make_shared<sinks::rotating_file_sink_st>(logfile_location.string(),
             config.getFileSize(),
             config.getFileCount(),
             true));
     if (config.logToSTD()) {
-      sinks_.push_back(make_shared<sinks::stdout_color_sink_st>());
+      sinks_.emplace(sinks_.size(), make_shared<sinks::stdout_color_sink_st>());
     }
 #endif
     global_level_ = config.getLoggingLevel();
@@ -126,8 +122,17 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
   try {
     loggers_.clear();
     sinks_.clear();
+    spdlog::shutdown();
+    custom_sinks_.clear();
   } catch (...) {
-    // do not let any error propagate out of the dtor
+    // something bad happened, most likely a segfault
+    // It usually occurs on windows machines for spdlog library
+    // Possible cause for this might be that
+    // std::condition_variable::notify_one() does not exist for threads that are
+    // already joined as mention in https://github.com/gabime/spdlog/issues/2406
+    // This issue should not happen, because spdlog::shutdown() is called by
+    // LoggerManager::terminate() which is done before exiting main(), but
+    // windows is weird and this still happens
   }
 }
 
@@ -146,7 +151,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
   auto it = loggers_.find(logger_name);
   if (it == loggers_.end()) {
     auto logger = makeLogger(logger_name, deregistrator);
-    logger->configure(global_level_);
+    logger->setLevel(global_level_);
     loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
     return logger;
   } else {
@@ -155,7 +160,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
     } else {
       // for some reason previous logger ptr has expired, rebuild it
       auto logger = makeLogger(logger_name, deregistrator);
-      logger->configure(global_level_);
+      logger->setLevel(global_level_);
       loggers_.erase(logger_name);
       loggers_.emplace(logger_name, SPD_LoggerWeakPtr(logger));
       /*
@@ -171,71 +176,82 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
 }
 
 void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
-  auto erased = loggers_.erase(logger_name);
-  if (erased == 0) {
-    auto error_msg = "Failed to deregister SPD_Logger with name " +
-        logger_name + " .It does not exist";
-    throw out_of_range(error_msg);
+  lock_guard<mutex> guard(mx_);
+  if (loggers_.erase(logger_name) == 0) {
+    throw out_of_range("Failed to deregister logger. SPD Logger " +
+        logger_name + " does not exist");
+  }
+}
+
+size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
+  lock_guard<mutex> guard(sink_mx_);
+
+#ifdef ASYNC_LOGGING
+  auto spd_sink = std::make_shared<SPD_Sink_mt>(sink->pattern(),
+      bind(&SinkInterface::sink_it,
+          sink.get(),
+          placeholders::_1,
+          placeholders::_2),
+      bind(&SinkInterface::flush_it, sink.get()));
+#else
+  auto spd_sink = std::make_shared<SPD_Sink_st>(sink->pattern(),
+      bind(&SinkInterface::sink_it,
+          sink.get(),
+          placeholders::_1,
+          placeholders::_2),
+      bind(&SinkInterface::flush_it, sink.get()));
+#endif
+  auto index = sinks_.size();
+  sinks_.emplace(index, spd_sink);
+  custom_sinks_.emplace(index, move(sink));
+
+  for (const auto& logger_pair : loggers_) {
+    if (auto logger = logger_pair.second.lock()) {
+      logger->addSink(spd_sink);
+    }
+  }
+
+  return index;
+}
+
+void SPD_LoggerRepository::removeSink(size_t sink_id) {
+  lock_guard<mutex> guard(sink_mx_);
+  if (auto index = sinks_.find(sink_id); index != sinks_.end()) {
+    auto sink = index->second;
+    for (const auto& logger_pair : loggers_) {
+      if (auto logger = logger_pair.second.lock()) {
+        logger->removeSink(sink);
+      }
+    }
+    sinks_.erase(index);
+  } else {
+    throw out_of_range("Failed to remove sink. SPD Sink " + to_string(sink_id) +
+        " does not exist");
   }
 }
 
 LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mx);
-#endif
+  lock_guard<mutex> guard(mx_);
   if (loggers_.find(logger_name) != loggers_.end()) {
     if (auto logger = loggers_.at(logger_name).lock()) {
       return logger;
     } else {
-      auto error_msg =
-          "SPD_Logger with name " + logger_name + " . Is already destroyed.";
-      throw logic_error(error_msg);
+      throw logic_error("Failed to obtain logger. SPD Logger " + logger_name +
+          ". Is already destroyed.");
     }
   } else {
-    auto error_msg = "Could not get SPD_Logger with name " + logger_name +
-        " .It does not exist";
-    throw out_of_range(error_msg);
+    throw out_of_range("Failed to obtain logger. SPD Logger " + logger_name +
+        " does not exist");
   }
 }
 
 SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mx);
-#endif
+  lock_guard<mutex> guard(mx_);
   SPD_LoggerRepository::LoggerMap result;
   for (const auto& logger_pair : loggers_) {
     result.emplace(logger_pair.first, logger_pair.second);
   }
   return result;
-}
-
-void SPD_LoggerRepository::registerSink(const SPD_Logger::SinkPtr& sink) {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mx);
-#endif
-  sinks_.push_back(sink);
-
-  for (const auto& logger_pair : loggers_) {
-    if (auto logger = logger_pair.second.lock()) {
-      logger->addSink(sink);
-    }
-  }
-}
-
-void SPD_LoggerRepository::deregisterSink(const SPD_Logger::SinkPtr& sink) {
-#ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mx);
-#endif
-  auto index = find(sinks_.begin(), sinks_.end(), sink);
-  if (index != sinks_.end()) {
-    sinks_.erase(index);
-  }
-
-  for (const auto& logger_pair : loggers_) {
-    if (auto logger = logger_pair.second.lock()) {
-      logger->removeSink(sink);
-    }
-  }
 }
 
 void SPD_LoggerRepository::configure(SeverityLevel level) {
@@ -249,4 +265,12 @@ void SPD_LoggerRepository::configure(SeverityLevel level) {
 
 void SPD_LoggerRepository::configure(const string& logging_pattern) {
   spdlog::set_pattern(logging_pattern);
+}
+
+LoggerRepoPtr HaSLL::makeDefaultRepository() {
+  return make_unique<SPD_LoggerRepository>();
+}
+
+LoggerRepoPtr HaSLL::makeDefaultRepository(const std::string& config_filepath) {
+  return make_unique<SPD_LoggerRepository>(config_filepath);
 }

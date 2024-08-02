@@ -8,10 +8,11 @@
  *
  */
 
-#ifndef __LOGGER_REPOSITORY_INTERFACE_HPP
-#define __LOGGER_REPOSITORY_INTERFACE_HPP
+#ifndef __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
+#define __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
 
 #include "Logger.hpp"
+#include "SinkInterface.hpp"
 
 #ifdef ASYNC_LOGGING
 #include "Threadsafe_Containers/SharedPtr.hpp"
@@ -20,7 +21,7 @@
 #include <memory>
 #include <unordered_map>
 
-namespace HaSLI {
+namespace HaSLL {
 
 /**
  * @brief %Logger Repository Interface definition for custom logging mechanism
@@ -57,6 +58,24 @@ struct LoggerRepoInterface {
    *
    */
   virtual void deregisterLogger(const std::string&);
+
+  /**
+   * @brief Adds a given sink to the repository
+   *
+   * @throws std::runtime_error if base implementation is called
+   *
+   * @return size_t - sink id
+   */
+  virtual size_t addSink(SinkInterfacePtr&&);
+
+  /**
+   * @brief Removes a sink from the repository
+   *
+   * @throws std::runtime_error if base implementation is called
+   * @throws std::out_of_range if no logger with the given name is found
+   *
+   */
+  virtual void removeSink(size_t);
 
   /**
    * @brief Look for a Logger with a given name and return it if found.
@@ -104,7 +123,10 @@ struct LoggerRepoInterface {
   void configure(SeverityLevel level, const std::string& format);
 };
 
-using LoggerRepoPtr = std::shared_ptr<LoggerRepoInterface>;
-} // namespace HaSLI
+using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;
 
-#endif //__LOGGER_REPOSITORY_INTERFACE_HPP
+LoggerRepoPtr makeDefaultRepository();
+LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
+} // namespace HaSLL
+
+#endif //__HASLL_LOGGER_REPOSITORY_INTERFACE_HPP

@@ -1,9 +1,11 @@
 #include "LoggerManager.hpp"
 
 #include <algorithm>
+#ifdef __GNUG__
 #include <cxxabi.h>
+#endif
 
-using namespace HaSLI;
+using namespace HaSLL;
 using namespace std;
 
 RepoNotSet::RepoNotSet()
@@ -12,7 +14,7 @@ RepoNotSet::RepoNotSet()
 RepoNotSet::RepoNotSet(const string& message)
     : runtime_error(message + ". No logger repository initialized.") {}
 
-void LoggerManager::initialise(LoggerRepoPtr repo) {
+void LoggerManager::initialise(LoggerRepoPtr&& repo) {
   if (!repo_) {
     if (repo) {
       repo_ = move(repo);
@@ -24,7 +26,13 @@ void LoggerManager::initialise(LoggerRepoPtr repo) {
   }
 }
 
-void LoggerManager::terminate() { repo_.reset(); }
+void LoggerManager::terminate() {
+  try {
+    repo_.reset();
+  } catch (...) {
+    // do not let any error propagate out of the dtor
+  }
+}
 
 LoggerPtr LoggerManager::registerLogger(const string& name) {
   if (repo_) {
@@ -86,9 +94,25 @@ void LoggerManager::configure(
   }
 }
 
-LoggerRepoPtr LoggerManager::getRepo() {
+size_t LoggerManager::addSink(SinkInterfacePtr&& sink) {
   if (repo_) {
-    return repo_;
+    return repo_->addSink(move(sink));
+  } else {
+    throw RepoNotSet();
+  }
+}
+
+void LoggerManager::removeSink(size_t id) {
+  if (repo_) {
+    return repo_->removeSink(id);
+  } else {
+    throw RepoNotSet();
+  }
+}
+
+const LoggerRepoInterface* LoggerManager::getRepo() {
+  if (repo_) {
+    return repo_.get();
   } else {
     throw RepoNotSet();
   }
@@ -96,6 +120,7 @@ LoggerRepoPtr LoggerManager::getRepo() {
 
 string LoggerManager::demangle(const type_info& type) {
   string type_name = type.name();
+#ifdef __GNUG__
   int status;
   char* demangled_name =
       abi::__cxa_demangle(type_name.c_str(), nullptr, nullptr, &status);
@@ -115,6 +140,7 @@ string LoggerManager::demangle(const type_info& type) {
     throw logic_error(
         "__cxa_demangle returned an unknown error code: " + to_string(status));
   }
+#endif
   return type_name;
 }
 

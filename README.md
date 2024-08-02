@@ -24,8 +24,7 @@ HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some f
 
 HaSLL - Hahn-Schickard Logging Library for Cpp (pronounced [hæs.əl](http://ipa-reader.xyz/?text=h%CA%8Cskl)) is a logger front-end with some filesystem management utilities.
 
-This project provides a generic logging interface with a default [SPD-Log](https://github.com/gabime/spdlog) based logger for users to use with an option to use custom logging mechanism implementations. For this reason, this project is split into two namespaces - HaSLI (Hahn-Schickard Logging Interface), which contains all of the interfaces that are used to interact with the library, and HaSLL (Hahn-Schickard Logging Library), which contains the base implementation of the interfaces.
-
+This project provides a generic logging interface with a default [SPD-Log](https://github.com/gabime/spdlog) based logger for users to use with an option to use custom logging mechanism implementations.
 # Conan Packaging
 
 This project is packaged with [Conan Package Manager](https://conan.io), the recipe can be found at [conan](conan/conanfile.py) directory. All dependencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributes/users to use the typical cmake workflow:
@@ -82,13 +81,13 @@ Various examples can be found under [Examples](sources/Example/Examples) directo
 LoggerManager::initialise("exampleConfig.json");
 auto logger = LoggerManager::registerLogger("YOUR_NEW_LOGER_NAME");
 
-logger->log(SeverityLevel::TRACE, "Welcome to a frontend for spdlog!");
-logger->log(SeverityLevel::ERROR, "Some error message with arg: {}", 1);
-logger->log(SeverityLevel::WARNING, "Easy padding in numbers like {:08d}", 12);
-logger->log(SeverityLevel::CRITICAL, "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}", 42);
-logger->log(SeverityLevel::INFO, "Support for floats {:03.2f}", 1.23456);
-logger->log(SeverityLevel::INFO, "Positional args are {1} {0}..", "too", "supported");
-logger->log(SeverityLevel::DEBUG, "{:<30}", "left aligned");
+logger->log(SeverityLevel::Trace, "Welcome to a frontend for spdlog!");
+logger->log(SeverityLevel::Error, "Some error message with arg: {}", 1);
+logger->log(SeverityLevel::Warning, "Easy padding in numbers like {:08d}", 12);
+logger->log(SeverityLevel::Critical, "Support for int: {0:d};  hex: {0:x};  oct: {0:o}; bin: {0:b}", 42);
+logger->log(SeverityLevel::Info, "Support for floats {:03.2f}", 1.23456);
+logger->log(SeverityLevel::Info, "Positional args are {1} {0}..", "too", "supported");
+logger->log(SeverityLevel::Debug, "{:<30}", "left aligned");
 ```
 
 ## Logging pattern format - SPD Logger Repository
@@ -180,16 +179,17 @@ This will generate html like documentation at `[PROJECT_ROOT]/docs/code_document
 * compiler with C++17 support
 * cmake 3.24.0 >= - build system generator, used by package generator as well
 * python3 - used by utilities and package generator
-* conan 2.0.10 - dependency handler/package generator, see [SSO Wiki](https://ssowiki.hsg.privat/en/Softwareentwicklung/Cpp/Conan_Package_Manager) for installation
+* conan 2.4.0 >= - dependency handler/package generator, see [SSO Wiki](https://ssowiki.hsg.privat/en/Softwareentwicklung/Cpp/Conan_Package_Manager) for installation
 
 ### Optional
 
+* ninja - build system (alternative to `make`)
 * clang-format 15.0.7 - to use formatting tools
 * clang-tidy 15.0.7 - to use static code analysis
 * lcov - to generate code coverage reports
 * valgrind - to run memory analysis
-* doxygen 1.9.8 - to generate documentation from code
-* plantuml 1.2023.10 - to generate UML diagrams in doxygen
+* doxygen 1.9.8 >= - to generate documentation from code
+* plantuml 1.2023.10 >= - to generate UML diagrams in doxygen
 
 ## Visual Studio Code Support
 

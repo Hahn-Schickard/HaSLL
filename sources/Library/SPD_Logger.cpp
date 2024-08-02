@@ -1,63 +1,80 @@
 #include "SPD_Logger.hpp"
 
 #include <algorithm>
-#include <iostream>
 #include <stdexcept>
-
-#ifdef ASYNC_LOGGING
-#include "spdlog/async.h"
-#include <mutex>
-std::mutex logger_mutex;
-#endif
+#include <vector>
 
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
-using namespace HaSLI;
+
+vector<SPD_Logger::SinkPtr> mapToVector(
+    const unordered_map<size_t, SPD_Logger::SinkPtr>& sinks_map) {
+  vector<SPD_Logger::SinkPtr> result;
+  transform(sinks_map.begin(),
+      sinks_map.end(),
+      std::back_inserter(result),
+      [](const auto& iter) { return iter.second; });
+  return result;
+}
 
 SPD_Logger::SPD_Logger(const string& name,
     Logger::Deregistrator deregistrator,
-    vector<shared_ptr<sinks::sink>> sinks)
+    const unordered_map<size_t, SinkPtr>& sinks_map)
     : Logger(name, deregistrator) {
   auto logger_name = getName();
+  auto sinks = mapToVector(sinks_map);
+  shared_ptr<spdlog::logger> logger;
 #ifdef ASYNC_LOGGING
-  logger_ = make_shared<async_logger>(logger_name,
+  logger = make_shared<async_logger>(logger_name,
       begin(sinks),
       end(sinks),
       thread_pool(),
       async_overflow_policy::block);
 #else
-  logger_ = make_shared<logger>(logger_name, begin(sinks), end(sinks));
+  logger = make_shared<logger>(logger_name, begin(sinks), end(sinks));
 #endif
-  try {
-    register_logger(logger_);
-  } catch (spdlog_ex const& e) {
-    cerr << e.what() << endl;
-  }
+  register_logger(logger);
+  logger_ = logger;
 }
 
 SPD_Logger::~SPD_Logger() {
   try {
-    logger_->info("Logger is deregistering");
-    logger_->flush();
+    if (auto logger = logger_.lock()) {
+      logger->info("Logger is deregistering");
+      logger->flush();
+    }
     spdlog::drop(getName());
   } catch (...) {
     // do not let any errors propagate out of the dtor
   }
 }
 
-void SPD_Logger::configure(SeverityLevel level) {
+void SPD_Logger::setLevel(SeverityLevel level) {
   try {
-    logger_->set_level(getLoggingLevel(level));
+    if (auto logger = logger_.lock()) {
+      logger->set_level(getLoggingLevel(level));
+    } else {
+      throw runtime_error("Could not change logging level for Logger " +
+          getName() + ". Internal SPD logger does not exist");
+    }
   } catch (...) {
     throw_with_nested(
-        runtime_error("Could not configure Logger implementation"));
+        runtime_error("Could not set logging level for spd logger"));
   }
 }
 
 void SPD_Logger::log(SeverityLevel level, const string& message) const {
+#ifdef ASYNC_LOGGING
+  ReadLock guard(mx_);
+#endif
   try {
-    logger_->log(getLoggingLevel(level), message);
+    if (auto logger = logger_.lock()) {
+      logger->log(getLoggingLevel(level), message);
+    } else {
+      throw runtime_error("Could not log a message to Logger " + getName() +
+          ". Internal SPD logger does not exist");
+    }
   } catch (...) {
     throw_with_nested(
         runtime_error("Logger implementation failed to log a message"));
@@ -65,8 +82,16 @@ void SPD_Logger::log(SeverityLevel level, const string& message) const {
 }
 
 void SPD_Logger::flush() const {
+#ifdef ASYNC_LOGGING
+  ReadLock guard(mx_);
+#endif
   try {
-    logger_->flush();
+    if (auto logger = logger_.lock()) {
+      logger->flush();
+    } else {
+      throw runtime_error("Could not flush Logger " + getName() +
+          ". Internal SPD logger does not exist");
+    }
   } catch (...) {
     throw_with_nested(
         runtime_error("Logger implementation failed to flush all messages"));
@@ -75,17 +100,27 @@ void SPD_Logger::flush() const {
 
 void SPD_Logger::addSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mutex);
+  WriteLock guard(mx_);
 #endif
-  logger_->sinks().push_back(sink);
+  if (auto logger = logger_.lock()) {
+    logger->sinks().push_back(sink);
+  } else {
+    throw runtime_error("Could not add a sink to Logger " + getName() +
+        ". Internal SPD logger does not exist");
+  }
 }
 
 void SPD_Logger::removeSink(const SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
-  lock_guard<mutex> guard(logger_mutex);
+  WriteLock guard(mx_);
 #endif
-  auto index = find(logger_->sinks().begin(), logger_->sinks().end(), sink);
-  if (index != logger_->sinks().end()) {
-    logger_->sinks().erase(index);
+  if (auto logger = logger_.lock()) {
+    auto index = find(logger->sinks().begin(), logger->sinks().end(), sink);
+    if (index != logger->sinks().end()) {
+      logger->sinks().erase(index);
+    }
+  } else {
+    throw runtime_error("Could not remove a sink from Logger " + getName() +
+        ". Internal SPD logger does not exist");
   }
 }

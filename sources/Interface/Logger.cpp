@@ -2,35 +2,8 @@
 
 #include <stdexcept>
 
-using namespace HaSLI;
+using namespace HaSLL;
 using namespace std;
-
-string HaSLI::toString(SeverityLevel level) {
-  switch (level) {
-  case SeverityLevel::TRACE: {
-    return "trace";
-  }
-  case SeverityLevel::DEBUG: {
-    return "debug";
-  }
-  case SeverityLevel::INFO: {
-    return "info";
-  }
-  case SeverityLevel::WARNING: {
-    return "warning";
-  }
-  case SeverityLevel::ERROR: {
-    return "error";
-  }
-  case SeverityLevel::CRITICAL: {
-    return "critical";
-  }
-  case SeverityLevel::OFF:
-  default: {
-    return "off";
-  }
-  }
-}
 
 // NOLINTNEXTLINE(modernize-pass-by-value)
 Logger::Logger(const string& name, Deregistrator deregistrator)
@@ -42,8 +15,8 @@ string Logger::getName() const { return name_; }
 
 void Logger::deregister() { deregistrate_(name_); }
 
-void Logger::configure(SeverityLevel) {
-  throw runtime_error("Called base implementation of Logger::configure");
+void Logger::setLevel(SeverityLevel) {
+  throw runtime_error("Called base implementation of Logger::setLevel");
 }
 
 void Logger::log(SeverityLevel, const string&) const {
@@ -55,25 +28,25 @@ void Logger::flush() const {
 }
 
 void Logger::critical(const string& message) const {
-  log(SeverityLevel::CRITICAL, message);
+  log(SeverityLevel::Critical, message);
 }
 
 void Logger::error(const string& message) const {
-  log(SeverityLevel::ERROR, message);
+  log(SeverityLevel::Error, message);
 }
 
 void Logger::warning(const string& message) const {
-  log(SeverityLevel::WARNING, message);
+  log(SeverityLevel::Warning, message);
 }
 
 void Logger::info(const string& message) const {
-  log(SeverityLevel::INFO, message);
+  log(SeverityLevel::Info, message);
 }
 
 void Logger::debug(const string& message) const {
-  log(SeverityLevel::DEBUG, message);
+  log(SeverityLevel::Debug, message);
 }
 
 void Logger::trace(const string& message) const {
-  log(SeverityLevel::TRACE, message);
+  log(SeverityLevel::Trace, message);
 }
