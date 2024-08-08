@@ -54,6 +54,10 @@ if(ENABLE_ASYNC_LOGGING)
 endif()
 #@- ========================= END OF USER CONFIGURATION ============================
 
+if(CMAKE_CONAN)
+    include(${CMAKE_BINARY_DIR}/conan/build/${CMAKE_BUILD_TYPE}/generators/conan_toolchain.cmake)
+endif()
+
 add_subdirectory(sources)
 if(RUN_TESTS)
         enable_testing()
