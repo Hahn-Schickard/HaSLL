@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.6) 
 
+#@+ ======================== User MODULE NAME configuration ============================
 set(THIS SPD_Repo)
+#@- =========================== END OF USER CONFIGURATION ===============================
+
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND THIS_INCLUDES_DIRS
@@ -18,6 +21,7 @@ target_sources(${MODULE_NAME} PRIVATE
                        ${sources_list}
 )
 
+#@+ ======================== User DEPENDENCIES configuration ============================
 target_link_libraries(${MODULE_NAME} PUBLIC                                                        
                               ${PROJECT_NAME}_Interface
                               PRIVATE
@@ -33,6 +37,7 @@ if(ENABLE_ASYNC_LOGGING)
     )
     add_compile_definitions(ASYNC_LOGGING)
 endif()
+#@- =========================== END OF USER CONFIGURATION ===============================
 
 target_compile_features(${MODULE_NAME} PUBLIC cxx_std_17)
 

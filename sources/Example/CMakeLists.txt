@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.21) 
 
+#@+ ======================== User MODULE NAME configuration ============================
 set(THIS Example)
+#@- =========================== END OF USER CONFIGURATION ===============================
+
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND PUBLIC_INCLUDES_DIRS
@@ -17,6 +20,7 @@ target_sources(${MODULE_NAME} PRIVATE
                        ${examples_list}
 )
 
+#@+ ======================== User DEPENDENCIES configuration ============================
 target_link_libraries(${MODULE_NAME} PRIVATE 
                               ${PROJECT_NAME}_SPD_Repo
 )
@@ -27,6 +31,7 @@ if(ENABLE_ASYNC_LOGGING)
                                   Threads::Threads
     )
 endif()
+#@- =========================== END OF USER CONFIGURATION ===============================
 
 if(NOT SET_CONFIG_FILEPATH STREQUAL "")
         add_compile_definitions(CONFIG_PATH="${SET_CONFIG_FILEPATH}")

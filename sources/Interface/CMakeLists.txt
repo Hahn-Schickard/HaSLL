@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.6) 
 
+#@+ ======================== User MODULE NAME configuration ============================
 set(THIS Interface)
+#@- =========================== END OF USER CONFIGURATION ===============================
+
 set(MODULE_NAME ${PROJECT_NAME}_${THIS})
 
 list(APPEND THIS_INCLUDES_DIRS
@@ -18,6 +21,7 @@ target_sources(${MODULE_NAME} PRIVATE
                               ${sources_list}
 )
 
+#@+ ======================== User DEPENDENCIES configuration ============================
 target_link_libraries(${MODULE_NAME} PUBLIC 
                                      fmt::fmt-header-only
 )
@@ -27,6 +31,7 @@ if(ENABLE_ASYNC_LOGGING)
                           Threadsafe_Containers::Threadsafe_Containers
     )
 endif()
+#@- =========================== END OF USER CONFIGURATION ===============================
 
 target_include_directories(${MODULE_NAME} INTERFACE
                            $<BUILD_INTERFACE:${INCLUDES_DIR}>
