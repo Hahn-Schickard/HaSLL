@@ -58,9 +58,13 @@ struct LoggerManager {
   static void initialise(LoggerRepoPtr&& repo);
 
   /**
-   * @brief Destroys the internal logger repository. This call does not destroy
-   * any of the registered loggers.
+   * @brief Destroys the internal logger repository and any owned logger 
+   * implementations. 
    *
+   * All existing HasLL::LoggerPtr instances will still be valid, but will no
+   * longer log any messages AND will throw std::runtime_error on new calls. 
+   * No new HasLL::LoggerPtr will be created with registerLogger() calls and 
+   * all new calls will throw RepoNotSet exception.
    */
   static void terminate();
 
