@@ -46,7 +46,7 @@ struct SPD_Logger : Logger {
       Deregistrator deregistrator,
       const std::unordered_map<size_t, SinkPtr>& sinks_map);
 
-  ~SPD_Logger();
+  ~SPD_Logger() override;
 
   /**
    * @brief Logger::setLevel(SeverityLevel) implementation
