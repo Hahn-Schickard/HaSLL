@@ -1,4 +1,22 @@
 # Changelog
+# [0.4.1] - 2025.02.18
+### 
+ - override specifier to ` ~SPD_LoggerRepository()`
+ - final specifier to virtual Example methods
+
+### Changed 
+ - `Logger::Deregistrator` typedef into `std::function` alias
+ - `Logger(const std::string& name, Deregistrator deregistrator)` into `Logger(const std::string& name, const Deregistrator& deregistrator)`
+ - `Logger::deregister()` to be const
+ - `LoggerPtr LoggerRepoInterface::registerLogger(const std::string&, Logger::Deregistrator)` into `LoggerPtr LoggerRepoInterface::registerLogger(const std::string&, const Logger::Deregistrator&)`
+ - `DIR_SPECIFIER` macro in sources/Library/SPD_LoggerRepository.cpp to `constexpr std::string_view`
+ - `SPD_LoggerRepository::deregisterLogger(const string&)`, `SPD_LoggerRepository::addSink(SinkInterfacePtr&&)`, `SPD_LoggerRepository::removeSink(size_t)`, `SPD_LoggerRepository::getLogger(const string&)`, `SPD_LoggerRepository::getLoggers()`  to use `scoped_lock` instead of `lock_guard<mutex>`
+ - `SPD_Sink(const std::string&, Sinker, Flusher)` to `SPD_Sink(const std::string&, const Sinker&, const Flusher&)`
+ - `RepoNotSet(const std::string&)`, `SinkInterface(const std::string&)`, `SPD_LoggerRepository(const SPD_Configuration&)`, `SPD_LoggerRepository(const std::string&)`, `CustomSink_Example(const std::string&)`, `GlobalPattern_Example(const LoggerPtr&)`, `TestRAIIClass(int)` ctors to use explicit specifier
+
+### Removed 
+ - `Logger(const Logger&)` ctor
+
 # [0.4.0] - 2024.08.02
 ### Added 
  - windows support 
