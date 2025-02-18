@@ -108,7 +108,7 @@ SPD_LoggerRepository::SPD_LoggerRepository(const SPD_Configuration& config) {
     global_level_ = config.getLoggingLevel();
     spdlog::set_level(getLoggingLevel(global_level_));
     spdlog::set_pattern(config.getLoggingPattern());
-  } catch (exception const& e) {
+  } catch (const exception& e) {
     throw runtime_error(e.what());
   }
 }
