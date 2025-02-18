@@ -13,7 +13,7 @@ Logger::~Logger() { deregister(); }
 
 string Logger::getName() const { return name_; }
 
-void Logger::deregister() { deregistrate_(name_); }
+void Logger::deregister() const { deregistrate_(name_); }
 
 void Logger::setLevel(SeverityLevel) {
   throw runtime_error("Called base implementation of Logger::setLevel");

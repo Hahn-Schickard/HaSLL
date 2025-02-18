@@ -47,7 +47,7 @@ struct Logger {
    * @brief Removes this logger from the global logger registry
    *
    */
-  void deregister();
+  void deregister() const;
 
   /**
    * @brief Configures the logging level for this instance

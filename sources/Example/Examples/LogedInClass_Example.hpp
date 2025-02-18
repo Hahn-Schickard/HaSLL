@@ -25,7 +25,7 @@ public:
         std::string(__func__));
   }
 
-  void doSomeStuff() {
+  void doSomeStuff() const {
     logger_->log(SeverityLevel::Debug,
         "Dont forget to save the logger as a shared_ptr<>! Doing so "
         "will save the you the hassle of getting it from the logger "

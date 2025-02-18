@@ -20,7 +20,7 @@ public:
   TestRAIIClass(const TestRAIIClass&) = delete;
   TestRAIIClass& operator=(TestRAIIClass&) = delete;
 
-  void doStuff() {
+  void doStuff() const {
     logger_->log(
         SeverityLevel::Info, "Some stuff was done {} times!", variable_);
   }
