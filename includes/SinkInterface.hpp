@@ -10,7 +10,7 @@ namespace HaSLL {
 struct SinkInterface {
   SinkInterface() = default;
 
-  SinkInterface(const std::string& pattern) : pattern_(pattern) {}
+  explicit SinkInterface(const std::string& pattern) : pattern_(pattern) {}
 
   SinkInterface(const SinkInterface&) = default;
 

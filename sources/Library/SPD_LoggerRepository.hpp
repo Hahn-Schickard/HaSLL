@@ -75,7 +75,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * @param configuration
    * @return SPD_LoggerRepository&
    */
-  SPD_LoggerRepository(const SPD_Configuration& config);
+  explicit SPD_LoggerRepository(const SPD_Configuration& config);
 
   /**
    * @brief Tries to deserialize a file from a given filepath and initialize the
@@ -83,7 +83,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    *
    * @return SPD_LoggerRepository&
    */
-  SPD_LoggerRepository(const std::string& filepath);
+  explicit SPD_LoggerRepository(const std::string& filepath);
 
   /**
    * @brief Destroy the SPD_Logger Repository object and clean up the SPD_Logger

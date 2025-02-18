@@ -9,7 +9,7 @@
 namespace HaSLL {
 class TestRAIIClass {
 public:
-  TestRAIIClass(int variable)
+  explicit TestRAIIClass(int variable)
       : logger_(LoggerManager::registerTypedLogger(this)), variable_(variable) {
     logger_->log(SeverityLevel::Info,
         "You can also use templated "

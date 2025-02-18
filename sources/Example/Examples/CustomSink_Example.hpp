@@ -11,7 +11,7 @@
 namespace HaSLL {
 
 struct CustomSink : public SinkInterface {
-  CustomSink(const std::string& pattern) : SinkInterface(pattern) {}
+  using SinkInterface::SinkInterface;
 
   void sink_it(const std::string& msg, SeverityLevel level) override {
     if (level == SeverityLevel::Error || level == SeverityLevel::Critical) {
@@ -28,7 +28,7 @@ struct CustomSink : public SinkInterface {
 };
 
 struct CustomSink_Example : ExampleInterface {
-  CustomSink_Example(const std::string& pattern) : pattern_(pattern) {}
+  explicit CustomSink_Example(const std::string& pattern) : pattern_(pattern) {}
 
   void run() {
     LoggerManager::addSink(std::make_unique<CustomSink>(pattern_));

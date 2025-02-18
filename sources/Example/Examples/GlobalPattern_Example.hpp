@@ -10,7 +10,7 @@
 
 namespace HaSLL {
 struct GlobalPattern_Example : ExampleInterface {
-  GlobalPattern_Example(LoggerPtr some_external_logger)
+  explicit GlobalPattern_Example(LoggerPtr some_external_logger)
       : logger(LoggerManager::registerTypedLogger(this)),
         external_logger(some_external_logger) {}
 
