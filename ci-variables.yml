@@ -3,4 +3,4 @@ variables:
  EXE_DIR: "build/sources/Example"
  EXE_TARGET: "${EXE_DIR}/HaSLL_Example"
  EXE_TARGET_ARGS: ""
- TEST_RUNNER_TARGET: ""
+ TEST_RUNNER_TARGET: "build/unit_tests/Unit_Tests_Runner"
