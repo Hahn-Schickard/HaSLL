@@ -47,7 +47,7 @@ int main() {
           "understand and structured explanation.");
 
       for (; !examples_queue.empty(); examples_queue.pop()) {
-        auto example = examples_queue.front();
+        const auto& example = examples_queue.front();
         example->run();
       }
 
