@@ -59,9 +59,9 @@ struct LoggedInClass_Example : ExampleInterface {
     try {
       LoggerManager::getLogger("ExampleLoggbableClass");
       logger->critical("This should never be logged!");
-    } catch (const std::out_of_range& ex) {
+    } catch (const std::out_of_range&) {
       logger->info("ExampleLoggableClass was automatically cleaned-up!");
-    } catch (const std::exception& ex) {
+    } catch (const std::exception&) {
       logger->critical("Oh no, something bad has happened!");
     }
   }
