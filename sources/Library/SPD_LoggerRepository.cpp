@@ -9,16 +9,17 @@
 #include <filesystem>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 
 #ifdef __unix__
 #include <sys/stat.h>
 #include <unistd.h>
-#define DIR_SPECIFIER "/"
+constexpr std::string_view DIR_SPECIFIER = "/";
 #elif defined(_WIN32) || defined(WIN32)
 #include <algorithm>
 #include <cstdio>
 #include <windows.h>
-#define DIR_SPECIFIER "\\"
+constexpr std::string_view DIR_SPECIFIER = "\\";
 #endif
 
 using namespace std;
