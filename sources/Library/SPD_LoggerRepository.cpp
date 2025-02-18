@@ -249,8 +249,8 @@ LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
 SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
   scoped_lock guard(mx_);
   SPD_LoggerRepository::LoggerMap result;
-  for (const auto& logger_pair : loggers_) {
-    result.emplace(logger_pair.first, logger_pair.second);
+  for (const auto& [name, logger] : loggers_) {
+    result.emplace(name, logger);
   }
   return result;
 }
