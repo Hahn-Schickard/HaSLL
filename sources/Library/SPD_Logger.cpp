@@ -45,7 +45,7 @@ SPD_Logger::~SPD_Logger() {
       logger->flush();
     }
     spdlog::drop(getName());
-  } catch (...) {
+  } catch (...) { // NOLINT(bugprone-empty-catch)
     // do not let any errors propagate out of the dtor
   }
 }

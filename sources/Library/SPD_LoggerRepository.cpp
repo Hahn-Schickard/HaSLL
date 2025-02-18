@@ -125,7 +125,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
     sinks_.clear();
     spdlog::shutdown();
     custom_sinks_.clear();
-  } catch (...) {
+  } catch (...) { // NOLINT(bugprone-empty-catch)
     // something bad happened, most likely a segfault
     // It usually occurs on windows machines for spdlog library
     // Possible cause for this might be that

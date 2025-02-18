@@ -29,7 +29,7 @@ void LoggerManager::initialise(LoggerRepoPtr&& repo) {
 void LoggerManager::terminate() {
   try {
     repo_.reset();
-  } catch (...) {
+  } catch (...) { // NOLINT(bugprone-empty-catch)
     // do not let any error propagate out of the dtor
   }
 }
@@ -47,7 +47,7 @@ void LoggerManager::deregisterLogger(const string& name) {
   if (repo_) {
     try {
       repo_->deregisterLogger(name);
-    } catch (...) {
+    } catch (...) { // NOLINT(bugprone-empty-catch)
       // catch and surpress ALL throws
     }
   }
