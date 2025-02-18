@@ -12,9 +12,11 @@
 #define __HASLL_SPD_SINK_HPP
 
 #include "SPD_SeverityLevel.hpp"
+#include "spdlog/details/null_mutex.h"
 #include "spdlog/sinks/base_sink.h"
 
 #include <functional>
+#include <mutex>
 #include <string>
 
 namespace HaSLL {
@@ -64,8 +66,6 @@ private:
   Flusher flusher_;
 };
 
-#include "spdlog/details/null_mutex.h"
-#include <mutex>
 using SPD_Sink_mt = SPD_Sink<std::mutex>;
 using SPD_Sink_st = SPD_Sink<spdlog::details::null_mutex>;
 } // namespace HaSLL
