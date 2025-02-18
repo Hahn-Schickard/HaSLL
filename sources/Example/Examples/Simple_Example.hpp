@@ -9,8 +9,6 @@
 namespace HaSLL {
 
 struct Simple_Example : ExampleInterface {
-  Simple_Example() {}
-
   ~Simple_Example() final {
     // You can explicitly deregister a logger, however, it is not necessary if
     // you solely own the logger ptr
