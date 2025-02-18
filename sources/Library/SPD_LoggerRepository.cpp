@@ -22,13 +22,13 @@ constexpr std::string_view DIR_SPECIFIER = "/";
 constexpr std::string_view DIR_SPECIFIER = "\\";
 #endif
 
-using namespace std;
-using namespace spdlog;
-using namespace HaSLL;
-
 #ifdef ASYNC_LOGGING
 #include "spdlog/async.h"
 #endif
+
+using namespace std;
+using namespace spdlog;
+using namespace HaSLL;
 
 string formatPath(const char* file_path) {
 #ifdef __unix__
