@@ -104,7 +104,7 @@ size_t LoggerManager::addSink(SinkInterfacePtr&& sink) {
 
 void LoggerManager::removeSink(size_t id) {
   if (repo_) {
-    return repo_->removeSink(id);
+    repo_->removeSink(id);
   } else {
     throw RepoNotSet();
   }
