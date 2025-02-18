@@ -31,7 +31,7 @@ namespace HaSLL {
  *
  */
 struct Logger {
-  typedef void (*Deregistrator)(const std::string&);
+  using Deregistrator = std::function<void(const std::string&)>;
 
   Logger(const std::string& name, Deregistrator deregistrator);
   virtual ~Logger();
