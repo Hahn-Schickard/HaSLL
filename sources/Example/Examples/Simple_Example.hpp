@@ -9,7 +9,7 @@
 namespace HaSLL {
 
 struct Simple_Example : ExampleInterface {
-  Simple_Example() : logger(LoggerManager::registerLogger("Simple_Example")) {}
+  Simple_Example() {}
 
   ~Simple_Example() final {
     // You can explicitly deregister a logger, however, it is not necessary if
@@ -43,7 +43,7 @@ struct Simple_Example : ExampleInterface {
   }
 
 private:
-  LoggerPtr logger;
+  LoggerPtr logger = LoggerManager::registerLogger("Simple_Example");
 };
 } // namespace HaSLL
 #endif //__HASLL_LOGGER_SIMPLE_EXAMPLE_HPP
