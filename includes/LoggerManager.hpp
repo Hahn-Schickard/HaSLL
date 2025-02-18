@@ -69,9 +69,9 @@ struct LoggerManager {
   static void terminate();
 
   ///@cond
-  LoggerManager(const LoggerManager &) = delete;
+  LoggerManager(const LoggerManager&) = delete;
   LoggerManager(LoggerManager&&) = delete;
-  LoggerManager& operator=(const LoggerManager &) = delete;
+  LoggerManager& operator=(const LoggerManager&) = delete;
   LoggerManager& operator=(LoggerManager&&) = delete;
   ///@endcond
 
