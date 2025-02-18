@@ -177,7 +177,7 @@ LoggerPtr SPD_LoggerRepository::registerLogger(
 }
 
 void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
-  lock_guard<mutex> guard(mx_);
+  scoped_lock guard(mx_);
   if (loggers_.erase(logger_name) == 0) {
     throw out_of_range("Failed to deregister logger. SPD Logger " +
         logger_name + " does not exist");
@@ -185,7 +185,7 @@ void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
 }
 
 size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
-  lock_guard<mutex> guard(sink_mx_);
+  scoped_lock guard(sink_mx_);
 
 #ifdef ASYNC_LOGGING
   auto spd_sink = std::make_shared<SPD_Sink_mt>(sink->pattern(),
@@ -216,7 +216,7 @@ size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
 }
 
 void SPD_LoggerRepository::removeSink(size_t sink_id) {
-  lock_guard<mutex> guard(sink_mx_);
+  scoped_lock guard(sink_mx_);
   if (auto index = sinks_.find(sink_id); index != sinks_.end()) {
     auto sink = index->second;
     for (const auto& logger_pair : loggers_) {
@@ -232,7 +232,7 @@ void SPD_LoggerRepository::removeSink(size_t sink_id) {
 }
 
 LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
-  lock_guard<mutex> guard(mx_);
+  scoped_lock guard(mx_);
   if (loggers_.find(logger_name) != loggers_.end()) {
     if (auto logger = loggers_.at(logger_name).lock()) {
       return logger;
@@ -247,7 +247,7 @@ LoggerPtr SPD_LoggerRepository::getLogger(const string& logger_name) {
 }
 
 SPD_LoggerRepository::LoggerMap SPD_LoggerRepository::getLoggers() {
-  lock_guard<mutex> guard(mx_);
+  scoped_lock guard(mx_);
   SPD_LoggerRepository::LoggerMap result;
   for (const auto& logger_pair : loggers_) {
     result.emplace(logger_pair.first, logger_pair.second);
