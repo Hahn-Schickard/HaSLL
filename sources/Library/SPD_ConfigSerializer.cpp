@@ -46,7 +46,7 @@ void from_json(const json& j, SPD_Configuration& config) {
       thread_count,
       file_count,
       file_size,
-      flush_period);
+      static_cast<uint16_t>(flush_period));
 }
 
 } // namespace nlohmann
