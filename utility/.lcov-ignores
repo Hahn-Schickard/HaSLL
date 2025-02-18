@@ -2,3 +2,4 @@
 *.conan/*
 *.conan2/*
 */Example/*
+*/unit_tests/*
