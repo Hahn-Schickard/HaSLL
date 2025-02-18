@@ -37,6 +37,7 @@ inline spdlog::level::level_enum getLoggingLevel(SeverityLevel level) {
   case SeverityLevel::Warning:
     return spdlog::level::warn;
   case SeverityLevel::Off:
+    [[fallthrough]];
   default:
     return spdlog::level::off;
   }
