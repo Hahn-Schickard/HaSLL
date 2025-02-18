@@ -11,6 +11,10 @@
 #include <stdexcept>
 #include <string_view>
 
+#ifdef ASYNC_LOGGING
+#include "spdlog/async.h"
+#endif
+
 #ifdef __unix__
 #include <sys/stat.h>
 #include <unistd.h>
@@ -20,10 +24,6 @@ constexpr std::string_view DIR_SPECIFIER = "/";
 #include <cstdio>
 #include <windows.h>
 constexpr std::string_view DIR_SPECIFIER = "\\";
-#endif
-
-#ifdef ASYNC_LOGGING
-#include "spdlog/async.h"
 #endif
 
 using namespace std;
