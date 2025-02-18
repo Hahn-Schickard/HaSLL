@@ -50,7 +50,7 @@ struct LoggedInClass_Example : ExampleInterface {
 
   LoggedInClass_Example() : logger(LoggerManager::registerTypedLogger(this)) {}
 
-  void run() {
+  void run() final {
     {
       auto* example = new ExampleLoggableClass();
       example->doSomeStuff();

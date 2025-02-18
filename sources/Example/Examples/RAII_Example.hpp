@@ -31,7 +31,7 @@ private:
 };
 
 struct RAII_Example : ExampleInterface {
-  void run() {
+  void run() final {
     TestRAIIClass test(10);
     test.doStuff();
   }

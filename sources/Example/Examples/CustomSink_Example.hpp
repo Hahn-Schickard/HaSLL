@@ -13,7 +13,7 @@ namespace HaSLL {
 struct CustomSink : public SinkInterface {
   using SinkInterface::SinkInterface;
 
-  void sink_it(const std::string& msg, SeverityLevel level) override {
+  void sink_it(const std::string& msg, SeverityLevel level) final {
     if (level == SeverityLevel::Error || level == SeverityLevel::Critical) {
       // @attention It is not a good idea to use a cout/cerr stream in Custom
       // sink implementations, since these streams are used when Log to Standard
@@ -24,13 +24,13 @@ struct CustomSink : public SinkInterface {
     }
   }
 
-  void flush_it() override { std::cerr << std::flush; }
+  void flush_it() final { std::cerr << std::flush; }
 };
 
 struct CustomSink_Example : ExampleInterface {
   explicit CustomSink_Example(const std::string& pattern) : pattern_(pattern) {}
 
-  void run() {
+  void run() final {
     LoggerManager::addSink(std::make_unique<CustomSink>(pattern_));
     auto logger = LoggerManager::registerLogger("CustomSink_Example");
     logger->error("Log something on error level");

@@ -14,9 +14,9 @@ struct GlobalPattern_Example : ExampleInterface {
       : logger(LoggerManager::registerTypedLogger(this)),
         external_logger(some_external_logger) {}
 
-  ~GlobalPattern_Example() { logger->deregister(); }
+  ~GlobalPattern_Example() final { logger->deregister(); }
 
-  void run() {
+  void run() final {
     logger->log(SeverityLevel::Info,
         "We can even change global logging pattern at runtime!");
 

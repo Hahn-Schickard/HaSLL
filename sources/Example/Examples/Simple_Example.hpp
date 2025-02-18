@@ -11,13 +11,13 @@ namespace HaSLL {
 struct Simple_Example : ExampleInterface {
   Simple_Example() : logger(LoggerManager::registerLogger("Simple_Example")) {}
 
-  ~Simple_Example() {
+  ~Simple_Example() final {
     // You can explicitly deregister a logger, however, it is not necessary if
     // you solely own the logger ptr
     logger->deregister();
   }
 
-  void run() {
+  void run() final {
     logger->log(SeverityLevel::Debug,
         "Take note! Severity level defaults to Debug level, thus lower "
         "levels will not be logged!");
