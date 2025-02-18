@@ -46,8 +46,9 @@ struct SPD_Sink : public spdlog::sinks::base_sink<Mutex> {
    * @param flusher - function pointer to stream flushing function (for
    * example std::cout << std::flush();)
    */
-  SPD_Sink(
-      const std::string& formatting_pattern, Sinker sinker, Flusher flusher)
+  SPD_Sink(const std::string& formatting_pattern,
+      const Sinker& sinker,
+      const Flusher& flusher)
       : sinker_(sinker), flusher_(flusher) {
     this->set_pattern(formatting_pattern);
   }

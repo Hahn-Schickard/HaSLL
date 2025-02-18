@@ -97,7 +97,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
   void removeSink(size_t sink_id) override;
 
   LoggerPtr registerLogger(const std::string& logger_name,
-      Logger::Deregistrator deregistrator) override;
+      const Logger::Deregistrator& deregistrator) override;
 
   void deregisterLogger(const std::string& logger_name) override;
 
@@ -111,7 +111,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
 
 private:
   SPD_LoggerPtr makeLogger(
-      const std::string& name, Logger::Deregistrator deregistrator);
+      const std::string& name, const Logger::Deregistrator& deregistrator);
 
   std::unordered_map<size_t, SPD_Logger::SinkPtr> sinks_;
   std::unordered_map<size_t, SinkInterfacePtr> custom_sinks_;

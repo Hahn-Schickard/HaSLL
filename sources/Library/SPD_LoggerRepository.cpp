@@ -138,7 +138,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
 }
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
-    const string& name, Logger::Deregistrator deregistrator) {
+    const string& name, const Logger::Deregistrator& deregistrator) {
 #ifdef ASYNC_LOGGING
   return Threadsafe::MutexSharedPtr<SPD_Logger>::make(
       name, deregistrator, sinks_);
@@ -148,7 +148,7 @@ SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
 }
 
 LoggerPtr SPD_LoggerRepository::registerLogger(
-    const string& logger_name, Logger::Deregistrator deregistrator) {
+    const string& logger_name, const Logger::Deregistrator& deregistrator) {
   auto it = loggers_.find(logger_name);
   if (it == loggers_.end()) {
     auto logger = makeLogger(logger_name, deregistrator);

@@ -43,7 +43,7 @@ struct SPD_Logger : Logger {
    * @param logger_name
    */
   SPD_Logger(const std::string& logger_name,
-      Deregistrator deregistrator,
+      const Deregistrator& deregistrator,
       const std::unordered_map<size_t, SinkPtr>& sinks_map);
 
   ~SPD_Logger() override;

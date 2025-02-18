@@ -48,7 +48,8 @@ struct LoggerRepoInterface {
    *
    * @return LoggerPtr
    */
-  virtual LoggerPtr registerLogger(const std::string&, Logger::Deregistrator);
+  virtual LoggerPtr registerLogger(
+      const std::string&, const Logger::Deregistrator&);
 
   /**
    * @brief Remove a logger with a given name from the global registry

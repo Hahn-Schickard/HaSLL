@@ -6,7 +6,7 @@ using namespace HaSLL;
 using namespace std;
 
 // NOLINTNEXTLINE(modernize-pass-by-value)
-Logger::Logger(const string& name, Deregistrator deregistrator)
+Logger::Logger(const string& name, const Deregistrator& deregistrator)
     : name_(name), deregistrate_(deregistrator) {}
 
 Logger::~Logger() { deregister(); }

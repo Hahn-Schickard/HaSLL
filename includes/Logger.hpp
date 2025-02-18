@@ -33,8 +33,13 @@ namespace HaSLL {
 struct Logger {
   using Deregistrator = std::function<void(const std::string&)>;
 
-  Logger(const std::string& name, Deregistrator deregistrator);
+  Logger(const Logger&) = delete;
+
+  Logger(const std::string& name, const Deregistrator& deregistrator);
+
   virtual ~Logger();
+
+  Logger& operator=(const Logger&) = delete;
 
   /**
    * @brief Returns the name of this logger

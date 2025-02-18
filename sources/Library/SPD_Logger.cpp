@@ -19,7 +19,7 @@ vector<SPD_Logger::SinkPtr> mapToVector(
 }
 
 SPD_Logger::SPD_Logger(const string& name,
-    Logger::Deregistrator deregistrator,
+    const Logger::Deregistrator& deregistrator,
     const unordered_map<size_t, SinkPtr>& sinks_map)
     : Logger(name, deregistrator) {
   auto logger_name = getName();
