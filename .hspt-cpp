@@ -1,6 +1,6 @@
 {
     "project_template": "cpp",
-    "project_template_version": "0.2.10",
+    "project_template_version": "0.2.11",
     "project_name_long": "Hahn-Schickard Logging Library for Cpp",
     "project_name_short": "HaSLL",
     "project_description": "HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation.",
