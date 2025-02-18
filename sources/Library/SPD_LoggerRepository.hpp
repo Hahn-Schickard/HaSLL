@@ -90,7 +90,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    * registry
    *
    */
-  ~SPD_LoggerRepository();
+  ~SPD_LoggerRepository() override;
 
   size_t addSink(SinkInterfacePtr&& sink) override;
 
