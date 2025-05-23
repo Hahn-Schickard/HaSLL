@@ -35,7 +35,7 @@ include(compiler_settings)
 
 #@+ ====================== User CMAKE_OPTIONS configuration ========================
 # User defined options and cmake variables are set here
-set(ENABLE_ASYNC_LOGGING OFF CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
+set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
 
 if(ENABLE_ASYNC_LOGGING)
