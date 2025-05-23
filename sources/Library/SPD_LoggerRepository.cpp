@@ -139,12 +139,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
 
 SPD_LoggerPtr SPD_LoggerRepository::makeLogger(
     const string& name, const Logger::Deregistrator& deregistrator) {
-#ifdef ASYNC_LOGGING
-  return Threadsafe::MutexSharedPtr<SPD_Logger>::make(
-      name, deregistrator, sinks_);
-#else
   return make_shared<SPD_Logger>(name, deregistrator, sinks_);
-#endif
 }
 
 LoggerPtr SPD_LoggerRepository::registerLogger(
