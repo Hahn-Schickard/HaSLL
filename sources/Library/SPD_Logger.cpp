@@ -26,13 +26,13 @@ SPD_Logger::SPD_Logger(const string& name,
   auto sinks = mapToVector(sinks_map);
   shared_ptr<spdlog::logger> logger;
 #ifdef ASYNC_LOGGING
-  logger = make_shared<async_logger>(logger_name,
+  logger = create<async_logger>(logger_name,
       begin(sinks),
       end(sinks),
       thread_pool(),
       async_overflow_policy::block);
 #else
-  logger = make_shared<logger>(logger_name, begin(sinks), end(sinks));
+  logger = create<logger>(logger_name, begin(sinks), end(sinks));
 #endif
   register_logger(logger);
   logger_ = logger;
