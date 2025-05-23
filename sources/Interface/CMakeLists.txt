@@ -26,11 +26,6 @@ target_link_libraries(${MODULE_NAME} PUBLIC
                                      fmt::fmt-header-only
 )
 
-if(ENABLE_ASYNC_LOGGING)
-    target_link_libraries(${MODULE_NAME} PUBLIC 
-                          Threadsafe_Containers::Threadsafe_Containers
-    )
-endif()
 #@- =========================== END OF USER CONFIGURATION ===============================
 
 target_include_directories(${MODULE_NAME} INTERFACE

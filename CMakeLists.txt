@@ -37,6 +37,10 @@ include(compiler_settings)
 # User defined options and cmake variables are set here
 set(ENABLE_ASYNC_LOGGING ON CACHE BOOL "Enables fully asynchornos, logging in blocking mode on full queue")
 set(SET_CONFIG_FILEPATH "../config/loggerConfig.json" CACHE STRING "Sets the path to the logger configuration file.")
+
+if(ENABLE_ASYNC_LOGGING)
+    add_compile_definitions(ASYNC_LOGGING)
+endif()
 #@- ===================== END OF USER CONFIGURATION ================================
 
 #@+ ==================== User CMAKE_INCLUDES configuration =======================
@@ -51,9 +55,6 @@ find_package(spdlog REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(Threads REQUIRED)
 
-if(ENABLE_ASYNC_LOGGING)
-        find_package(Threadsafe_Containers REQUIRED)
-endif()
 #@- ========================= END OF USER CONFIGURATION ============================
 
 if(CMAKE_CONAN)

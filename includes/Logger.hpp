@@ -11,10 +11,6 @@
 #ifndef __HASLL_LOGGER_INTERFACE_HPP
 #define __HASLL_LOGGER_INTERFACE_HPP
 
-#ifdef ASYNC_LOGGING
-#include "Threadsafe_Containers/SharedPtr.hpp"
-#endif
-
 #include "SeverityLevel.hpp"
 
 #include <fmt/core.h>
@@ -333,11 +329,7 @@ private:
   Deregistrator deregistrate_;
 };
 
-#ifdef ASYNC_LOGGING
-using LoggerPtr = Threadsafe::MutexSharedPtr<Logger>;
-#else
 using LoggerPtr = std::shared_ptr<Logger>;
-#endif
 } // namespace HaSLL
 
 #endif //__HASLL_LOGGER_INTERFACE_HPP

@@ -32,7 +32,7 @@ SPD_Logger::SPD_Logger(const string& name,
       thread_pool(),
       async_overflow_policy::block);
 #else
-  logger = make_shared<logger>(logger_name, begin(sinks), end(sinks));
+  logger = make_shared<spdlog::logger>(logger_name, begin(sinks), end(sinks));
 #endif
   register_logger(logger);
   logger_ = logger;
