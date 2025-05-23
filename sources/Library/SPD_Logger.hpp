@@ -16,7 +16,6 @@
 #include "spdlog/spdlog.h"
 
 #ifdef ASYNC_LOGGING
-#include "Threadsafe_Containers/SharedPtr.hpp"
 #include "spdlog/async.h"
 #include <shared_mutex>
 #endif

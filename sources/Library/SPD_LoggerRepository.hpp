@@ -16,10 +16,6 @@
 #include "SPD_Logger.hpp"
 #include "SPD_SeverityLevel.hpp"
 
-#ifdef ASYNC_LOGGING
-#include "Threadsafe_Containers/SharedPtr.hpp"
-#endif
-
 #include <memory>
 #include <mutex>
 #include <string>

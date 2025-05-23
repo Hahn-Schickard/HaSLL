@@ -51,9 +51,6 @@ find_package(spdlog REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(Threads REQUIRED)
 
-if(ENABLE_ASYNC_LOGGING)
-        find_package(Threadsafe_Containers REQUIRED)
-endif()
 #@- ========================= END OF USER CONFIGURATION ============================
 
 if(CMAKE_CONAN)

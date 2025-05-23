@@ -11,10 +11,6 @@
 #ifndef __HASLL_LOGGER_INTERFACE_HPP
 #define __HASLL_LOGGER_INTERFACE_HPP
 
-#ifdef ASYNC_LOGGING
-#include "Threadsafe_Containers/SharedPtr.hpp"
-#endif
-
 #include "SeverityLevel.hpp"
 
 #include <fmt/core.h>

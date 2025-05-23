@@ -14,10 +14,6 @@
 #include "Logger.hpp"
 #include "SinkInterface.hpp"
 
-#ifdef ASYNC_LOGGING
-#include "Threadsafe_Containers/SharedPtr.hpp"
-#endif
-
 #include <memory>
 #include <unordered_map>
 
