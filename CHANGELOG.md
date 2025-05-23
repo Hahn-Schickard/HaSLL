@@ -1,6 +1,16 @@
 # Changelog
+# [0.4.2] - 2025.05.23
+### Fixed
+ - Singlethreaded `SPD_Logger` ctor
+
+### Changed 
+ - gtest to v1.16
+
+### Removed
+ - Threadsafe_Containers dependency
+
 # [0.4.1] - 2025.02.18
-### 
+### Added
  - override specifier to ` ~SPD_LoggerRepository()`
  - final specifier to virtual Example methods
 
