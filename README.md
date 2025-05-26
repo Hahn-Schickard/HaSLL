@@ -1,21 +1,4 @@
-# Hahn-Schickard Logging Library for Cpp
-
-- [Brief description](#brief-description)
-- [Conan Packaging](#conan-packaging)
-  - [Package structure](#package-structure)
-  - [Package usage](#package-usage)
-  - [Package dependencies](#package-dependencies)
-- [Library Usage](#library-usage)
-  - [Examples](#examples)
-  - [Standard calls](#standard-calls)
-  - [Logging pattern format](#logging-pattern-format)
-  - [Pattern flags](#pattern-flags)
-  - [Text Alignment](#text-alignment)
-  - [Custom sinks](#custom-sinks)
-- [Documentation](#documentation)
-- [Dependencies](#dependencies)
-- [Building the project](#building-the-project)
-- [Project utility tools](#project-utility-tools)
+# Hahn-Schickard Logging Library for C++
 
 ## Description
 HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some filesystem management utilities. Mainly, this library functions as a wrapper for [SPD-Log](https://github.com/gabime/spdlog) with directory path creation.
@@ -23,23 +6,13 @@ HaSLL - Hahn-Schickard Logging Library for Cpp is a logger front-end with some f
 HaSLL - Hahn-Schickard Logging Library for Cpp (pronounced [hæs.əl](http://ipa-reader.xyz/?text=h%CA%8Cskl)) is a logger front-end with some filesystem management utilities.
 
 This project provides a generic logging interface with a default [SPD-Log](https://github.com/gabime/spdlog) based logger for users to use with an option to use custom logging mechanism implementations.
-# Conan Packaging
 
-This project is packaged with [Conan Package Manager](https://conan.io), the recipe can be found at [conan](conan/conanfile.py) directory. All dependencies are built and installed via *conan package manager* by calling a custom [conan_install.cmake](cmake/conan_install.cmake) cmake module, which allows the contributes/users to use the typical cmake workflow:
+## Fresh setup
 
-```ssh
-mkdir build && cd build
-cmake ..
-```
-
-## Package structure
-
-This package uses cmake **install** functionality with **GNUInstallDirs** module for the standard directory layout structure and follows the standard layout for [cmake_paths](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_paths_generator.html) and [cmake_find_package](https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html?highlight=cmake_find_package) generators. Required [SPD-Log](https://github.com/gabime/spdlog) and [fmt](https://github.com/fmtlib/fmt) dependencies are packaged into the final package via header-only incudes, to simplify the use of prebuilt packages.
+This project uses git submodules, please initialize them when creating a fresh repository clone. To initialize all of the submodule run the following command:
 
 ```
-[PKG_ROOT]              -- cmake and conan meta information
-    |__ include         -- public header files
-    |__ lib             -- compiled binary files
+git submodule update --init --recursive
 ```
 
 ## Package usage
@@ -50,15 +23,15 @@ This package uses cmake **install** functionality with **GNUInstallDirs** module
 To use this package with standard configuration within your project add the following line to your `conanfile.txt` **[requires]** section:
 
 ```
-HaSLL/[VERSION_TAG]@hahn-schickard/stable
+hasll/[VERSION_TAG]@hahn-schickard/stable
 ```
 
 If you desire to change some of the configuration options, please add the desired line to your `conanfile.txt` **[options]** section:
 
 ```
-HaSLL:shared = [True||False]
-HaSLL:fPIC = [True||False]
-HaSLL:async_logging = [True||False]
+hasll:shared = [True||False]
+hasll:fPIC = [True||False]
+hasll:async_logging = [True||False]
 ```
 
 These options have the following meaning:
@@ -162,14 +135,13 @@ Use`-`(left align) or `=` (center align) to control the align side:
 This library allows to set a custom log message sink by implementing the `spdlog::base_sink` interface and exposing it as a fully implemented class which takes in two function pointers which implement the [sink_it_(const details::log_msg &msg)](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L36) and [flush_()](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/base_sink.h#L37) methods from SPDLog library. An Example of this implementation can be found in our examples list, within [CustomSink_Example.hpp](sources/Example/Examples) example or at [SPD Log Wiki](https://github.com/gabime/spdlog/wiki/4.-Sinks#implementing-your-own-sink).
 
 ## Documentation
-
 If you want to have the latest documentation with your changes locally, you can generate it with [Doxygen](https://github.com/doxygen/doxygen) from sources by running the following:
 
 ```bash
 doxygen Doxyfile
 ```
 
-This will generate html like documentation at `[PROJECT_ROOT]/docs/code_documentation/html`. To use it open the `[PROJECT_ROOT]/docs/code_documentation/html/index.html` file with your browser.
+This will generate html like documentation at `[PROJECT_ROOT]/docs/html`. To read the generated files, open the `[PROJECT_ROOT]/docs/html/index.html` with your browser.
 
 ## Dependencies
 ### Required
