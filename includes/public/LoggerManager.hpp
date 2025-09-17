@@ -27,7 +27,6 @@ namespace HaSLL {
  */
 struct RepoNotSet : std::runtime_error {
   RepoNotSet();
-  explicit RepoNotSet(const std::string& message);
 };
 
 /**

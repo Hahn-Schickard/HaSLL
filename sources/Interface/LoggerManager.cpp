@@ -11,9 +11,6 @@ using namespace std;
 RepoNotSet::RepoNotSet()
     : runtime_error("Logger Repository is not initialized.") {}
 
-RepoNotSet::RepoNotSet(const string& message)
-    : runtime_error(message + ". No logger repository initialized.") {}
-
 void LoggerManager::initialise(LoggerRepoPtr&& repo) {
   if (!repo_) {
     if (repo) {
@@ -35,11 +32,10 @@ void LoggerManager::terminate() {
 }
 
 LoggerPtr LoggerManager::registerLogger(const string& name) {
-  if (repo_) {
-    return repo_->registerLogger(name, &LoggerManager::deregisterLogger);
-  } else {
-    throw RepoNotSet("Could not register Logger " + name);
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  return repo_->registerLogger(name, &LoggerManager::deregisterLogger);
 }
 
 void LoggerManager::deregisterLogger(const string& name) {
@@ -54,68 +50,63 @@ void LoggerManager::deregisterLogger(const string& name) {
 }
 
 LoggerPtr LoggerManager::getLogger(const string& name) {
-  if (repo_) {
-    return repo_->getLogger(name);
-  } else {
-    throw RepoNotSet("Could not get Logger " + name);
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  return repo_->getLogger(name);
 }
 
 LoggerManager::LoggerMap LoggerManager::getLoggers() {
-  if (repo_) {
-    return repo_->getLoggers();
-  } else {
-    throw RepoNotSet("Could not get registered Loggers");
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  return repo_->getLoggers();
 }
 
 void LoggerManager::configure(const string& logging_pattern) {
-  if (repo_) {
-    repo_->configure(logging_pattern);
-  } else {
-    throw RepoNotSet("Could not configure logging pattern");
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  repo_->configure(logging_pattern);
 }
 
 void LoggerManager::configure(SeverityLevel level) {
-  if (repo_) {
-    repo_->configure(level);
-  } else {
-    throw RepoNotSet("Could not configure logging level");
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  repo_->configure(level);
 }
 
 void LoggerManager::configure(
     SeverityLevel level, const string& logging_pattern) {
-  if (repo_) {
-    repo_->configure(level, logging_pattern);
-  } else {
-    throw RepoNotSet("Could not configure logging level and pattern");
+  if (!repo_) {
+    throw RepoNotSet();
   }
+  repo_->configure(level, logging_pattern);
 }
 
 size_t LoggerManager::addSink(const SinkInterfacePtr& sink) {
-  if (repo_) {
-    return repo_->addSink(sink);
-  } else {
+  if (!sink) {
+    throw invalid_argument("SinkInterfacePtr can not be empty");
+  }
+  if (!repo_) {
     throw RepoNotSet();
   }
+  return repo_->addSink(sink);
 }
 
 void LoggerManager::removeSink(size_t id) {
-  if (repo_) {
-    repo_->removeSink(id);
-  } else {
+  if (!repo_) {
     throw RepoNotSet();
   }
+  repo_->removeSink(id);
 }
 
 const LoggerRepoInterface* LoggerManager::getRepo() {
-  if (repo_) {
-    return repo_.get();
-  } else {
+  if (!repo_) {
     throw RepoNotSet();
   }
+  return repo_.get();
 }
 
 string LoggerManager::demangle(const type_info& type) {
