@@ -1,13 +1,3 @@
-/**
- * @file Logger.hpp
- * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
- * @version 0.1
- * @date 2022-08-29
- *
- * @copyright Copyright (c) 2022
- *
- */
-
 #ifndef __HASLL_LOGGER_INTERFACE_HPP
 #define __HASLL_LOGGER_INTERFACE_HPP
 

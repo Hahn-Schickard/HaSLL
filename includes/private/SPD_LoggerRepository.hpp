@@ -1,13 +1,3 @@
-/**
- * @file SPD_LoggerRepository.hpp
- * @author Dovydas Girdvainis (dovydas.girdvainis@hahn-schickard.de)
- * @version 0.1
- * @date 2022-09-01
- *
- * @copyright Copyright (c) 2022
- *
- */
-
 #ifndef __HASLL_SPD_LOGGER_REPOSITORY_HPP
 #define __HASLL_SPD_LOGGER_REPOSITORY_HPP
 
