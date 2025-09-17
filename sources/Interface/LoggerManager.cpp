@@ -94,9 +94,9 @@ void LoggerManager::configure(
   }
 }
 
-size_t LoggerManager::addSink(SinkInterfacePtr&& sink) {
+size_t LoggerManager::addSink(const SinkInterfacePtr& sink) {
   if (repo_) {
-    return repo_->addSink(move(sink));
+    return repo_->addSink(sink);
   } else {
     throw RepoNotSet();
   }

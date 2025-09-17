@@ -169,7 +169,7 @@ struct LoggerManager {
    * @param sink
    * @return size_t - id of the added sink, used to remove it
    */
-  static size_t addSink(SinkInterfacePtr&& sink);
+  static size_t addSink(const SinkInterfacePtr& sink);
 
   /**
    * @brief Searches for a given sink and removes it from logger repository if

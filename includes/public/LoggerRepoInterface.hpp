@@ -59,7 +59,7 @@ struct LoggerRepoInterface {
    *
    * @return size_t - sink id
    */
-  virtual size_t addSink(SinkInterfacePtr&&) = 0;
+  virtual size_t addSink(const SinkInterfacePtr&) = 0;
 
   /**
    * @brief Removes a sink from the repository

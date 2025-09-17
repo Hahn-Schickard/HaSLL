@@ -84,7 +84,7 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
    */
   ~SPD_LoggerRepository() override;
 
-  size_t addSink(SinkInterfacePtr&& sink) override;
+  size_t addSink(const SinkInterfacePtr& sink) override;
 
   void removeSink(size_t sink_id) override;
 
@@ -108,7 +108,6 @@ private:
       const std::string& name, const Logger::Deregistrator& deregistrator);
 
   std::unordered_map<size_t, SPD_Logger::SinkPtr> sinks_;
-  std::unordered_map<size_t, SinkInterfacePtr> custom_sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
   std::mutex mx_;

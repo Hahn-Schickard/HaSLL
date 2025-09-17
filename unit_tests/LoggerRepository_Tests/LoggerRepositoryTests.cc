@@ -72,15 +72,16 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
 }
 
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
-  auto mock_sink = make_unique<MockSink>("[%H:%M:%S:%e] %v");
-  auto raw_ptr = mock_sink.get();
-  auto sink_id = LoggerManager::addSink(move(mock_sink));
+  auto mock_sink = make_shared<MockSink>("[%H:%M:%S:%e] %v");
+  EXPECT_CALL(*mock_sink, pattern()).Times(1);
 
-  EXPECT_CALL(*raw_ptr, sink_it(::testing::_, ::testing::_)).Times(1);
+  auto sink_id = LoggerManager::addSink(mock_sink);
   auto logger = LoggerManager::registerLogger("Test Logger");
+
+  EXPECT_CALL(*mock_sink, sink_it(::testing::_, ::testing::_)).Times(1);
   logger->log(SeverityLevel::Critical, "Scary log info");
 #ifdef ASYNC_LOGGING
-  EXPECT_CALL(*raw_ptr, flush_it()).Times(::testing::AtLeast(1));
+  EXPECT_CALL(*mock_sink, flush_it()).Times(::testing::AtLeast(1));
   logger->flush();
   // sleep for atleast twice the standard flush period to make sure msg is
   // flushed

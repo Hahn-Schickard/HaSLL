@@ -180,7 +180,7 @@ void SPD_LoggerRepository::deregisterLogger(const string& logger_name) {
   }
 }
 
-size_t SPD_LoggerRepository::addSink(SinkInterfacePtr&& sink) {
+size_t SPD_LoggerRepository::addSink(const SinkInterfacePtr& sink) {
   scoped_lock guard(sink_mx_);
 
 #ifdef ASYNC_LOGGING
