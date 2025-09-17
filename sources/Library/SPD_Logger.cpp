@@ -36,6 +36,7 @@ SPD_Logger::SPD_Logger(const string& name,
 #endif
   register_logger(logger);
   logger_ = logger;
+  logger.reset();
 }
 
 SPD_Logger::~SPD_Logger() {
