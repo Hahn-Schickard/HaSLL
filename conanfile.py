@@ -62,9 +62,9 @@ class PackageConan(ConanFile):
                       headers=True,
                       libs=True,
                       transitive_headers=True
-        )
-        self.requires("spdlog/[~1.14]")
-        self.requires("nlohmann_json/3.11.1")
+                      )
+        self.requires("spdlog/[~1.15]", visible=False)
+        self.requires("nlohmann_json/[~3.12]", visible=False)
         # @- END USER REQUIREMENTS
 
     def build_requirements(self):
@@ -94,7 +94,9 @@ class PackageConan(ConanFile):
         tc.variables['COVERAGE_TRACKING'] = False
         tc.variables['CMAKE_CONAN'] = False
         tc.variables['VERBOSE_FILE_INCLUSION'] = False
-        tc.cache_variables["CMAKE_POLICY_DEFAULT_CMP0077"] = "NEW"
+        # @+ START USER CMAKE OPTIONS
+        tc.variables['ENABLE_ASYNC_LOGGING'] = self.options.async_logging
+        # @- END USER CMAKE OPTIONS
         tc.generate()
 
     def build(self):
