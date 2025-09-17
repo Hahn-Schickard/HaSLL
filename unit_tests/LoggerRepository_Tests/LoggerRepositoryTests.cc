@@ -63,10 +63,12 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   auto* loggable_class = new ClassWithLogging();
 
   EXPECT_NE(loggable_class->logger, nullptr);
-  EXPECT_EQ(loggable_class->logger->getName(), "ClassWithLogging");
+  EXPECT_EQ(
+      loggable_class->logger->getName(), "HaSLL::testing::ClassWithLogging");
 
   delete loggable_class;
-  EXPECT_THROW(LoggerManager::getLogger("ClassWithLogging"), out_of_range);
+  EXPECT_THROW(LoggerManager::getLogger("HaSLL::testing::ClassWithLogging"),
+      out_of_range);
 }
 
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
