@@ -3,6 +3,7 @@
 
 #include "SeverityLevel.hpp"
 
+#include <memory>
 #include <stdexcept>
 #include <string>
 
