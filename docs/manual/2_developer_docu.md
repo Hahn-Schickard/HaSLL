@@ -155,11 +155,3 @@ Units test make sure than the functionality you develop behaves the way you are 
 ### Integration tests
 
 Integration tests make sure that the entire project is usable by external projects. Are all the symbols properly defined in your headers? Does dynamic type resolution work? Are the namespace member reachable? This library uses conan to both run integration tests and create packages for external projects. **conan/test_package/example.cpp** contains the main entry point for integration tests as well as the base SPD_LoggerRepository integration test. You can add your custom integration tests after the HaSLL::LoggerManager::terminate() call by setting your Custom Logger Repository via HaSLL::LoggerManager::initialise() method.
-
-## Code sanitization
-
-This project uses clang-format utiltiy as code formatter and clang-tidy as a linter. If you do not use an IDE with auto-formatting support, you can use the provided python utility to format your code by running `python3 utility/run-clang-format.py --dirs includes/ sources/ unit_tests/ --verbose --recursive`.
-
-This project also comes with specialized CMake module to run clang-tidy linter during code compilation. Please make sure that no warnings are left unresolved.
-
-You can also run memory analysis with valgrind, to make sure that no memory leaks occur. To do so, run the following ` python3 utility/run-valgrind.py build/sources/Example/EXAMPLE`.
