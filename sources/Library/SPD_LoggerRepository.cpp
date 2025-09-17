@@ -259,8 +259,14 @@ void SPD_LoggerRepository::configure(SeverityLevel level) {
 #endif
 }
 
-void SPD_LoggerRepository::configure(const string& logging_pattern) {
-  spdlog::set_pattern(logging_pattern);
+void SPD_LoggerRepository::configure(const string& msg_format) {
+  spdlog::set_pattern(msg_format);
+}
+
+void SPD_LoggerRepository::configure(
+    SeverityLevel level, const std::string& msg_format) {
+  configure(level);
+  configure(msg_format);
 }
 
 LoggerRepoPtr HaSLL::makeDefaultRepository() {

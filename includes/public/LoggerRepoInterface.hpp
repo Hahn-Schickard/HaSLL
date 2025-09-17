@@ -41,7 +41,7 @@ struct LoggerRepoInterface {
    * @return LoggerPtr
    */
   virtual LoggerPtr registerLogger(
-      const std::string&, const Logger::Deregistrator&);
+      const std::string&, const Logger::Deregistrator&) = 0;
 
   /**
    * @brief Remove a logger with a given name from the global registry
@@ -50,7 +50,7 @@ struct LoggerRepoInterface {
    * @throws std::out_of_range if no logger with the given name is found
    *
    */
-  virtual void deregisterLogger(const std::string&);
+  virtual void deregisterLogger(const std::string&) = 0;
 
   /**
    * @brief Adds a given sink to the repository
@@ -59,7 +59,7 @@ struct LoggerRepoInterface {
    *
    * @return size_t - sink id
    */
-  virtual size_t addSink(SinkInterfacePtr&&);
+  virtual size_t addSink(SinkInterfacePtr&&) = 0;
 
   /**
    * @brief Removes a sink from the repository
@@ -68,7 +68,7 @@ struct LoggerRepoInterface {
    * @throws std::out_of_range if no logger with the given name is found
    *
    */
-  virtual void removeSink(size_t);
+  virtual void removeSink(size_t) = 0;
 
   /**
    * @brief Look for a Logger with a given name and return it if found.
@@ -79,7 +79,7 @@ struct LoggerRepoInterface {
    *
    * @return LoggerPtr
    */
-  virtual LoggerPtr getLogger(const std::string&);
+  virtual LoggerPtr getLogger(const std::string&) = 0;
 
   /**
    * @brief Get all of the managed loggers
@@ -88,7 +88,7 @@ struct LoggerRepoInterface {
    *
    * @return LoggerMap
    */
-  virtual LoggerMap getLoggers();
+  virtual LoggerMap getLoggers() = 0;
 
   /**
    * @brief Configure the logged message format
@@ -96,7 +96,7 @@ struct LoggerRepoInterface {
    * @throws std::runtime_error if base implementation is called
    *
    */
-  virtual void configure(const std::string&);
+  virtual void configure(const std::string& msg_format) = 0;
 
   /**
    * @brief Configure the global logging level
@@ -104,16 +104,17 @@ struct LoggerRepoInterface {
    * @throws std::runtime_error if base implementation is called
    *
    */
-  virtual void configure(SeverityLevel);
+  virtual void configure(SeverityLevel level) = 0;
 
   /**
    * @brief Configure both global logging level and log message format at the
    * same time
    *
    * @param level
-   * @param format
+   * @param msg_format
    */
-  void configure(SeverityLevel level, const std::string& format);
+  virtual void configure(
+      SeverityLevel level, const std::string& msg_format) = 0;
 };
 
 using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;

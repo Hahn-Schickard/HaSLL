@@ -97,9 +97,11 @@ struct SPD_LoggerRepository : LoggerRepoInterface {
 
   LoggerMap getLoggers() override;
 
-  void configure(const std::string& logging_pattern) override;
+  void configure(const std::string& msg_format) override;
 
   void configure(SeverityLevel level) override;
+
+  void configure(SeverityLevel level, const std::string& msg_format) override;
 
 private:
   SPD_LoggerPtr makeLogger(
