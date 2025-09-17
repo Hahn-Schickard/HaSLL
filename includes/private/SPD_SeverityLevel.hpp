@@ -2,7 +2,8 @@
 #define __HASLL_SPD_LOGGER_UTILITY_FUNCTIONS_
 
 #include "SeverityLevel.hpp"
-#include "spdlog/common.h"
+
+#include <spdlog/common.h>
 
 namespace HaSLL {
 
