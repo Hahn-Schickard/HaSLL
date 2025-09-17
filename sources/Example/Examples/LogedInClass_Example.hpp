@@ -50,6 +50,8 @@ struct LoggedInClass_Example : ExampleInterface {
 
   LoggedInClass_Example() : logger(LoggerManager::registerTypedLogger(this)) {}
 
+  ~LoggedInClass_Example() override = default;
+
   void run() final {
     {
       auto* example = new ExampleLoggableClass();

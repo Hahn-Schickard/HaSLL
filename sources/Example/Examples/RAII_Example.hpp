@@ -31,6 +31,8 @@ private:
 };
 
 struct RAII_Example : ExampleInterface {
+  ~RAII_Example() override = default;
+
   void run() final {
     TestRAIIClass test(10);
     test.doStuff();

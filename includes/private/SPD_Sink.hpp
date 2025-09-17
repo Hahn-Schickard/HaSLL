@@ -53,6 +53,8 @@ struct SPD_Sink : public spdlog::sinks::base_sink<Mutex> {
     this->set_pattern(formatting_pattern);
   }
 
+  ~SPD_Sink() override = default;
+
 protected:
   void sink_it_(const spdlog::details::log_msg& msg) override {
     spdlog::memory_buf_t formatted;
