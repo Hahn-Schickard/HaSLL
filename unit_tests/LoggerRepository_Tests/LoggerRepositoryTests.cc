@@ -7,14 +7,23 @@
 #include <iostream>
 #include <thread>
 
+extern std::filesystem::path execute_dir;
+
 namespace HaSLL::testing {
 using namespace std;
+using namespace std::filesystem;
 
 struct MockSink : public SinkInterface {
-  MockSink(const string& pattern) : SinkInterface(pattern) {}
+  MockSink(const string& pattern) : pattern_(pattern) {
+    ON_CALL(*this, pattern).WillByDefault(::testing::Return(pattern_));
+  }
 
   MOCK_METHOD(void, sink_it, (const string&, SeverityLevel), (override));
   MOCK_METHOD(void, flush_it, (), (override));
+  MOCK_METHOD(string, pattern, (), (const override));
+
+private:
+  string pattern_;
 };
 
 TEST(LoggerRepositoryTests, canRegisterLogger) {
@@ -29,15 +38,19 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
 TEST(LoggerRepositoryTests, canChangePattern) {
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   LoggerManager::configure("%v");
+
   logger->log(SeverityLevel::Critical, "Hello world!");
   logger->flush();
   this_thread::sleep_for(2s);
-  auto logfile_loc = filesystem::current_path().append("testing/test.log");
-  EXPECT_TRUE(filesystem::exists(logfile_loc));
+
+  auto logfile_loc = execute_dir / path("testing/test.log");
+  EXPECT_TRUE(exists(logfile_loc));
+
   ifstream logfile(logfile_loc.string());
   string logged_msg;
   getline(logfile, logged_msg);
   logfile.close();
+
   EXPECT_EQ(logged_msg, "Hello world!");
 }
 
