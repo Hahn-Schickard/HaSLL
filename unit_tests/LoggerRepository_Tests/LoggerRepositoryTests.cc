@@ -7,10 +7,8 @@
 #include <iostream>
 #include <thread>
 
+namespace HaSLL::testing {
 using namespace std;
-using namespace HaSLL;
-
-// NOLINTBEGIN
 
 struct MockSink : public SinkInterface {
   MockSink(const string& pattern) : SinkInterface(pattern) {}
@@ -19,7 +17,6 @@ struct MockSink : public SinkInterface {
   MOCK_METHOD(void, flush_it, (), (override));
 };
 
-// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterLogger) {
   // set global severity level to warning so info messages are not logged
   LoggerManager::configure(SeverityLevel::Warning);
@@ -29,7 +26,6 @@ TEST(LoggerRepositoryTests, canRegisterLogger) {
   EXPECT_EQ(logger->getName(), "Test Logger 1");
 }
 
-// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canChangePattern) {
   auto logger = LoggerManager::registerLogger("Logger That Can Log");
   LoggerManager::configure("%v");
@@ -45,7 +41,6 @@ TEST(LoggerRepositoryTests, canChangePattern) {
   EXPECT_EQ(logged_msg, "Hello world!");
 }
 
-// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canDeregisterLogger) {
   auto logger = LoggerManager::registerLogger("Test Logger 2");
 
@@ -64,7 +59,6 @@ public:
   LoggerPtr logger;
 };
 
-// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   auto* loggable_class = new ClassWithLogging();
 
@@ -75,7 +69,6 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterTypedLogger) {
   EXPECT_THROW(LoggerManager::getLogger("ClassWithLogging"), out_of_range);
 }
 
-// NOLINTNEXTLINE
 TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   auto mock_sink = make_unique<MockSink>("[%H:%M:%S:%e] %v");
   auto raw_ptr = mock_sink.get();
@@ -94,4 +87,4 @@ TEST(LoggerRepositoryTests, canRegisterAndDeregisterSink) {
   LoggerManager::removeSink(sink_id);
   logger->log(SeverityLevel::Critical, "More scary log info");
 }
-// NOLINTEND
+} // namespace HaSLL::testing

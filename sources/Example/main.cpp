@@ -12,7 +12,7 @@
 using namespace std;
 using namespace HaSLL;
 
-void printException(const exception& e, int level = 0) {
+void printException(const exception& e, size_t level = 0) {
   cerr << string(level, ' ') << "Exception: " << e.what() << endl;
   try {
     rethrow_if_nested(e);
