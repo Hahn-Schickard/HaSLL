@@ -8,33 +8,16 @@
 
 namespace HaSLL {
 struct SinkInterface {
-  SinkInterface() = default;
-
-  explicit SinkInterface(const std::string& pattern) : pattern_(pattern) {}
-
-  SinkInterface(const SinkInterface&) = default;
-
-  SinkInterface(SinkInterface&&) = default;
-
   virtual ~SinkInterface() = default;
 
-  virtual void sink_it(const std::string&, SeverityLevel) {
-    throw std::runtime_error(
-        "Called base implementation for SinkInterface::sink_it");
-  }
+  virtual void sink_it(const std::string&, SeverityLevel) = 0;
 
-  virtual void flush_it() {
-    throw std::runtime_error(
-        "Called base implementation for SinkInterface::flush_it");
-  }
+  virtual void flush_it() = 0;
 
-  std::string pattern() const { return pattern_; }
-
-private:
-  std::string pattern_;
+  virtual std::string pattern() const = 0;
 };
 
-using SinkInterfacePtr = std::unique_ptr<SinkInterface>;
+using SinkInterfacePtr = std::shared_ptr<SinkInterface>;
 } // namespace HaSLL
 
 #endif //__HASLL_LOGGER_SINK_INTERFACE_HPP

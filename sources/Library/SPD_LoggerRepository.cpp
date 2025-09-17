@@ -125,7 +125,6 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
     sinks_.clear();
     spdlog::drop_all();
     spdlog::shutdown();
-    custom_sinks_.clear();
   } catch (...) { // NOLINT(bugprone-empty-catch)
     // something bad happened, most likely a segfault
     // It usually occurs on windows machines for spdlog library
@@ -184,23 +183,12 @@ size_t SPD_LoggerRepository::addSink(const SinkInterfacePtr& sink) {
   scoped_lock guard(sink_mx_);
 
 #ifdef ASYNC_LOGGING
-  auto spd_sink = std::make_shared<SPD_Sink_mt>(sink->pattern(),
-      bind(&SinkInterface::sink_it,
-          sink.get(),
-          placeholders::_1,
-          placeholders::_2),
-      bind(&SinkInterface::flush_it, sink.get()));
+  auto spd_sink = make_shared<SPD_Sink_mt>(sink);
 #else
-  auto spd_sink = std::make_shared<SPD_Sink_st>(sink->pattern(),
-      bind(&SinkInterface::sink_it,
-          sink.get(),
-          placeholders::_1,
-          placeholders::_2),
-      bind(&SinkInterface::flush_it, sink.get()));
+  auto spd_sink = make_shared<SPD_Sink_st>(sink);
 #endif
   auto index = sinks_.size();
   sinks_.emplace(index, spd_sink);
-  custom_sinks_.emplace(index, move(sink));
 
   for (const auto& logger_pair : loggers_) {
     if (auto logger = logger_pair.second.lock()) {
