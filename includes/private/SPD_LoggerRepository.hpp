@@ -97,7 +97,7 @@ private:
   SPD_LoggerPtr makeLogger(
       const std::string& name, const Logger::Deregistrator& deregistrator);
 
-  std::unordered_map<size_t, SPD_Logger::SinkPtr> sinks_;
+  std::unordered_map<size_t, SPD_SinkPtr> sinks_;
   std::unordered_map<std::string, SPD_LoggerWeakPtr> loggers_;
   SeverityLevel global_level_;
   std::mutex mx_;

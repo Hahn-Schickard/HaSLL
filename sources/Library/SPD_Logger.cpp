@@ -8,9 +8,9 @@ using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
 
-vector<SPD_Logger::SinkPtr> mapToVector(
-    const unordered_map<size_t, SPD_Logger::SinkPtr>& sinks_map) {
-  vector<SPD_Logger::SinkPtr> result;
+vector<SPD_SinkPtr> mapToVector(
+    const unordered_map<size_t, SPD_SinkPtr>& sinks_map) {
+  vector<SPD_SinkPtr> result;
   transform(sinks_map.begin(),
       sinks_map.end(),
       std::back_inserter(result),
@@ -20,7 +20,7 @@ vector<SPD_Logger::SinkPtr> mapToVector(
 
 SPD_Logger::SPD_Logger(const string& name,
     const Logger::Deregistrator& deregistrator,
-    const unordered_map<size_t, SinkPtr>& sinks_map)
+    const unordered_map<size_t, SPD_SinkPtr>& sinks_map)
     : Logger(name, deregistrator) {
   auto logger_name = getName();
   auto sinks = mapToVector(sinks_map);
@@ -99,7 +99,7 @@ void SPD_Logger::flush() const {
   }
 }
 
-void SPD_Logger::addSink(const SinkPtr& sink) {
+void SPD_Logger::addSink(const SPD_SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
   WriteLock guard(mx_);
 #endif
@@ -111,7 +111,7 @@ void SPD_Logger::addSink(const SinkPtr& sink) {
   }
 }
 
-void SPD_Logger::removeSink(const SinkPtr& sink) {
+void SPD_Logger::removeSink(const SPD_SinkPtr& sink) {
 #ifdef ASYNC_LOGGING
   WriteLock guard(mx_);
 #endif

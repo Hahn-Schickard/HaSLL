@@ -3,11 +3,13 @@
 
 #include "Logger.hpp"
 #include "SPD_SeverityLevel.hpp"
-#include "spdlog/spdlog.h"
+#include "SPD_Sink.hpp"
+
+#include <spdlog/spdlog.h>
 
 #ifdef ASYNC_LOGGING
-#include "spdlog/async.h"
 #include <shared_mutex>
+#include <spdlog/async.h>
 #endif
 
 #include <memory>
@@ -15,14 +17,11 @@
 #include <unordered_map>
 
 namespace HaSLL {
-
 /**
  * @brief SPD based Logger implementation
  *
  */
 struct SPD_Logger : Logger {
-  using SinkPtr = std::shared_ptr<spdlog::sinks::sink>;
-
   /**
    * @brief Construct a new Logger object
    * @attention This ctor should only be called by @ref
@@ -33,7 +32,7 @@ struct SPD_Logger : Logger {
    */
   SPD_Logger(const std::string& logger_name,
       const Deregistrator& deregistrator,
-      const std::unordered_map<size_t, SinkPtr>& sinks_map);
+      const std::unordered_map<size_t, SPD_SinkPtr>& sinks_map);
 
   ~SPD_Logger() override;
 
@@ -65,14 +64,14 @@ struct SPD_Logger : Logger {
    *
    * @param sink
    */
-  void addSink(const SinkPtr& sink);
+  void addSink(const SPD_SinkPtr& sink);
 
   /**
    * @brief Removes a sink from this logger
    *
    * @param sink
    */
-  void removeSink(const SinkPtr& sink);
+  void removeSink(const SPD_SinkPtr& sink);
 
 private:
 #ifdef ASYNC_LOGGING
