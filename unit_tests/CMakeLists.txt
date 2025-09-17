@@ -3,8 +3,8 @@ set(THIS Unit_Tests_Runner)
 #@- =========================== END OF USER CONFIGURATION ===============================
 
 #@+ ======================== User TEST_SUITES configuration =============================
-file(GLOB Serializer_Tests "${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/*")
-file(GLOB LoggerRepository_Tests "${CMAKE_CURRENT_LIST_DIR}/LoggerRepository_Tests/*")
+file(GLOB Serializer_Tests "${CMAKE_CURRENT_LIST_DIR}/Serializer_Tests/*.cc")
+file(GLOB LoggerRepository_Tests "${CMAKE_CURRENT_LIST_DIR}/LoggerRepository_Tests/*.cc")
 
 list(APPEND TEST_SUITES
     ${Serializer_Tests}
@@ -46,5 +46,11 @@ PRINT_TARGET_PROPERTIES(${THIS})
 if(ENABLE_ASYNC_LOGGING)
     add_compile_definitions(ASYNC_LOGGING)
 endif()
+
+add_custom_command(TARGET ${THIS} PRE_BUILD
+                   COMMAND ${CMAKE_COMMAND} -E copy_directory
+                   ${CMAKE_CURRENT_LIST_DIR}/configs/
+                   $<TARGET_FILE_DIR:${THIS}>
+)
 
 IMPORT_TARGET_DLLS(${THIS})
