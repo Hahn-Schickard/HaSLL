@@ -58,7 +58,7 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         # @+ START USER REQUIREMENTS
-        self.requires("fmt/[~10.2]",
+        self.requires("fmt/[~11.2]",
                       headers=True,
                       libs=True,
                       transitive_headers=True
