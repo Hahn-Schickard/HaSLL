@@ -11,7 +11,6 @@
  * THIS IS NOT PART OF THE LIBRARY!
  */
 struct ExampleInterface {
-
   virtual ~ExampleInterface() = default;
 
   virtual void run() = 0;
