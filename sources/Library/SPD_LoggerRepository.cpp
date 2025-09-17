@@ -123,6 +123,7 @@ SPD_LoggerRepository::~SPD_LoggerRepository() {
   try {
     loggers_.clear();
     sinks_.clear();
+    spdlog::drop_all();
     spdlog::shutdown();
     custom_sinks_.clear();
   } catch (...) { // NOLINT(bugprone-empty-catch)
