@@ -1,4 +1,27 @@
 # Changelog
+# [0.4.3] - 2025.09.18
+### Fixed 
+ - fmt package not being forwarded in conan package
+ - `ENABLE_ASYNC_LOGGING` not being used by the conan recipe
+ - conan recipe exports
+
+### Changed
+ - spdlog to v1.15
+ - spdlog dependency to be invisible
+ - nlohmann_json to v3.12
+ - nlohmann_json dependency to be invisible
+ - gtest to v1.17
+ - gtest dependency to be compiled as a shared lib
+ - `LoggerManager::addSink()` to accept const ref
+ - `LoggerRepoInterface::addSink()` to accept const ref
+ - `SPD_LoggerRepository::addSink()` to accept const ref
+ - `SPD_Logger::addSink()` to accept const ref
+ - `SPD_Sink` implementation to directly store `SinkInterfacePtr`
+
+### Added
+ - compiler hardening options
+ - `Logger::try_log(...)` method
+
 # [0.4.2] - 2025.05.23
 ### Fixed
  - Singlethreaded `SPD_Logger` ctor
