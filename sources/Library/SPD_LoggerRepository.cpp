@@ -18,27 +18,15 @@
 #ifdef __unix__
 #include <sys/stat.h>
 #include <unistd.h>
-constexpr std::string_view DIR_SPECIFIER = "/";
 #elif defined(_WIN32) || defined(WIN32)
 #include <algorithm>
 #include <cstdio>
 #include <windows.h>
-constexpr std::string_view DIR_SPECIFIER = "\\";
 #endif
 
 using namespace std;
 using namespace spdlog;
 using namespace HaSLL;
-
-string formatPath(const char* file_path) {
-#ifdef __unix__
-  return string(file_path);
-#elif defined(_WIN32) || defined(WIN32)
-  string s = file_path;
-  replace(s.begin(), s.end(), '/', '\\');
-  return s;
-#endif
-}
 
 filesystem::path executableLocation() {
   string path_string;
