@@ -111,6 +111,28 @@ struct Logger {
   }
 
   /**
+   * @brief Tries to log a message to SeverityLevel with variadic arguments.
+   *
+   * @tparam Args
+   * @param level
+   * @param base
+   * @param args
+   * @return true - if log succeeded
+   * @return false - if log failed
+   */
+  template <typename... Args>
+  bool try_log(SeverityLevel level,
+      const std::string& base,
+      const Args&... args) const noexcept {
+    try {
+      log(level, base, args...);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  }
+
+  /**
    * @brief Decorated call to log(SeverityLevel::Critical, message). Logs the
    * given message as a critical message.
    *
