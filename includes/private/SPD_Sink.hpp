@@ -27,7 +27,7 @@ struct SPD_Sink : public spdlog::sinks::base_sink<Mutex> {
    * @brief Constructs a new SPD Sink
    *
    */
-  SPD_Sink(const SinkInterfacePtr& sink) : sink_(sink) {
+  explicit SPD_Sink(const SinkInterfacePtr& sink) : sink_(sink) {
     spdlog::sinks::base_sink<Mutex>::set_pattern(sink->pattern());
   }
 
