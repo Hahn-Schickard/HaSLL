@@ -110,9 +110,8 @@ SPD_LoggerRepository::SPD_LoggerRepository(const string& filepath)
 SPD_LoggerRepository::~SPD_LoggerRepository() {
   try {
     loggers_.clear();
-    sinks_.clear();
-    spdlog::drop_all();
     spdlog::shutdown();
+    sinks_.clear();
   } catch (...) { // NOLINT(bugprone-empty-catch)
     // something bad happened, most likely a segfault
     // It usually occurs on windows machines for spdlog library
