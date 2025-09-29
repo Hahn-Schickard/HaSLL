@@ -61,7 +61,8 @@ class PackageConan(ConanFile):
         self.requires("fmt/[~11.2]",
                       headers=True,
                       libs=True,
-                      transitive_headers=True
+                      transitive_headers=True,
+                      transitive_libs=True
                       )
         self.requires("spdlog/[~1.15]", visible=False)
         self.requires("nlohmann_json/[~3.12]", visible=False)
@@ -112,7 +113,7 @@ class PackageConan(ConanFile):
         copy(self, pattern='AUTHORS', dst='licenses', src=self.cwd)
 
     def package_info(self):
-        self.cpp_info.libs = collect_libs(self)
+        self.cpp_info.libs = ["HaSLL_Interface", "HaSLL_SPD_Repo"]
         self.cpp_info.set_property("cmake_find_mode", "both")
         # @+ START USER DEFINES
         if self.options.async_logging:
