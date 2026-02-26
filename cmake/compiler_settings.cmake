@@ -2,11 +2,6 @@ message(STATUS "Using ${CMAKE_CXX_COMPILER_ID} compiler")
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-if (WIN32)
-    # Not the best idea to export all the symbols, but it does greatly simplify Windows/Unix portability
-   set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
-endif (WIN32)
-
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     if (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "aarch64")
         # Enable branch protection against ROP and JOP attacks on AArch64

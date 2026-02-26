@@ -49,7 +49,7 @@ include(GNUInstallDirs)
 #@- =========================== END OF USER CONFIGURATION ===============================
 
 #@+ ======================== User CMAKE_OPTIONS configuration ===========================
-option(ENABLE_ASYNC_LOGGING 
+option(ENABLE_ASYNC_LOGGING
     "Enables fully asynchronous, logging in blocking mode on full queue"
     ON
 )

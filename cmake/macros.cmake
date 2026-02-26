@@ -62,11 +62,18 @@ FUNCTION(IMPORT_TARGET_DLLS target)
     if (target_type STREQUAL "EXECUTABLE")
         if(WIN32)
         message(STATUS "Importing ${target} .dll files")
-        add_custom_command(TARGET ${target} POST_BUILD
-                            COMMAND ${CMAKE_COMMAND} -E copy
-                            -t $<TARGET_FILE_DIR:${target}>
-                            $<TARGET_RUNTIME_DLLS:${target}>
-                            COMMAND_EXPAND_LISTS
+        add_custom_command(
+            TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E echo
+                "Copying DLLs to:"
+            COMMAND ${CMAKE_COMMAND} -E echo
+                $<TARGET_FILE_DIR:${target}>
+            COMMAND ${CMAKE_COMMAND} -E echo
+                $<TARGET_RUNTIME_DLLS:${target}>
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_RUNTIME_DLLS:${target}>
+                $<TARGET_FILE_DIR:${target}>
+            COMMAND_EXPAND_LISTS
         )
         # Workaround to get conan .dll files into build
         foreach(directory ${CONAN_RUNTIME_LIB_DIRS})
@@ -87,6 +94,32 @@ FUNCTION(IMPORT_TARGET_DLLS target)
     else()
         message(STATUS "Target ${target} is not an executable")
     endif ()
+ENDFUNCTION()
+
+include(GenerateExportHeader)
+define_property(GLOBAL PROPERTY GENERATE_EXPORT_HEADER_CALL_COUNT)
+set_property(GLOBAL PROPERTY GENERATE_EXPORT_HEADER_CALL_COUNT 0)
+
+FUNCTION(GENERATE_EXPORT_FILE target export_header_path)
+    get_property(call_counter GLOBAL PROPERTY GENERATE_EXPORT_HEADER_CALL_COUNT)
+    math(EXPR call_counter "${call_counter} + 1")
+    set_property(GLOBAL PROPERTY GENERATE_EXPORT_HEADER_CALL_COUNT ${call_counter})
+    if(call_counter GREATER 1)
+        message(WARNING "Generating multiple export headers is not recommended!")
+    endif()
+
+    string(TOUPPER ${PROJECT_NAME} export_name)
+
+    generate_export_header(${target}
+        BASE_NAME ${export_name}
+        EXPORT_FILE_NAME ${PROJECT_NAME}_Export.hpp
+        INCLUDE_GUARD_NAME _${export_name}_EXPORT_HPP
+        DEFINE_NO_DEPRECATED
+    )
+
+    set(export_header "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_Export.hpp")
+    message(STATUS "Generated ${export_header} export header for ${target} target")
+    set(${export_header_path} ${export_header} PARENT_SCOPE)
 ENDFUNCTION()
 
 FUNCTION(INSTALL_TARGET target)

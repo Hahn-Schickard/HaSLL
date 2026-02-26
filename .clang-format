@@ -5,6 +5,8 @@ AlignEscapedNewlines: DontAlign
 AlignOperands: false
 AlignTrailingComments: false
 PointerAlignment: Left
+PackConstructorInitializers: Never
+BreakConstructorInitializers: AfterColon
 BinPackArguments: false
 BinPackParameters: false
 ExperimentalAutoDetectBinPacking: false
