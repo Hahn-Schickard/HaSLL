@@ -1,4 +1,18 @@
 # Changelog
+# [0.4.4] - 2026.02.26
+### Added
+ - export macro generation
+
+### Changed 
+ - fmt dependency to v12.1
+ - spdlog dependency to v1.17
+ - public Logger class methods to be exported 
+ - public LoggerManager class methods to be exported 
+ - public LoggerRepoInterface class methods to be exported 
+ - public SinkInterface class methods to be exported 
+ - RepoNotSet exception to be exported
+ - `std::string toString(SeverityLevel level)` method to be exported
+
 # [0.4.3] - 2025.09.18
 ### Fixed 
  - fmt package not being forwarded in conan package
