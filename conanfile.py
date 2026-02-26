@@ -58,14 +58,18 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         # @+ START USER REQUIREMENTS
-        self.requires("fmt/[~11.2]",
+        self.requires("fmt/[~12.1]",
                       headers=True,
                       libs=True,
                       transitive_headers=True,
                       transitive_libs=True
                       )
-        self.requires("spdlog/[~1.15]", visible=False)
-        self.requires("nlohmann_json/[~3.12]", visible=False)
+        self.requires("spdlog/[~1.17]",
+                      visible=False
+                      )
+        self.requires("nlohmann_json/[~3.12]",
+                      visible=False
+                      )
         # @- END USER REQUIREMENTS
 
     def build_requirements(self):
