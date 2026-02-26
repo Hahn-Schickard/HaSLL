@@ -1,6 +1,7 @@
 #ifndef __HASLL_LOGGER_SEVERITY_LEVEL_HPP
 #define __HASLL_LOGGER_SEVERITY_LEVEL_HPP
 
+#include "HaSLL_Export.hpp"
 #include <string>
 
 namespace HaSLL {
@@ -23,7 +24,7 @@ enum class SeverityLevel {
   Off /*!< Disables logging */
 };
 
-std::string toString(SeverityLevel level);
+HASLL_EXPORT std::string toString(SeverityLevel level);
 } // namespace HaSLL
 
 #endif // __HASLL_LOGGER_SEVERITY_LEVEL_HPP

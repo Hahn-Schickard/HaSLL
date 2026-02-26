@@ -1,6 +1,7 @@
 #ifndef __HASLL_LOGGER_INTERFACE_HPP
 #define __HASLL_LOGGER_INTERFACE_HPP
 
+#include "HaSLL_Export.hpp"
 #include "SeverityLevel.hpp"
 
 #include <fmt/core.h>
@@ -16,7 +17,7 @@ namespace HaSLL {
  * messages in a generic way
  *
  */
-struct Logger {
+struct HASLL_EXPORT Logger {
   using Deregistrator = std::function<void(const std::string&)>;
 
   Logger(const Logger&) = delete;

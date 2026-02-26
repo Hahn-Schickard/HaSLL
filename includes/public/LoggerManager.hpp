@@ -1,6 +1,7 @@
 #ifndef __HASLL_LOGGER_MANAGER_HPP
 #define __HASLL_LOGGER_MANAGER_HPP
 
+#include "HaSLL_Export.hpp"
 #include "LoggerRepoInterface.hpp"
 
 #include <memory>
@@ -15,7 +16,7 @@ namespace HaSLL {
  * implementation set
  *
  */
-struct RepoNotSet : std::runtime_error {
+struct HASLL_EXPORT RepoNotSet : std::runtime_error {
   RepoNotSet();
 };
 
@@ -28,7 +29,7 @@ struct RepoNotSet : std::runtime_error {
  * loggers are registered.
  *
  */
-struct LoggerManager {
+struct HASLL_EXPORT LoggerManager {
   using LoggerMap = LoggerRepoInterface::LoggerMap;
 
   /**
@@ -183,16 +184,17 @@ struct LoggerManager {
   static const LoggerRepoInterface* getRepo();
 
 private:
-  LoggerManager() = default;
-  ~LoggerManager() = default;
+  HASLL_NO_EXPORT LoggerManager() = default;
+  HASLL_NO_EXPORT ~LoggerManager() = default;
 
-  template <typename T> static std::string getTypeName(const T& type) {
+  template <typename T>
+  static std::string getTypeName(const T& type) {
     return demangle(typeid(type));
   }
 
   static std::string demangle(const std::type_info& type);
 
-  static LoggerRepoPtr repo_;
+  HASLL_NO_EXPORT static LoggerRepoPtr repo_;
 };
 } // namespace HaSLL
 

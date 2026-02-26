@@ -1,6 +1,7 @@
 #ifndef __HASLL_LOGGER_SINK_INTERFACE_HPP
 #define __HASLL_LOGGER_SINK_INTERFACE_HPP
 
+#include "HaSLL_Export.hpp"
 #include "SeverityLevel.hpp"
 
 #include <memory>
@@ -8,7 +9,7 @@
 #include <string>
 
 namespace HaSLL {
-struct SinkInterface {
+struct HASLL_EXPORT SinkInterface {
   virtual ~SinkInterface() = default;
 
   virtual void sink_it(const std::string&, SeverityLevel) = 0;

@@ -1,6 +1,7 @@
 #ifndef __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
 #define __HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
 
+#include "HaSLL_Export.hpp"
 #include "Logger.hpp"
 #include "SinkInterface.hpp"
 
@@ -14,7 +15,7 @@ namespace HaSLL {
  * implementations. Used by LoggerManager::initialise()
  *
  */
-struct LoggerRepoInterface {
+struct HASLL_EXPORT LoggerRepoInterface {
   using LoggerWeakPtr = std::weak_ptr<Logger>;
   using LoggerMap = std::unordered_map<std::string, LoggerWeakPtr>;
 
@@ -109,8 +110,8 @@ struct LoggerRepoInterface {
 
 using LoggerRepoPtr = std::unique_ptr<LoggerRepoInterface>;
 
-LoggerRepoPtr makeDefaultRepository();
-LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
+HASLL_EXPORT LoggerRepoPtr makeDefaultRepository();
+HASLL_EXPORT LoggerRepoPtr makeDefaultRepository(const std::string& config_filepath);
 } // namespace HaSLL
 
 #endif //__HASLL_LOGGER_REPOSITORY_INTERFACE_HPP
