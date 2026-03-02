@@ -107,7 +107,7 @@ struct HASLL_EXPORT Logger {
   template <typename... Args>
   void log(
       SeverityLevel level, const std::string& base, const Args&... args) const {
-    auto message = fmt::format(base, args...);
+    auto message = fmt::format(fmt::runtime(base), args...);
     log(level, message);
   }
 

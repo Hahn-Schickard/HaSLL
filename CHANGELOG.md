@@ -1,5 +1,5 @@
 # Changelog
-# [0.4.4] - 2026.02.26
+# [0.4.4] - 2026.03.02
 ### Added
  - export macro generation
 
@@ -12,6 +12,8 @@
  - public SinkInterface class methods to be exported 
  - RepoNotSet exception to be exported
  - `std::string toString(SeverityLevel level)` method to be exported
+ - `void HaSLL::Logger::log()` method to use runtime checks for base 
+ message instead of compile time checks  
 
 # [0.4.3] - 2025.09.18
 ### Fixed 
